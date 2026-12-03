@@ -4,10 +4,11 @@ import ChangePasswordForm from '../components/ChangePasswordForm.jsx';
 import { THIS_PORTAL_NAME } from '../config/portals.js';
 
 export default function ChangePasswordRequiredPage() {
-  const { user, refreshUser, signOut } = useAuth();
+  const { user, recheckSession, signOut } = useAuth();
 
-  async function handleDone() {
-    await refreshUser();
+  function handleDone() {
+    // Reload the profile and continue with email verification if it is needed.
+    recheckSession();
   }
 
   return (
