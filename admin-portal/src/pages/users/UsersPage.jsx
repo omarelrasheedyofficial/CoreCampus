@@ -1,4 +1,3 @@
-// pages/users/UsersPage.jsx — all university accounts with search and role filter.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, UserPlus } from 'lucide-react';
@@ -46,7 +45,6 @@ export default function UsersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Debounced reload when the filters change
   useEffect(() => {
     let cancelled = false;
     const timer = setTimeout(() => {

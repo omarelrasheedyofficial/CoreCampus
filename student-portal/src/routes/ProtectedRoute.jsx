@@ -1,5 +1,3 @@
-// routes/ProtectedRoute.jsx — only signed-in users holding `role` reach the wrapped routes.
-// This controls what the UI shows; the backend independently enforces the same rules.
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import Loader from '../components/Loader.jsx';

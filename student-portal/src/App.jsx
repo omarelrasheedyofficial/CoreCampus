@@ -1,4 +1,3 @@
-// App.jsx — route table for the Student Portal.
 import { Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './routes/ProtectedRoute.jsx';
 import StudentLayout from './layouts/StudentLayout.jsx';

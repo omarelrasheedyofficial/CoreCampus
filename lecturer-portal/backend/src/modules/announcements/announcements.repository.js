@@ -1,5 +1,3 @@
-// modules/announcements/announcements.repository.js — announcements of the teacher's sections.
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { query } from '../../config/db.js';
 import { TEACHING } from '../../config/teaching.js';
 
@@ -12,7 +10,6 @@ const SELECT_ANNOUNCEMENT = `
     JOIN staff st ON st.staff_id = an.posted_by
     JOIN users u  ON u.user_id = st.user_id`;
 
-/** Announcements targeted at the section, plus course-wide announcements of its course. */
 export async function listForSection(sectionId, courseId) {
   const { rows } = await query(
     `${SELECT_ANNOUNCEMENT}
@@ -29,7 +26,6 @@ export async function findById(announcementId) {
   return rows[0] ?? null;
 }
 
-/** sectionId null → course-wide announcement. */
 export async function insert({ courseId, sectionId, postedBy, title, message }) {
   const { rows } = await query(
     `INSERT INTO announcements (course_id, ${T.sectionColumn}, posted_by, title, message)

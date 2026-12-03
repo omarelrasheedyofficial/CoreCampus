@@ -1,4 +1,3 @@
-// modules/semesters/semesters.service.js — academic semesters (admin only, doc §2.2.4).
 import { AppError } from '../../middleware/error.middleware.js';
 import { requiredDate, requiredId, requiredString } from '../../utils/validation.js';
 import * as semestersRepository from './semesters.repository.js';
@@ -46,7 +45,6 @@ export async function updateSemester(rawId, body) {
   return toDto(await semestersRepository.findById(semester.semester_id));
 }
 
-/** Only an empty semester can be deleted. */
 export async function deleteSemester(rawId) {
   const semester = await getExisting(rawId);
   if (semester.course_count > 0) {

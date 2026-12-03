@@ -1,7 +1,5 @@
-// modules/enrollments/enrollments.repository.js — data access for enrollments.
 import { query } from '../../config/db.js';
 
-/** Current (non-dropped) enrollments of one student in non-archived courses, with section staff. */
 export async function findActiveByStudentId(studentId) {
   const { rows } = await query(
     `SELECT e.enrollment_id, e.status, e.enrolled_at,

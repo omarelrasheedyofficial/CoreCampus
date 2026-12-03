@@ -1,4 +1,3 @@
-// SectionCard — one lecture section the lecturer teaches, linking to its student list.
 import { Link } from 'react-router-dom';
 import { FlaskConical, Users } from 'lucide-react';
 

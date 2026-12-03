@@ -1,7 +1,3 @@
-// config/storage.js — the only place that talks to Supabase Storage.
-// Buckets are private: files are never publicly reachable. The backend checks the user's
-// permissions first, then uses the service-role client to read or write the object (doc §4.5).
-// (Shared file: keep identical in every portal's backend.)
 import { createSupabaseAdmin } from './supabase.js';
 
 function bucket(name) {
@@ -13,7 +9,6 @@ export async function uploadObject(bucketName, key, buffer, contentType) {
   if (error) throw new Error(`Storage upload failed: ${error.message}`);
 }
 
-/** @returns {Promise<Buffer>} */
 export async function downloadObject(bucketName, key) {
   const { data, error } = await bucket(bucketName).download(key);
   if (error) throw new Error(`Storage download failed: ${error.message}`);

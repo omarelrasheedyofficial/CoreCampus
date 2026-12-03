@@ -77,10 +77,8 @@ export function watchAwayTimeout({
   const reportedAway = () => visibilityDocument.visibilityState === 'hidden' && !hasFocus();
   const stillPainting = () => lastPaintAt !== null && now() - lastPaintAt < PAINT_GRACE_MS;
 
-  // While a countdown runs, watch whether the page is still being drawn.
   const onFrame = () => {
     if (stopped || expired) return;
-    // A resumed frame must not erase time spent genuinely away.
     extendSharedDeadline();
     if (deadline !== null && now() >= deadline && !stillPainting()) {
       fire();
@@ -108,7 +106,6 @@ export function watchAwayTimeout({
 
   const reset = () => {
     clearTimer();
-    // Keep checking paint when an embedded browser incorrectly reports hidden.
     if (!reportedAway() || !stillPainting()) stopPaintWatch();
     deadline = null;
     awaySince = null;
@@ -140,10 +137,8 @@ export function watchAwayTimeout({
     else fire();
   };
 
-  /** The user is demonstrably present: honour an already-passed deadline, otherwise cancel. */
   const markPresent = () => {
     if (stopped || expired) return;
-    // A hidden duplicate must respect activity in another tab of this session.
     extendSharedDeadline();
     if (deadline !== null && now() >= deadline && !stillPainting()) {
       fire();
@@ -157,7 +152,6 @@ export function watchAwayTimeout({
 
   const startPresenceWatch = () => {
     if (!sharingPresence || presenceTimer !== null || stopped || expired) return;
-    // This is a presence heartbeat, not an idle/logout countdown.
     presenceTimer = schedule(() => {
       presenceTimer = null;
       if (stopped || expired) return;
@@ -170,11 +164,8 @@ export function watchAwayTimeout({
     if (stopped || expired) return;
     if (reportedAway()) {
       stopPresenceWatch();
-      // Give all tabs a full timeout after the last visible tab leaves.
-      // A tab that starts hidden must never fabricate active presence.
       if (wasPresent) publishPresence(true);
       wasPresent = false;
-      // Repeated hidden events must not extend the original deadline.
       if (deadline === null) {
         awaySince = now();
         deadline = awaySince + timeoutMs;
@@ -196,7 +187,6 @@ export function watchAwayTimeout({
     reset();
     stopPaintWatch();
     stopPresenceWatch();
-    // Do not erase the timestamp: another visible tab may still be using it.
     visibilityDocument.removeEventListener('visibilitychange', evaluate);
     activityTarget?.removeEventListener('blur', evaluate);
     ACTIVITY_EVENTS.forEach((type) => activityTarget?.removeEventListener(type, markPresent));

@@ -1,5 +1,3 @@
-// modules/grading/grading.routes.js — grading and gradebook. Mounted at /api.
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { Router } from 'express';
 import { authenticate } from '../../middleware/auth.middleware.js';
 import { requireRole } from '../../middleware/role.middleware.js';

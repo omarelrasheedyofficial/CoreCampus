@@ -1,5 +1,3 @@
-// AnnouncementItem — one announcement. The message is rendered as plain text (no HTML), so any
-// markup a sender typed is displayed literally instead of executed (doc §6.1).
 import { Link } from 'react-router-dom';
 import { formatDateTime } from '../utils/format.js';
 

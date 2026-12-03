@@ -1,13 +1,8 @@
-// modules/submissions/submissions.repository.js — student submissions as seen by their teacher.
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { query } from '../../config/db.js';
 import { TEACHING } from '../../config/teaching.js';
 
 const T = TEACHING;
 
-/**
- * Every student currently in the assignment's section (not dropped), with their submission if any.
- */
 export async function listForAssignment(assignmentId) {
   const { rows } = await query(
     `SELECT e.enrollment_id, u.full_name, u.email, st.university_id,
@@ -27,7 +22,6 @@ export async function listForAssignment(assignmentId) {
   return rows;
 }
 
-/** One submission with what is needed for ownership checks and grading. */
 export async function findById(submissionId) {
   const { rows } = await query(
     `SELECT sub.submission_id, sub.assignment_id, sub.student_id, sub.storage_key, sub.original_filename,

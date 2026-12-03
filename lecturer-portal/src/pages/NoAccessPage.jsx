@@ -1,5 +1,3 @@
-// pages/NoAccessPage.jsx — signed in, but this account lacks the role this portal serves.
-// Points the user to the portals their roles do allow.
 import { ShieldAlert } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { otherPortalsFor, ROLE_LABELS, THIS_PORTAL_NAME, THIS_PORTAL_ROLE } from '../config/portals.js';

@@ -1,4 +1,3 @@
-// layouts/AdminLayout.jsx — sidebar + top bar shell around every administrator page.
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { BookOpen, CalendarDays, LayoutDashboard, UserRound, Users } from 'lucide-react';

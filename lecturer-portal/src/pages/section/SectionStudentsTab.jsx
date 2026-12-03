@@ -1,4 +1,3 @@
-// pages/section/SectionStudentsTab.jsx — students enrolled in the section, with search.
 import { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Search } from 'lucide-react';

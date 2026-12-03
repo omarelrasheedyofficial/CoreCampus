@@ -1,4 +1,3 @@
-// pages/SemestersPage.jsx — create, edit and delete academic semesters.
 import { useEffect, useState } from 'react';
 import { Pencil, Trash2 } from 'lucide-react';
 import { createSemester, deleteSemester, fetchSemesters, updateSemester } from '../api/admin.api.js';

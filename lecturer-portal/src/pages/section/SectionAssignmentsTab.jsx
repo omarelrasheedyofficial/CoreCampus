@@ -1,6 +1,3 @@
-// pages/section/SectionAssignmentsTab.jsx — create, edit and delete the section's assignments and
-// deadlines; open one to see submissions and grade them.
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { useEffect, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 import { Pencil, Plus, Trash2 } from 'lucide-react';

@@ -1,4 +1,3 @@
-// pages/AnnouncementsPage.jsx — course and lab announcements from all the student's courses.
 import { Megaphone } from 'lucide-react';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';

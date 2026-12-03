@@ -1,5 +1,3 @@
-// From this folder: node start-all.mjs
-// Keep the terminal open. Ctrl+C stops the servers started by this command.
 import fs from 'node:fs';
 import path from 'node:path';
 import net from 'node:net';
@@ -44,10 +42,6 @@ async function isReady(service) {
   }
 }
 
-/**
- * Opens a plain TCP connection to the database host. A timeout here means the network (e.g. a
- * campus Wi-Fi that only allows web traffic) blocks the Postgres port — no app setting can fix that.
- */
 function checkDatabaseReachable(databaseUrl, timeoutMs = 6000) {
   const { hostname, port } = new URL(databaseUrl);
   return new Promise((resolve) => {

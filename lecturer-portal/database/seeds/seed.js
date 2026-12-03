@@ -1,20 +1,11 @@
-// database/seeds/seed.js — fictional development data (doc §8.4: no real people or grades).
-// Usage (from backend/): npm run db:seed     — run db:migrate first.
-//
-// 1. Creates (or reuses) Supabase Auth accounts for the test users — passwords are hashed by
-//    Supabase Auth; CampusCore never stores them.
-// 2. Inserts users, roles, profiles, semesters, courses, sections and enrollments.
-// Safe to run repeatedly: existing rows are reused, nothing is duplicated.
 import { env } from '../../backend/src/config/env.js';
 import pool, { withTransaction } from '../../backend/src/config/db.js';
 import { createSupabaseAdmin } from '../../backend/src/config/supabase.js';
 
-// ── Seed data ─────────────────────────────────────────────────────────
 const USERS = [
   { email: 'admin@campuscore.test', fullName: 'Amira Hassan', roles: ['admin'] },
   { email: 'k.mostafa@campuscore.test', fullName: 'Dr. Karim Mostafa', roles: ['lecturer'],
     staff: { employeeNumber: 'EMP-1001', department: 'Computer Science', academicTitle: 'Associate Professor' } },
-  // Multi-role example: lecturer who is also an administrator
   { email: 'l.nabil@campuscore.test', fullName: 'Dr. Laila Nabil', roles: ['lecturer', 'admin'],
     staff: { employeeNumber: 'EMP-1002', department: 'Computer Science', academicTitle: 'Professor' } },
   { email: 'o.fathy@campuscore.test', fullName: 'Omar Fathy', roles: ['lab_teacher'],
@@ -31,7 +22,6 @@ const USERS = [
     student: { universityId: '20230005', major: 'Computer Engineering', academicYear: 3 } },
   { email: 'student6@campuscore.test', fullName: 'Farida Khaled', roles: ['student'],
     student: { universityId: '20220006', major: 'Computer Science', academicYear: 4 } },
-  // Student with no enrollments (to see the empty state)
   { email: 'student3@campuscore.test', fullName: 'Ahmed Tarek', roles: ['student'],
     student: { universityId: '20240003', major: 'Information Systems', academicYear: 2 } },
 ];
@@ -41,7 +31,6 @@ const SEMESTERS = [
   { name: 'Fall 2026', startDate: '2026-09-19', endDate: '2027-01-15' },
 ];
 
-// sections: lecture → lecturer email; labs → lab teacher email
 const COURSES = [
   { semester: 'Fall 2026', code: 'CS301', title: 'Information Security',
     description: 'Principles of confidentiality, integrity and availability; cryptography basics; secure software design.',
@@ -65,7 +54,6 @@ const COURSES = [
     labs: { 'Lab A': 'n.adel@campuscore.test' } },
 ];
 
-// dueInDays is relative to the day the seed runs (negative = deadline already passed)
 const ASSIGNMENTS = [
   { semester: 'Fall 2026', course: 'CS301', type: 'lecture', section: 'L1', createdBy: 'k.mostafa@campuscore.test',
     title: 'Assignment 1 – Threat modelling', dueInDays: 14,
@@ -107,7 +95,6 @@ const ENROLLMENTS = [
   { student: 'student6@campuscore.test', semester: 'Fall 2026', course: 'CS305', lecture: 'L1', lab: 'Lab A', status: 'dropped' },
 ];
 
-// ── Supabase Auth accounts ────────────────────────────────────────────
 async function ensureAuthUsers(emails, password) {
   const supabase = createSupabaseAdmin();
   const existing = new Map();
@@ -133,7 +120,6 @@ async function ensureAuthUsers(emails, password) {
   return ids;
 }
 
-// ── Application data ──────────────────────────────────────────────────
 async function insertOrGet(client, insertSql, insertParams, selectSql, selectParams) {
   const inserted = await client.query(insertSql, insertParams);
   if (inserted.rows[0]) return Object.values(inserted.rows[0])[0];
@@ -201,8 +187,8 @@ async function seedAppData(client, authIds) {
     ));
   }
 
-  const courseIds = new Map(); // "Fall 2026|CS301" → id
-  const lectureIds = new Map(); // "Fall 2026|CS301|L1" → id
+  const courseIds = new Map();
+  const lectureIds = new Map();
   const labIds = new Map();
   for (const c of COURSES) {
     const semesterId = semesterIds.get(c.semester);
@@ -256,7 +242,6 @@ async function seedAppData(client, authIds) {
   }
   console.log(`  data   ${ENROLLMENTS.length} enrollments`);
 
-  // Assignments (deadlines relative to the seeding day) and announcements; skipped if present.
   for (const a of ASSIGNMENTS) {
     const key = `${a.semester}|${a.course}`;
     const sectionId = a.type === 'lab' ? labIds.get(`${key}|${a.section}`) : lectureIds.get(`${key}|${a.section}`);

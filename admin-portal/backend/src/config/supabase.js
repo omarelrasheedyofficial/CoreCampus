@@ -13,12 +13,16 @@ export async function verifyAccessToken(token) {
     issuer,
     audience: 'authenticated',
   });
+  if (typeof payload.sub !== 'string' || !payload.sub ||
+      typeof payload.session_id !== 'string' || !payload.session_id) {
+    throw new Error('Access token is missing its user or session ID.');
+  }
   return {
     authUserId: payload.sub,
+    sessionId: payload.session_id,
     email: payload.email,
-    // Set by the admin portal on new accounts; only the service role can change app_metadata.
     mustChangePassword: payload.app_metadata?.must_change_password === true,
-    amr: Array.isArray(payload.amr) ? payload.amr : [], // how this session was opened (password, recovery…)
+    amr: Array.isArray(payload.amr) ? payload.amr : [],
   };
 }
 

@@ -1,4 +1,3 @@
-// CourseCard — one enrolled course with its lecture/lab sections and teaching staff.
 import { Link } from 'react-router-dom';
 import { FlaskConical, Presentation } from 'lucide-react';
 

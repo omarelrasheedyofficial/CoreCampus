@@ -1,7 +1,3 @@
-// modules/grading/grading.service.js — grading and feedback for the teacher's own assignments, and
-// the section gradebook (academic / lab progress). Lecturers grade lecture work only; lab teachers
-// lab work only; lecturers see lab results read-only (doc §2.2.2–2.2.3). Grade changes are audited.
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { AUDIT_EVENTS, logAuditEvent } from '../../config/audit.js';
 import { getOwnedSection, TEACHING } from '../../config/teaching.js';
 import { optionalString, requiredGrade } from '../../utils/validation.js';
@@ -36,11 +32,6 @@ function average(cells) {
   return grades.length ? Math.round((grades.reduce((a, b) => a + b, 0) / grades.length) * 100) / 100 : null;
 }
 
-/**
- * Gradebook for one of the teacher's sections: every student × this section's assignments.
- * In the lecturer portal it also includes the course's lab assignments (read-only), each shown
- * only for students of the lab section it belongs to.
- */
 export async function getGradebook(user, rawSectionId) {
   const section = await getOwnedSection(user, rawSectionId);
   const sectionId = section[TEACHING.sectionColumn];

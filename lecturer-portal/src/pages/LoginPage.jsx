@@ -1,4 +1,3 @@
-// pages/LoginPage.jsx — email/password sign-in through Supabase Auth.
 import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { GraduationCap, LogIn } from 'lucide-react';
@@ -8,7 +7,7 @@ import { THIS_PORTAL_NAME } from '../config/portals.js';
 
 export default function LoginPage() {
   const { status, error: sessionError, signIn } = useAuth();
-  const notice = useLocation().state?.notice; // e.g. after choosing a new password
+  const notice = useLocation().state?.notice;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [formError, setFormError] = useState('');
@@ -26,7 +25,6 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await signIn(email.trim(), password);
-      // On success the auth listener loads the profile and this page redirects.
     } catch (err) {
       setFormError(err.message);
     } finally {

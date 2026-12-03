@@ -1,6 +1,3 @@
-// modules/courses/courses.service.js — course catalogue per semester (admin only, doc §2.2.4).
-// A course is created on its own. Its doctors and teacher assistants are added afterwards
-// (sections module): each doctor has a lecture group and each TA a lab group inside the course.
 import { AppError } from '../../middleware/error.middleware.js';
 import { optionalId, optionalString, requiredBoolean, requiredId, requiredString } from '../../utils/validation.js';
 import * as semestersRepository from '../semesters/semesters.repository.js';
@@ -19,8 +16,8 @@ function toDto(row) {
     lectureSectionCount: row.lecture_section_count,
     labSectionCount: row.lab_section_count,
     activeEnrollments: row.active_enrollments,
-    lecturerNames: row.lecturer_names ?? [], // doctors teaching the course (lecture groups)
-    labTeacherNames: row.lab_teacher_names ?? [], // teacher assistants (lab groups)
+    lecturerNames: row.lecturer_names ?? [],
+    labTeacherNames: row.lab_teacher_names ?? [],
   };
 }
 

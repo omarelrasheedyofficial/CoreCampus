@@ -1,5 +1,3 @@
-// modules/assignments/assignments.routes.js — assignments of the teacher's sections. Mounted at /api.
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { Router } from 'express';
 import { authenticate } from '../../middleware/auth.middleware.js';
 import { requireRole } from '../../middleware/role.middleware.js';

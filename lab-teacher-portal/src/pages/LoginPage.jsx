@@ -7,7 +7,7 @@ import { THIS_PORTAL_NAME } from '../config/portals.js';
 
 export default function LoginPage() {
   const { status, error: sessionError, signIn } = useAuth();
-  const notice = useLocation().state?.notice; // e.g. after choosing a new password
+  const notice = useLocation().state?.notice;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [formError, setFormError] = useState('');

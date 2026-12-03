@@ -1,4 +1,3 @@
-// Sidebar — portal navigation. `items`: [{ to, label, icon }]
 import { NavLink } from 'react-router-dom';
 import { GraduationCap } from 'lucide-react';
 

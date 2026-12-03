@@ -1,21 +1,13 @@
-// modules/courses/courses.repository.js — course data visible to an enrolled student.
 import { query } from '../../config/db.js';
 
-/**
- * SQL condition: the item (alias `item`) is visible to the student's enrollment (alias `e`):
- * course-wide items, or items for the student's own lecture or lab section.
- * Shared by the materials, assignments and announcements repositories.
- */
 export const VISIBLE_TO_ENROLLMENT = `
   item.course_id = e.course_id AND (
     (item.lecture_section_id IS NULL AND item.lab_section_id IS NULL)
     OR item.lecture_section_id = e.lecture_section_id
     OR item.lab_section_id = e.lab_section_id)`;
 
-/** Enrollment statuses that still give read access to a course. */
 export const READABLE_STATUSES = `('active', 'completed')`;
 
-/** The student's enrollment in a (non-archived) course with sections and teachers, or null. */
 export async function findEnrolledCourse(studentId, courseId) {
   const { rows } = await query(
     `SELECT e.enrollment_id, e.status, e.enrolled_at, e.lecture_section_id, e.lab_section_id,

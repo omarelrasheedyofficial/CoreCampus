@@ -1,4 +1,3 @@
-// modules/materials/materials.routes.js — materials (student portal). Mounted at /api.
 import { Router } from 'express';
 import { authenticate } from '../../middleware/auth.middleware.js';
 import { requireRole, ROLES } from '../../middleware/role.middleware.js';

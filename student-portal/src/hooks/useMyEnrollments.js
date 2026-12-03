@@ -1,4 +1,3 @@
-// hooks/useMyEnrollments.js — loads the student's enrollments (shared by Dashboard and My Courses).
 import { useCallback, useEffect, useState } from 'react';
 import { fetchMyEnrollments } from '../api/enrollments.api.js';
 
@@ -31,10 +30,6 @@ function todayIso() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-/**
- * The semester to highlight: the one running today, otherwise the most recent one
- * the student is enrolled in. Semester dates arrive as 'YYYY-MM-DD' strings.
- */
 export function pickCurrentSemester(enrollments) {
   const semesters = [...new Map(enrollments.map((e) => [e.semester.semesterId, e.semester])).values()];
   if (semesters.length === 0) return null;

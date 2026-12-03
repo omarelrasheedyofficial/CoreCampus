@@ -1,5 +1,3 @@
-// modules/courses/courses.service.js — a student may open only courses they are enrolled in
-// (doc §2.2.1: "access courses in which they are not enrolled" is restricted).
 import { AppError } from '../../middleware/error.middleware.js';
 import { requiredId } from '../../utils/validation.js';
 import * as coursesRepository from './courses.repository.js';
@@ -8,7 +6,6 @@ function requireStudent(user) {
   if (!user.studentId) throw new AppError('No student profile is linked to this account.', 403);
 }
 
-/** Returns the enrollment row, or throws 404 (not enrolled / archived — no information leaked). */
 export async function getEnrollmentOrFail(user, rawCourseId) {
   requireStudent(user);
   const row = await coursesRepository.findEnrolledCourse(user.studentId, requiredId(rawCourseId, 'course id'));

@@ -1,5 +1,3 @@
-// pages/section/SectionMaterialsTab.jsx — upload, list, rename, download and delete
-// the lecture materials of one section.
 import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Download, FileText, Pencil, Trash2 } from 'lucide-react';
@@ -22,7 +20,7 @@ export default function SectionMaterialsTab() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [editing, setEditing] = useState(null); // { materialId, title }
+  const [editing, setEditing] = useState(null);
   const [busyId, setBusyId] = useState(null);
 
   useEffect(() => {
@@ -53,7 +51,7 @@ export default function SectionMaterialsTab() {
   async function handleUpload(input) {
     setError('');
     setNotice('');
-    const material = await uploadSectionMaterial(section.sectionId, input); // errors shown by the form
+    const material = await uploadSectionMaterial(section.sectionId, input);
     setMaterials((items) => [material, ...items]);
     setNotice(`Uploaded "${material.title}".`);
   }

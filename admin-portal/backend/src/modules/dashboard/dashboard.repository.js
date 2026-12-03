@@ -1,4 +1,3 @@
-// modules/dashboard/dashboard.repository.js — counts for the administrator dashboard.
 import { query } from '../../config/db.js';
 
 export async function getCounts() {

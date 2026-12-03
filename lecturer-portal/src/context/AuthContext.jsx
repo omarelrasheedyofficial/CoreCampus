@@ -6,8 +6,6 @@ import { watchAwayTimeout } from '../utils/awayTimeout.js';
 const AWAY_TIMEOUT_MS = 60 * 60 * 1000;
 const AuthContext = createContext(null);
 
-// Report incorrect login credentials to CampusCore audit logs (never the password).
-// Best effort: a failed or slow report (max 5 s) never replaces the sign-in error message.
 async function reportFailedLogin(email) {
   try {
     const response = await fetch('/api/auth/login-failed', {
@@ -43,10 +41,8 @@ export function AuthProvider({ children }) {
       timeoutMs: AWAY_TIMEOUT_MS,
       presenceKey: `campuscore:last-present:${authUserId}`,
       onTimeout: (info) => {
-        // Tell the user why they are on the login page; details help diagnose browser quirks.
         console.info('[CampusCore] Signed out after being away from the page.', info);
         setError(`You were signed out after ${AWAY_TIMEOUT_MS / 1000} seconds away from the page.`);
-        // ProtectedRoute redirects when Supabase reports the signed-out session.
         supabase.auth.signOut({ scope: 'local' })
           .then(({ error: signOutError }) => {
             if (signOutError) throw signOutError;
@@ -120,7 +116,6 @@ export function AuthProvider({ children }) {
     await supabase.auth.signOut();
   }, []);
 
-  // Reload the account (e.g. after the first-login password change clears mustChangePassword).
   const refreshUser = useCallback(async () => {
     setUser(await fetchCurrentUser());
   }, []);

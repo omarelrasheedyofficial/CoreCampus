@@ -1,4 +1,3 @@
-// modules/lecture-sections/lecture-sections.routes.js — /api/lecture-sections (lecturer portal)
 import { Router } from 'express';
 import { authenticate } from '../../middleware/auth.middleware.js';
 import { requireRole, ROLES } from '../../middleware/role.middleware.js';

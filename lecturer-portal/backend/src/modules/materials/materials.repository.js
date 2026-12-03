@@ -1,5 +1,3 @@
-// modules/materials/materials.repository.js — data access for course materials (metadata only;
-// file contents live in Supabase Storage under `storage_key`).
 import { query } from '../../config/db.js';
 
 const SELECT_MATERIAL = `
@@ -20,7 +18,6 @@ export async function findByLectureSection(lectureSectionId) {
   return rows;
 }
 
-/** One material with the lecturer of its lecture section (null for lab/course-wide materials). */
 export async function findById(materialId) {
   const { rows } = await query(
     `SELECT m.material_id, m.lecture_section_id, m.lab_section_id, m.title, m.storage_key,
@@ -55,7 +52,6 @@ export async function updateTitle(materialId, title) {
   await query('UPDATE course_materials SET title = $2 WHERE material_id = $1', [materialId, title]);
 }
 
-/** Deletes inside a caller-provided transaction client. */
 export async function deleteById(client, materialId) {
   await client.query('DELETE FROM course_materials WHERE material_id = $1', [materialId]);
 }

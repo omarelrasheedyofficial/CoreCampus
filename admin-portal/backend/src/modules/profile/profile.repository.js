@@ -1,5 +1,3 @@
-// modules/profile/profile.repository.js — the signed-in user's own profile.
-// (Shared module: keep identical in every portal's backend.)
 import { query } from '../../config/db.js';
 
 export async function findByUserId(userId) {
@@ -16,7 +14,6 @@ export async function findByUserId(userId) {
   return rows[0] ?? null;
 }
 
-/** Updates the phone number on whichever profiles (student / staff) the user has. */
 export async function updatePhone(userId, phoneNumber) {
   await query('UPDATE students SET phone_number = $2 WHERE user_id = $1', [userId, phoneNumber]);
   await query('UPDATE staff SET phone_number = $2 WHERE user_id = $1', [userId, phoneNumber]);

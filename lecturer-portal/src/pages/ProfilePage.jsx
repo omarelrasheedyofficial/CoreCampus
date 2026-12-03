@@ -1,5 +1,3 @@
-// pages/ProfilePage.jsx — view own profile and update contact phone (doc §2.2: "update own profile").
-// Name, email, IDs and roles are managed by the administration. (Shared file: identical in every portal.)
 import { useEffect, useState } from 'react';
 import { fetchProfile, updateProfile } from '../api/profile.api.js';
 import { ROLE_LABELS } from '../config/portals.js';

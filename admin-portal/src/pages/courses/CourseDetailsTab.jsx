@@ -1,4 +1,3 @@
-// pages/courses/CourseDetailsTab.jsx — edit course code, title, description and archive state.
 import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { updateCourse } from '../../api/admin.api.js';

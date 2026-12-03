@@ -1,6 +1,3 @@
-// utils/validation.js — small server-side input validators (doc §6.2: validate incoming data).
-// Each returns the cleaned value or throws a 400 AppError with a user-facing message.
-// (Shared file: keep identical in every portal's backend.)
 import { AppError } from '../middleware/error.middleware.js';
 
 const PG_INTEGER_MAX = 2_147_483_647;
@@ -14,7 +11,6 @@ export function requiredString(value, field, { max = 200, min = 1 } = {}) {
   return text;
 }
 
-/** Empty / missing → null. */
 export function optionalString(value, field, { max = 200 } = {}) {
   if (value === undefined || value === null) return null;
   if (typeof value !== 'string') throw new AppError(`${field} must be text.`, 400);
@@ -25,7 +21,6 @@ export function optionalString(value, field, { max = 200 } = {}) {
 }
 
 
-/** Empty / missing phone numbers are allowed; otherwise accept at most 15 digits. */
 export function optionalPhoneNumber(value) {
   const phone = optionalString(value, 'Phone number', { max: 16 });
   if (phone !== null && !/^\+?[0-9]{1,15}$/.test(phone)) {
@@ -42,7 +37,6 @@ export function requiredId(value, field = 'id') {
   return id;
 }
 
-/** Empty / missing → null. */
 export function optionalId(value, field) {
   if (value === undefined || value === null || value === '') return null;
   return requiredId(value, field);
@@ -54,7 +48,6 @@ export function requiredEmail(value) {
   return email;
 }
 
-/** A real calendar date in YYYY-MM-DD form (rejects e.g. 2027-02-31, which JS would roll over). */
 export function requiredDate(value, field) {
   const valid =
     typeof value === 'string' &&
@@ -64,7 +57,6 @@ export function requiredDate(value, field) {
   return value;
 }
 
-/** An ISO-8601 date-time (e.g. from <input type="datetime-local"> converted with toISOString()). */
 export function requiredDateTime(value, field) {
   const date = typeof value === 'string' && value.trim() ? new Date(value) : null;
   if (!date || Number.isNaN(date.getTime())) throw new AppError(`${field} must be a valid date and time.`, 400);
@@ -73,7 +65,6 @@ export function requiredDateTime(value, field) {
   return date;
 }
 
-/** A grade between 0 and 100 with at most two decimals (doc §4.4). */
 export function requiredGrade(value) {
   const n = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
   if (typeof n !== 'number' || !Number.isFinite(n) || n < 0 || n > 100) {
@@ -102,10 +93,6 @@ export function oneOf(value, field, allowed) {
   return value;
 }
 
-/**
- * Password rules for new accounts (doc §6.6): at least 10 characters with an upper-case letter,
- * a lower-case letter and a digit. Supabase Auth hashes it (bcrypt); CampusCore never stores it.
- */
 export function requiredPassword(value) {
   if (typeof value !== 'string' || value.length < 10 || value.length > 72) {
     throw new AppError('Password must be 10–72 characters long.', 400);

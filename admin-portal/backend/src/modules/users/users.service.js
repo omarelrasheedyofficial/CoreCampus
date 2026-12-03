@@ -1,6 +1,3 @@
-// modules/users/users.service.js — administrator management of university accounts (doc §2.2.4).
-// Admins create/activate/deactivate users and assign roles; they never see passwords and have
-// no access to grades or submissions here.
 import { withTransaction } from '../../config/db.js';
 import { AUDIT_EVENTS, logAuditEvent } from '../../config/audit.js';
 import { createAuthUser, deleteAuthUser, sendPasswordResetEmail, setAuthUserBlocked } from '../../config/identity.js';
@@ -94,10 +91,6 @@ export async function getUser(rawUserId) {
   return toDto(await getExisting(rawUserId));
 }
 
-/**
- * Creates the Supabase Auth account, then the CampusCore user, roles and profile in one transaction.
- * If the database step fails, the new Auth account is deleted again.
- */
 export async function createUser(actor, body = {}) {
   const fullName = requiredString(body.fullName, 'Full name', { max: 150 });
   const email = requiredEmail(body.email);
@@ -153,12 +146,6 @@ export async function updateUser(rawUserId, body = {}) {
   return toDto(await usersRepository.findById(user.user_id));
 }
 
-/**
- * Emails the user a one-time "choose a new password" link (for someone who cannot use
- * Forgot password themselves). The administrator never sees or sets the new password.
- * `redirectTo` is the reset page of the portal the user works in; Supabase only accepts it when
- * it is in the project's Redirect URLs list.
- */
 export async function sendPasswordReset(actor, rawUserId, body = {}) {
   const user = await getExisting(rawUserId);
   if (!user.is_active) throw new AppError('This account is deactivated. Activate it first.', 400);
@@ -191,7 +178,6 @@ export async function sendPasswordReset(actor, rawUserId, body = {}) {
   });
 }
 
-/** Activates/deactivates in CampusCore and blocks/unblocks sign-in at Supabase Auth together. */
 export async function setActive(actor, rawUserId, body = {}) {
   const user = await getExisting(rawUserId);
   const isActive = requiredBoolean(body.isActive, 'isActive');
@@ -200,7 +186,7 @@ export async function setActive(actor, rawUserId, body = {}) {
   }
   await withTransaction(async (client) => {
     await usersRepository.setActive(client, user.user_id, isActive);
-    await setAuthUserBlocked(user.auth_user_id, !isActive); // failure rolls back the DB change
+    await setAuthUserBlocked(user.auth_user_id, !isActive);
   });
   if (isActive !== user.is_active) {
     await logAuditEvent({
@@ -214,10 +200,6 @@ export async function setActive(actor, rawUserId, body = {}) {
   return toDto(await usersRepository.findById(user.user_id));
 }
 
-/**
- * Replaces a user's roles. Teaching roles need a staff profile, the student role a student
- * profile; a role cannot be removed while it is still in use, and admins keep their own admin role.
- */
 export async function setRoles(actor, rawUserId, body = {}) {
   const user = await getExisting(rawUserId);
   const roles = parseRoles(body.roles);

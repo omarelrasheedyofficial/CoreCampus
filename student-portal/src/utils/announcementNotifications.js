@@ -15,11 +15,9 @@ export function saveReadAnnouncements(key, ids) {
   try {
     localStorage.setItem(key, JSON.stringify(ids.slice(-1000)));
   } catch {
-    // Read state still works for this session when browser storage is unavailable.
   }
 }
 
-/** Refresh while visible, without overlapping requests or updating an unmounted account. */
 export function startAnnouncementPolling({ fetchItems, onItems, onError, onSettled, target = window, visibility = document }) {
   let stopped = false;
   let pending = false;

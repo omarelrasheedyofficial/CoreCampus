@@ -1,12 +1,12 @@
-// modules/users/users.routes.js — /api/users (administrator portal)
 import { Router } from 'express';
 import { authenticate } from '../../middleware/auth.middleware.js';
+import { requireEmailOtp } from '../../middleware/emailOtp.middleware.js';
 import { requireRole, ROLES } from '../../middleware/role.middleware.js';
 import * as c from './users.controller.js';
 
 const router = Router();
 
-router.use(authenticate, requireRole(ROLES.ADMIN));
+router.use(authenticate, requireEmailOtp, requireRole(ROLES.ADMIN));
 
 router.get('/lookup/staff', c.listStaff);
 router.get('/lookup/students', c.searchStudents);

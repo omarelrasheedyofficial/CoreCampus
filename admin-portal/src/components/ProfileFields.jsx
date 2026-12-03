@@ -1,10 +1,7 @@
-// ProfileFields — inputs for a student or staff profile. `value` is the profile object,
-// `onChange(nextValue)` receives the updated copy.
 import PhoneInput from './PhoneInput.jsx';
 import { DEPARTMENTS, ACADEMIC_TITLES } from '../config/profileOptions.js';
 
 function ProfileSelect({ value, onChange, options, placeholder }) {
-  // Keep existing values selectable when editing older profiles.
   const choices = value && !options.includes(value) ? [value, ...options] : options;
   return (
     <select value={value ?? ''} onChange={onChange}>
@@ -62,7 +59,6 @@ export function StaffProfileFields({ value, onChange }) {
   );
 }
 
-/** Role dropdown; keep existing multiple-role assignments selected until changed. */
 export function RoleSelect({ value, onChange, labels }) {
   const selected = value.join(',');
   return (

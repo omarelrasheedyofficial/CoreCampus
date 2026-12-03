@@ -1,6 +1,3 @@
-// pages/SectionPage.jsx — one of the lecturer's lecture sections: header + tabs.
-// The tab pages receive the loaded section through the router outlet context.
-// The backend refuses sections not assigned to this lecturer (403); the page shows that message.
 import { Link, NavLink, Outlet, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useApi } from '../hooks/useApi.js';

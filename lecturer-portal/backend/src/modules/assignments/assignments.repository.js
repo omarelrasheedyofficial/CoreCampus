@@ -1,6 +1,3 @@
-// modules/assignments/assignments.repository.js — data access for this portal's assignments
-// (lecture assignments in the lecturer portal, lab assignments in the lab-teacher portal).
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { query } from '../../config/db.js';
 import { TEACHING } from '../../config/teaching.js';
 
@@ -31,7 +28,6 @@ export async function findOne(assignmentId) {
   return rows[0] ?? null;
 }
 
-/** Assignment with the staff member currently assigned to its section (for ownership checks). */
 export async function findWithOwner(assignmentId) {
   const { rows } = await query(
     `SELECT a.assignment_id, a.course_id, a.${T.sectionColumn} AS section_id, a.assignment_type,

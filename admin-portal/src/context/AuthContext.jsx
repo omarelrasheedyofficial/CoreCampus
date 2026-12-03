@@ -3,12 +3,10 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import { supabase } from '../api/supabaseClient.js';
 import { fetchCurrentUser } from '../api/auth.api.js';
 import { watchAwayTimeout } from '../utils/awayTimeout.js';
-
+import { getEmailOtpStatus } from '../api/emailOtp.api.js';
 const AWAY_TIMEOUT_MS = 60 * 60 * 1000;
 const AuthContext = createContext(null);
 
-// Report incorrect login credentials to CampusCore audit logs (never the password).
-// Best effort: a failed or slow report (max 5 s) never replaces the sign-in error message.
 async function reportFailedLogin(email) {
   try {
     const response = await fetch('/api/auth/login-failed', {
@@ -39,17 +37,25 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
+  const [otpVersion, setOtpVersion] = useState(0);
+  const [sessionToken, setSessionToken] = useState(null);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) =>
-      setAuthUserId(data.session?.user.id ?? null)
-    );
-
-    const { data: listener } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
+    function updateSession(session) {
         setAuthUserId(session?.user.id ?? null);
-      }
-    );
+        setSessionToken(session?.access_token ?? null);
+    }
+
+    supabase.auth.getSession().then(({ data }) => {
+        updateSession(data.session);
+    });
+
+    const { data: listener } =
+        supabase.auth.onAuthStateChange(
+            (_event, session) => {
+                updateSession(session);
+            }
+        );
 
     return () => listener.subscription.unsubscribe();
   }, []);
@@ -90,39 +96,50 @@ export function AuthProvider({ children }) {
     if (authUserId === undefined) return;
 
     if (authUserId === null) {
-      setUser(null);
-      setStatus('signedOut');
-      return;
+        setUser(null);
+        setStatus('signedOut');
+        return;
     }
 
+    if (!sessionToken) return;
+
     let cancelled = false;
+
     setStatus('loading');
+    setUser(null);
 
-    fetchCurrentUser()
-      .then((profile) => {
-        if (cancelled) return;
+    getEmailOtpStatus()
+        .then(async ({ verified }) => {
+            if (cancelled) return;
 
-        setUser(profile);
-        setError('');
-        setStatus('ready');
-      })
-      .catch(async (err) => {
-        if (cancelled) return;
+            console.log('Email OTP verified:', verified);
 
-        if (err.status === 401 || err.status === 403) {
-          setError(err.message);
-          await supabase.auth.signOut();
-          return;
-        }
+            if (verified !== true) {
+                setStatus('emailOtpRequired');
+                return;
+            }
 
-        setError(err.message);
-        setStatus('error');
-      });
+            const profile = await fetchCurrentUser();
+
+            if (cancelled) return;
+
+            setUser(profile);
+            setError('');
+            setStatus('ready');
+        })
+        .catch((err) => {
+            if (cancelled) return;
+
+            setUser(null);
+            setError(err.message);
+            setStatus('error');
+        });
 
     return () => {
-      cancelled = true;
+        cancelled = true;
     };
-  }, [authUserId]);
+
+  }, [authUserId, sessionToken, otpVersion]);
 
   const signIn = useCallback(async (email, password) => {
     setError('');
@@ -163,6 +180,10 @@ export function AuthProvider({ children }) {
     setUser(await fetchCurrentUser());
   }, []);
 
+  function completeEmailVerification() {
+    setOtpVersion(previous => previous + 1);
+  }
+
   const value = {
     user,
     status,
@@ -170,6 +191,7 @@ export function AuthProvider({ children }) {
     signIn,
     signOut,
     refreshUser,
+    completeEmailVerification,
     hasRole: (role) => !!user?.roles.includes(role),
   };
 

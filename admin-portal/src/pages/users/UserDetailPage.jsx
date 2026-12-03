@@ -1,4 +1,3 @@
-// pages/users/UserDetailPage.jsx — edit one account: name, active status, roles and profiles.
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
@@ -72,7 +71,6 @@ export default function UserDetailPage() {
   if (!user) return <Alert>{error || 'User not found.'}</Alert>;
 
   const isSelf = me.email.toLowerCase() === user.email.toLowerCase();
-  // Portals this user can sign in to — the reset link opens the chosen one.
   const userPortals = PORTALS.filter((p) => p.url && user.roles.includes(p.role));
   const chosenPortal = userPortals.find((p) => p.role === resetPortal) ?? userPortals[0];
 

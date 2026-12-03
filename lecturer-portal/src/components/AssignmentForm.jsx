@@ -1,5 +1,3 @@
-// AssignmentForm — title, instructions and deadline. Used to create and to edit assignments.
-// (Shared between the lecturer and lab-teacher portals.)
 import { useState } from 'react';
 import Alert from './Alert.jsx';
 import { fromLocalInputValue, toLocalInputValue } from '../utils/format.js';
@@ -21,7 +19,6 @@ export default function AssignmentForm({ initial, heading, submitLabel, onSubmit
     setError('');
     setSaving(true);
     try {
-      // Unchanged deadlines are sent back exactly as stored (avoids minute rounding).
       await onSubmit({ title: title.trim(), instructions, dueAt: changedDue ? fromLocalInputValue(dueAt) : initial.dueAt });
       if (!initial) {
         setTitle('');

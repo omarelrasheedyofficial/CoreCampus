@@ -1,7 +1,3 @@
-// modules/assignments/assignments.service.js — create, edit and delete assignments and their
-// deadlines for the signed-in teacher's own sections. Lecturers manage lecture assignments only,
-// lab teachers lab assignments only (doc §2.2.2–2.2.3).
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { AppError } from '../../middleware/error.middleware.js';
 import { getOwnedSection, TEACHING } from '../../config/teaching.js';
 import { optionalString, requiredDateTime, requiredId, requiredString } from '../../utils/validation.js';
@@ -35,10 +31,6 @@ function parseFields(body = {}, { requireFutureDue }) {
   };
 }
 
-/**
- * Loads an assignment and verifies it is this portal's kind (lecture/lab) and belongs to a
- * section currently assigned to the signed-in teacher. Used by submissions and grading too.
- */
 export async function getOwnedAssignment(user, rawAssignmentId) {
   const assignment = await assignmentsRepository.findWithOwner(requiredId(rawAssignmentId, 'assignment id'));
   if (!assignment || assignment.is_archived) throw new AppError('Assignment not found.', 404);
@@ -70,7 +62,6 @@ export async function createAssignment(user, rawSectionId, body) {
   return toDto(await assignmentsRepository.findOne(id));
 }
 
-/** A changed deadline must be in the future; an unchanged one may already have passed. */
 export async function updateAssignment(user, rawAssignmentId, body = {}) {
   const assignment = await getOwnedAssignment(user, rawAssignmentId);
   const dueChanged = new Date(body.dueAt).getTime() !== new Date(assignment.due_at).getTime();
@@ -79,7 +70,6 @@ export async function updateAssignment(user, rawAssignmentId, body = {}) {
   return toDto(await assignmentsRepository.findOne(assignment.assignment_id));
 }
 
-/** Assignments that already have submissions are kept, so student work is never lost. */
 export async function deleteAssignment(user, rawAssignmentId) {
   const assignment = await getOwnedAssignment(user, rawAssignmentId);
   const { submission_count: submissions } = await assignmentsRepository.findOne(assignment.assignment_id);

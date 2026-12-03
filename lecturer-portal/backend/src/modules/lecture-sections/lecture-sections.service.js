@@ -1,5 +1,3 @@
-// modules/lecture-sections/lecture-sections.service.js — business rules for a lecturer's sections.
-// A lecturer may only see lecture sections assigned to them (doc §2.2.2, §6.6.3).
 import { AppError } from '../../middleware/error.middleware.js';
 import * as sectionsRepository from './lecture-sections.repository.js';
 
@@ -38,10 +36,6 @@ function toSectionDto(row) {
   };
 }
 
-/**
- * Loads a lecture section and verifies the signed-in lecturer is assigned to it.
- * Used by every lecturer operation scoped to a section (students, materials, …).
- */
 export async function getOwnedSection(user, rawSectionId) {
   requireStaff(user);
   const section = await sectionsRepository.findById(parseSectionId(rawSectionId));
@@ -80,6 +74,6 @@ export async function getSectionStudents(user, rawSectionId) {
     universityId: row.university_id,
     major: row.major,
     academicYear: row.academic_year,
-    labSectionName: row.lab_section_name, // null when the student has no lab section
+    labSectionName: row.lab_section_name,
   }));
 }

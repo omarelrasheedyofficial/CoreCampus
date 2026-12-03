@@ -1,4 +1,3 @@
-// modules/lab-sections/lab-sections.routes.js — /api/lab-sections (lab teacher portal)
 import { Router } from 'express';
 import { authenticate } from '../../middleware/auth.middleware.js';
 import { requireRole, ROLES } from '../../middleware/role.middleware.js';

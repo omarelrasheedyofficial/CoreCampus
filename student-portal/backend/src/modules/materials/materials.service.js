@@ -1,5 +1,3 @@
-// modules/materials/materials.service.js — students view and download materials of their own
-// course sections (doc §2.2.1). Files are read from the private bucket after the check.
 import { env } from '../../config/env.js';
 import { downloadObject } from '../../config/storage.js';
 import { AppError } from '../../middleware/error.middleware.js';

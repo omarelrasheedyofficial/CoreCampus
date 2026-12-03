@@ -1,4 +1,3 @@
-// modules/materials/materials.repository.js — learning materials visible to a student.
 import { query } from '../../config/db.js';
 import { READABLE_STATUSES, VISIBLE_TO_ENROLLMENT } from '../courses/courses.repository.js';
 
@@ -22,7 +21,6 @@ export async function listForCourse(studentId, courseId) {
   return rows;
 }
 
-/** The material if this student may access it, otherwise null. */
 export async function findVisible(studentId, materialId) {
   const { rows } = await query(
     `${SELECT_MATERIAL}

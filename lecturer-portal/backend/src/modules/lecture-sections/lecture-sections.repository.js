@@ -1,7 +1,5 @@
-// modules/lecture-sections/lecture-sections.repository.js — data access for lecture sections.
 import { query } from '../../config/db.js';
 
-/** Lecture sections assigned to a lecturer (non-archived courses), with enrolled-student counts. */
 export async function findByLecturer(staffId) {
   const { rows } = await query(
     `SELECT ls.lecture_section_id, ls.section_name,
@@ -22,7 +20,6 @@ export async function findByLecturer(staffId) {
   return rows;
 }
 
-/** One lecture section with its course and semester, or null. */
 export async function findById(lectureSectionId) {
   const { rows } = await query(
     `SELECT ls.lecture_section_id, ls.section_name, ls.lecturer_staff_id,
@@ -37,7 +34,6 @@ export async function findById(lectureSectionId) {
   return rows[0] ?? null;
 }
 
-/** Students enrolled (not dropped) in a lecture section, with their lab section. */
 export async function findStudents(lectureSectionId) {
   const { rows } = await query(
     `SELECT e.enrollment_id, e.status, e.enrolled_at,

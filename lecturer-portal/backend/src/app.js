@@ -1,4 +1,3 @@
-// app.js — Express application for the Lecturer Portal (routes + middleware, no listening).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +19,7 @@ import announcementsRoutes from './modules/announcements/announcements.routes.js
 const app = express();
 
 app.disable('x-powered-by');
-if (env.isProduction) app.set('trust proxy', 1); // behind Render's proxy: rate-limit by real client IP
+if (env.isProduction) app.set('trust proxy', 1);
 app.use(securityHeaders());
 app.use(cors({ origin: env.clientUrl || false }));
 app.use(express.json({ limit: '100kb' }));
@@ -33,17 +32,15 @@ app.get('/api/health', async (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/profile', profileRoutes);
-// Teaching modules (shared with the lab-teacher portal; paths come from config/teaching.js)
-app.use('/api', materialsRoutes); // /api/lecture-sections/:id/materials, /api/materials/:id
-app.use('/api', assignmentsRoutes); // /api/lecture-sections/:id/assignments, /api/assignments/:id
-app.use('/api', submissionsRoutes); // /api/assignments/:id/submissions, /api/submissions/:id/download
-app.use('/api', gradingRoutes); // /api/submissions/:id/grade, /api/lecture-sections/:id/gradebook
-app.use('/api', announcementsRoutes); // /api/lecture-sections/:id/announcements, /api/announcements/:id
+app.use('/api', materialsRoutes);
+app.use('/api', assignmentsRoutes);
+app.use('/api', submissionsRoutes);
+app.use('/api', gradingRoutes);
+app.use('/api', announcementsRoutes);
 app.use('/api/lecture-sections', lectureSectionsRoutes);
 
 app.use('/api', notFound);
 
-// Production: serve the built React app (lecturer-portal/dist) from the same server (doc §5.6).
 const distDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../dist');
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));

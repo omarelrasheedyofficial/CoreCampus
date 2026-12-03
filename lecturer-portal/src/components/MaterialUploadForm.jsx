@@ -1,4 +1,3 @@
-// MaterialUploadForm — title + PDF file. Calls onUpload({ title, file }) and resets on success.
 import { useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
 import Alert from './Alert.jsx';
@@ -19,7 +18,6 @@ export default function MaterialUploadForm({
     const chosen = event.target.files?.[0] ?? null;
     setFile(chosen);
     setError(chosen ? checkPdfFile(chosen) : '');
-    // Suggest a title from the file name when none was typed
     if (chosen && !title.trim()) setTitle(chosen.name.replace(/\.pdf$/i, '').slice(0, 200));
   }
 

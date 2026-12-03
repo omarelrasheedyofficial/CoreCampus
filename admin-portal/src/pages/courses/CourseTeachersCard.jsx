@@ -1,6 +1,3 @@
-// pages/courses/CourseTeachersCard.jsx — the course's "Doctors" and "Teacher assistants" lists.
-// A course can have any number of each. Behind the scenes every doctor has a lecture group and
-// every TA a lab group in the course; each student is placed with one doctor and optionally one TA.
 import { useEffect, useState } from 'react';
 import { Trash2 } from 'lucide-react';
 import { createSection, deleteSection, fetchStaff } from '../../api/admin.api.js';
@@ -11,7 +8,6 @@ function StaffList({ course, kind, title, hint, addLabel, people, candidates, on
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  // Only offer people who are not already teaching this course.
   const taken = new Set(people.map((p) => p.staffId));
   const available = candidates?.filter((s) => !taken.has(s.staffId));
 
@@ -97,7 +93,7 @@ function StaffList({ course, kind, title, hint, addLabel, people, candidates, on
 }
 
 export default function CourseTeachersCard({ course, sections, onChanged }) {
-  const [staff, setStaff] = useState(null); // { lecturers, labTeachers }
+  const [staff, setStaff] = useState(null);
   const [error, setError] = useState('');
 
   useEffect(() => {

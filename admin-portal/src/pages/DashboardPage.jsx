@@ -1,4 +1,3 @@
-// pages/DashboardPage.jsx — administrator overview of users and academic structure.
 import { Link } from 'react-router-dom';
 import { AlertTriangle, BookOpen, CalendarDays, ClipboardList, GraduationCap, UserCheck, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -17,7 +16,6 @@ export default function DashboardPage() {
   return (
     <>
       <PageHeader title={`Welcome, ${user.fullName}`} subtitle="University administration overview" />
-
       {loading && <Loader label="Loading overview…" />}
       {error && <Alert>{error}</Alert>}
 

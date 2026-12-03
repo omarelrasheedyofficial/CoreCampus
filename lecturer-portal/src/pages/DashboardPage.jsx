@@ -1,4 +1,3 @@
-// pages/DashboardPage.jsx — lecturer home: staff profile + current-semester teaching load.
 import { Link } from 'react-router-dom';
 import { BookOpen, CalendarDays, Library, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';

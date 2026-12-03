@@ -1,4 +1,3 @@
-// pages/CoursesPage.jsx — every lecture section assigned to the lecturer, grouped by semester.
 import { Library } from 'lucide-react';
 import { useApi } from '../hooks/useApi.js';
 import { fetchMySections } from '../api/lectureSections.api.js';

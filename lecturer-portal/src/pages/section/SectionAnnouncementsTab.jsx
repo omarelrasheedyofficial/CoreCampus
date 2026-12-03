@@ -1,7 +1,3 @@
-// pages/section/SectionAnnouncementsTab.jsx — publish, edit and delete announcements.
-// Lecturers may address the whole course; lab teachers their lab section.
-// Messages are shown as plain text (React escapes them; no HTML rendering).
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Megaphone, Pencil, Trash2 } from 'lucide-react';

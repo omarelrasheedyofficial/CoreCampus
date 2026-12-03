@@ -1,5 +1,3 @@
-// middleware/role.middleware.js — role-based access control. Use after authenticate.
-// Example: router.use(authenticate, requireRole('student'))
 import { AppError } from './error.middleware.js';
 
 export const ROLES = Object.freeze({
@@ -9,7 +7,6 @@ export const ROLES = Object.freeze({
   ADMIN: 'admin',
 });
 
-/** Allows the request if the user holds at least one of the given roles. */
 export function requireRole(...allowedRoles) {
   return (req, res, next) => {
     const roles = req.user?.roles ?? [];

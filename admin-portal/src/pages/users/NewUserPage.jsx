@@ -1,5 +1,3 @@
-// pages/users/NewUserPage.jsx — create a university account (Supabase Auth + CampusCore profile).
-// The initial password is sent once to the backend, which passes it to Supabase Auth for hashing.
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
@@ -9,7 +7,6 @@ import PageHeader from '../../components/PageHeader.jsx';
 import Alert from '../../components/Alert.jsx';
 import { RoleSelect, StaffProfileFields, StudentProfileFields } from '../../components/ProfileFields.jsx';
 
-/** Same rules as the backend (backend/src/utils/validation.js). */
 function passwordProblem(pw) {
   if (pw.length < 10 || pw.length > 72) return 'Password must be 10–72 characters long.';
   if (!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/\d/.test(pw)) {

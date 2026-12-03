@@ -1,6 +1,3 @@
-// pages/ResetPasswordPage.jsx — opened from the password-reset email. Supabase signs the user in
-// from the link (token in the URL); they then choose a new password without the old one.
-// The backend accepts that only for sessions opened from a reset email in the last 15 minutes.
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { GraduationCap } from 'lucide-react';
@@ -12,11 +9,8 @@ import { THIS_PORTAL_NAME } from '../config/portals.js';
 
 const EMAIL_LINK_WINDOW_SECONDS = 15 * 60;
 
-// The error Supabase puts in the URL when a link is expired or already used. Read it before the
-// Supabase client cleans up the address bar.
 const LINK_ERROR = new URLSearchParams(window.location.hash.slice(1)).get('error_description');
 
-/** True when the access token says this session came from a reset email in the last 15 minutes. */
 function openedFromRecentEmailLink(accessToken) {
   try {
     const part = accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
@@ -30,17 +24,15 @@ function openedFromRecentEmailLink(accessToken) {
 
 export default function ResetPasswordPage() {
   const navigate = useNavigate();
-  const [state, setState] = useState('checking'); // checking | ready | invalid
+  const [state, setState] = useState('checking');
 
   useEffect(() => {
     if (LINK_ERROR) return setState('invalid');
-    // getSession waits until the client has read the token from the link.
     supabase.auth.getSession().then(({ data }) => {
       setState(data.session && openedFromRecentEmailLink(data.session.access_token) ? 'ready' : 'invalid');
     });
   }, []);
 
-  // The password change already ended the session; clear it from this browser too.
   async function handleDone() {
     await supabase.auth.signOut({ scope: 'local' });
     navigate('/login', { replace: true, state: { notice: 'Your password was changed. Sign in with your new password.' } });
