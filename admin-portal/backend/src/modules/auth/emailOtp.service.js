@@ -40,13 +40,20 @@ export async function generateOTP(identity) {
     if (error) throw error;
 
     if (!data) {
+        console.warn('[OTP] issue refused (already sent <60s ago, 5 sends used, or session verified)');
         throw new AppError(
             'Code already sent, session verified or limit reached.',
             429
         );
     }
 
-    await sendOTPEmail(identity.trustedEmail, code);
+    try {
+        await sendOTPEmail(identity.trustedEmail, code);
+        console.log('[OTP] verification email sent');
+    } catch (err) {
+        console.error('[OTP] sending verification email failed:', err.message);
+        throw err;
+    }
 }
 
 export async function verifyOTP(identity, code) {
