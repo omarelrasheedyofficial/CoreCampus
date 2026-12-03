@@ -108,20 +108,29 @@ export function AuthProvider({ children }) {
     setStatus('loading');
     setUser(null);
 
-    getEmailOtpStatus()
-        .then(async ({ verified }) => {
+    // /api/auth/me is the only call the backend allows while the account still
+    // has a temporary password, so load the profile first. Accounts that must
+    // change their password go straight to the "choose your own password" page;
+    // the email-OTP check runs once the password has been changed.
+    fetchCurrentUser()
+        .then(async (profile) => {
             if (cancelled) return;
 
-            console.log('Email OTP verified:', verified);
+            if (profile.mustChangePassword) {
+                setUser(profile);
+                setError('');
+                setStatus('ready');
+                return;
+            }
+
+            const { verified } = await getEmailOtpStatus();
+
+            if (cancelled) return;
 
             if (verified !== true) {
                 setStatus('emailOtpRequired');
                 return;
             }
-
-            const profile = await fetchCurrentUser();
-
-            if (cancelled) return;
 
             setUser(profile);
             setError('');
@@ -184,6 +193,11 @@ export function AuthProvider({ children }) {
     setOtpVersion(previous => previous + 1);
   }
 
+  // Re-run the full post-login checks (profile, then email OTP).
+  const recheckSession = useCallback(() => {
+    setOtpVersion(previous => previous + 1);
+  }, []);
+
   const value = {
     user,
     status,
@@ -191,6 +205,7 @@ export function AuthProvider({ children }) {
     signIn,
     signOut,
     refreshUser,
+    recheckSession,
     completeEmailVerification,
     hasRole: (role) => !!user?.roles.includes(role),
   };
