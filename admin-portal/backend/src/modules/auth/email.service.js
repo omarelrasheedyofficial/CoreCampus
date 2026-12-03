@@ -34,6 +34,34 @@ async function sendViaBrevo(email, code) {
     }
 }
 
+async function sendViaMailjet(email, code) {
+    const credentials = Buffer
+        .from(`${process.env.MAILJET_API_KEY}:${process.env.MAILJET_API_SECRET}`)
+        .toString('base64');
+
+    const response = await fetch('https://api.mailjet.com/v3.1/send', {
+        method: 'POST',
+        headers: {
+            authorization: `Basic ${credentials}`,
+            'content-type': 'application/json'
+        },
+        body: JSON.stringify({
+            Messages: [{
+                From: { Email: process.env.SMTP_EMAIL, Name: 'CampusCore Security' },
+                To: [{ Email: email }],
+                Subject: SUBJECT,
+                TextPart: bodyText(code)
+            }]
+        }),
+        signal: AbortSignal.timeout(15000)
+    });
+
+    if (!response.ok) {
+        const detail = await response.text().catch(() => '');
+        throw new Error(`Mailjet email failed (${response.status}): ${detail}`);
+    }
+}
+
 async function sendViaResend(email, code) {
     const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
@@ -74,6 +102,7 @@ async function sendViaSmtp(email, code) {
 }
 
 export async function sendOTPEmail(email, code) {
+    if (process.env.MAILJET_API_KEY && process.env.MAILJET_API_SECRET) return sendViaMailjet(email, code);
     if (process.env.RESEND_API_KEY) return sendViaResend(email, code);
     if (process.env.BREVO_API_KEY) return sendViaBrevo(email, code);
     return sendViaSmtp(email, code);
