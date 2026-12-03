@@ -3,7 +3,7 @@ import { supabase } from '../api/supabaseClient.js';
 import { fetchCurrentUser } from '../api/auth.api.js';
 import { watchAwayTimeout } from '../utils/awayTimeout.js';
 
-const AWAY_TIMEOUT_MS = 10 * 1000;
+const AWAY_TIMEOUT_MS = 60 * 60 * 1000;
 const AuthContext = createContext(null);
 
 async function reportFailedLogin(email) {
