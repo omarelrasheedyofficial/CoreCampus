@@ -1,5 +1,3 @@
-// pages/ForgotPasswordPage.jsx — "Forgot password?": emails a one-time link to choose a new one.
-// The answer is the same whether or not the email has an account (no account enumeration).
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GraduationCap, Mail } from 'lucide-react';

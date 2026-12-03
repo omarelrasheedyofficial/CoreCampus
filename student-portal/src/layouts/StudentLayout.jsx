@@ -1,5 +1,3 @@
-// layouts/StudentLayout.jsx — sidebar + top bar shell around every student page.
-// New student pages are added to NAV_ITEMS as they are implemented.
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Award, BookOpen, ClipboardList, LayoutDashboard, Megaphone, UserRound } from 'lucide-react';

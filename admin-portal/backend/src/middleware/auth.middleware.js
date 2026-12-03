@@ -1,8 +1,8 @@
 import { verifyAccessToken } from '../config/supabase.js';
 import * as usersRepository from '../modules/users/users.repository.js';
 import { AppError } from './error.middleware.js';
+import { checkSessionActivity } from '../modules/auth/session.service.js';
 
-// Endpoints still usable while a first-login password change is pending.
 const PASSWORD_CHANGE_ALLOWED = new Set(['/api/auth/me', '/api/auth/password']);
 
 export async function authenticate(req, res, next) {
@@ -26,13 +26,17 @@ export async function authenticate(req, res, next) {
   if (!user.isActive) {
     throw new AppError('This account has been deactivated.', 403);
   }
+  
+  await checkSessionActivity(
+    identity.authUserId,
+    identity.sessionId
+  );
 
-  // A new account must replace the password the administrator chose before using anything else.
   if (identity.mustChangePassword && !PASSWORD_CHANGE_ALLOWED.has(req.originalUrl.split('?')[0])) {
     throw new AppError('Change your password to continue.', 428);
   }
 
   req.user = user;
-  req.auth = identity;
+  req.auth = { ...identity, trustedEmail: user.email };
   next();
 }

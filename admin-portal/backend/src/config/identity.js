@@ -1,10 +1,5 @@
 import { createSupabaseAdmin } from './supabase.js';
 
-/**
- * Creates a confirmed Supabase Auth account. The administrator chose its first password, so the
- * user must replace it at first sign-in (app_metadata can only be changed with the service role).
- * @returns {Promise<string>} the auth user id
- */
 export async function createAuthUser(email, password) {
   const { data, error } = await createSupabaseAdmin().auth.admin.createUser({
     email,

@@ -1,6 +1,3 @@
-// api/client.js — single HTTP client for the CampusCore API.
-// Attaches the current Supabase access token (auto-refreshed) as a Bearer token.
-// (Shared file: keep identical in every portal.)
 import { supabase } from './supabaseClient.js';
 
 export class ApiError extends Error {
@@ -10,12 +7,6 @@ export class ApiError extends Error {
   }
 }
 
-/**
- * @param {string} path  API path after /api
- * @param {{ method?: string, body?: object|FormData, responseType?: 'json'|'blob' }} options
- *   FormData bodies are sent as multipart (file uploads); other bodies as JSON.
- *   responseType 'blob' returns { blob, filename } for file downloads.
- */
 export async function apiRequest(path, { method = 'GET', body, responseType = 'json' } = {}) {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
@@ -25,7 +16,7 @@ export async function apiRequest(path, { method = 'GET', body, responseType = 'j
 
   let payloadBody;
   if (body instanceof FormData) {
-    payloadBody = body; // the browser sets the multipart Content-Type with its boundary
+    payloadBody = body;
   } else if (body !== undefined) {
     headers['Content-Type'] = 'application/json';
     payloadBody = JSON.stringify(body);
@@ -52,24 +43,18 @@ export async function apiRequest(path, { method = 'GET', body, responseType = 'j
   return response.json().catch(() => ({}));
 }
 
-/**
- * Reads the file name from Content-Disposition. Prefers the UTF-8 form (filename*=UTF-8''…),
- * which carries non-ASCII names, over the plain filename=… (quoted or not).
- */
 function filenameFrom(disposition = '') {
   const utf8 = /filename\*=UTF-8''([^;]+)/i.exec(disposition);
   if (utf8) {
     try {
       return decodeURIComponent(utf8[1].trim());
     } catch {
-      /* fall through to the plain name */
     }
   }
   const plain = /filename="?([^";]+)"?/i.exec(disposition);
   return plain ? plain[1].trim() : 'download';
 }
 
-/** Saves a downloaded blob through a temporary object URL. */
 export function saveBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');

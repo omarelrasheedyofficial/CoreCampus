@@ -1,4 +1,3 @@
-// modules/courses/courses.repository.js
 import { query } from '../../config/db.js';
 
 const COURSE_SUMMARY = `
@@ -36,7 +35,6 @@ export async function findById(courseId) {
   return rows[0] ?? null;
 }
 
-/** `db` may be a transaction client (withTransaction); defaults to the pool. */
 export async function insert({ semesterId, code, title, description }, db = { query }) {
   const { rows } = await db.query(
     `INSERT INTO courses (semester_id, course_code, title, description)

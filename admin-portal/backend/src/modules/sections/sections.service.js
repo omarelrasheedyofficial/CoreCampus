@@ -1,5 +1,3 @@
-// modules/sections/sections.service.js — admins create lecture/lab sections and assign
-// lecturers and lab teachers to them (doc §2.2.4).
 import { AppError } from '../../middleware/error.middleware.js';
 import { oneOf, requiredId, requiredString } from '../../utils/validation.js';
 import { getExisting as getCourse } from '../courses/courses.service.js';
@@ -14,7 +12,7 @@ function toDto(row) {
     courseId: row.course_id,
     name: row.section_name,
     staffId: row.staff_id,
-    staffName: row.staff_name, // null while unassigned
+    staffName: row.staff_name,
     studentCount: row.student_count,
   };
 }
@@ -23,7 +21,6 @@ function parseKind(value) {
   return oneOf(value, 'Section type', KIND_NAMES);
 }
 
-/** Validates the section name and its teacher (the database requires one on every section). */
 async function parseBody(kind, body = {}) {
   const sectionName = requiredString(body.sectionName, 'Section name', { max: 50 });
   if (body.staffId === undefined || body.staffId === null || body.staffId === '') {
@@ -52,10 +49,6 @@ export async function listCourseSections(rawCourseId) {
   return { lectureSections: lecture.map(toDto), labSections: lab.map(toDto) };
 }
 
-/**
- * Adds a doctor (lecture group) or teacher assistant (lab group) to a course. The group name is
- * optional and defaults to the teacher's name; a teacher can be added to a course only once.
- */
 export async function createSection(rawCourseId, rawKind, body = {}) {
   const kind = parseKind(rawKind);
   const course = await getCourse(rawCourseId);
@@ -76,7 +69,6 @@ export async function createSection(rawCourseId, rawKind, body = {}) {
   return toDto(await sectionsRepository.findById(kind, id));
 }
 
-/** Renames a section and/or (re)assigns its lecturer or lab teacher; staffId null unassigns. */
 export async function updateSection(rawKind, rawId, body) {
   const kind = parseKind(rawKind);
   const section = await getExisting(kind, rawId);
@@ -84,7 +76,6 @@ export async function updateSection(rawKind, rawId, body) {
   return toDto(await sectionsRepository.findById(kind, section.section_id));
 }
 
-/** A section can be deleted only while no enrollment refers to it. */
 export async function deleteSection(rawKind, rawId) {
   const kind = parseKind(rawKind);
   const section = await getExisting(kind, rawId);
@@ -95,5 +86,5 @@ export async function deleteSection(rawKind, rawId) {
       409,
     );
   }
-  await sectionsRepository.remove(kind, section.section_id); // materials/assignments also block (FK → 409)
+  await sectionsRepository.remove(kind, section.section_id);
 }

@@ -1,4 +1,3 @@
-// pages/course/CourseMaterialsTab.jsx — lecture, lab and course-wide materials the student may access.
 import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Download, FileText, Library } from 'lucide-react';

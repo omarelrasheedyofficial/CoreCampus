@@ -1,4 +1,3 @@
-// pages/course/CourseAssignmentsTab.jsx — the course's lecture and lab assignments for the student.
 import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { ClipboardList } from 'lucide-react';

@@ -1,5 +1,3 @@
-// AssignmentCard — one assignment for the student: deadline, status, own submission, grade and
-// feedback, and (before the deadline and until graded) a PDF upload to submit or resubmit.
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Download, Upload } from 'lucide-react';

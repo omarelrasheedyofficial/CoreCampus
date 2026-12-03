@@ -1,5 +1,3 @@
-// modules/lab-sections/lab-sections.service.js — business rules for a lab teacher's sections.
-// A lab teacher may only access laboratory sections assigned to them (doc §2.2.3, §6.6.3).
 import { AppError } from '../../middleware/error.middleware.js';
 import * as sectionsRepository from './lab-sections.repository.js';
 
@@ -38,10 +36,6 @@ function toSectionDto(row) {
   };
 }
 
-/**
- * Loads a lab section and verifies the signed-in lab teacher is assigned to it.
- * Used by every lab-teacher operation scoped to a section (students, materials, …).
- */
 export async function getOwnedSection(user, rawSectionId) {
   requireStaff(user);
   const section = await sectionsRepository.findById(parseSectionId(rawSectionId));

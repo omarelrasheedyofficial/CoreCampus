@@ -1,4 +1,3 @@
-// api/materials.api.js — lecture materials of the lecturer's sections.
 import { apiRequest, saveBlob } from './client.js';
 
 export async function fetchSectionMaterials(sectionId) {

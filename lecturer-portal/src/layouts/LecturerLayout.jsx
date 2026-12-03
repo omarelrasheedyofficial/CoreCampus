@@ -1,5 +1,3 @@
-// layouts/LecturerLayout.jsx — sidebar + top bar shell around every lecturer page.
-// New lecturer pages are added to NAV_ITEMS as they are implemented.
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { BookOpen, LayoutDashboard, UserRound } from 'lucide-react';

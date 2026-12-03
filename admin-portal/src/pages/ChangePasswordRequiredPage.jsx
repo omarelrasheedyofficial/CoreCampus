@@ -1,6 +1,3 @@
-// pages/ChangePasswordRequiredPage.jsx — shown instead of the portal after the first sign-in,
-// because the administrator chose the account's first password. The backend also refuses every
-// other request until the password is changed.
 import { GraduationCap, KeyRound, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import ChangePasswordForm from '../components/ChangePasswordForm.jsx';
@@ -9,8 +6,6 @@ import { THIS_PORTAL_NAME } from '../config/portals.js';
 export default function ChangePasswordRequiredPage() {
   const { user, refreshUser, signOut } = useAuth();
 
-  // The form signed in again with the new password, so the fresh token no longer carries the
-  // "must change" flag; reload the account to enter the portal.
   async function handleDone() {
     await refreshUser();
   }

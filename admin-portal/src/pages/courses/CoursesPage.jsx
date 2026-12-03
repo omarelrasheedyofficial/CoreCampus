@@ -1,4 +1,3 @@
-// pages/courses/CoursesPage.jsx — course list per semester, and course creation.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createCourse, fetchCourses, fetchSemesters } from '../../api/admin.api.js';
@@ -54,7 +53,7 @@ export default function CoursesPage() {
     fetchSemesters()
       .then((rows) => {
         setSemesters(rows);
-        if (rows[0]) setSemesterId(String(rows[0].semesterId)); // newest semester first
+        if (rows[0]) setSemesterId(String(rows[0].semesterId));
         else setLoading(false);
       })
       .catch((err) => (setError(err.message), setLoading(false)));

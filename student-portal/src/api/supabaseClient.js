@@ -1,5 +1,3 @@
-// api/supabaseClient.js — browser Supabase client, used ONLY for authentication
-// (sign in, sign out, session refresh). All data goes through our Express API.
 import { createClient } from '@supabase/supabase-js';
 
 const url = import.meta.env.VITE_SUPABASE_URL;

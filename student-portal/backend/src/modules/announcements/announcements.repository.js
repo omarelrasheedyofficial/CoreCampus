@@ -1,4 +1,3 @@
-// modules/announcements/announcements.repository.js — announcements visible to a student.
 import { query } from '../../config/db.js';
 import { READABLE_STATUSES, VISIBLE_TO_ENROLLMENT } from '../courses/courses.repository.js';
 

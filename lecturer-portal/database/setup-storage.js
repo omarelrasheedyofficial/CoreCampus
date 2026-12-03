@@ -1,7 +1,3 @@
-// database/setup-storage.js — creates (or re-secures) the private Supabase Storage buckets.
-// Usage (from backend/): npm run storage:setup     — safe to run repeatedly.
-// Buckets are private: only the backend (service-role key) can read or write objects,
-// and it does so only after checking the user's permissions.
 import { env } from '../backend/src/config/env.js';
 import { createSupabaseAdmin } from '../backend/src/config/supabase.js';
 

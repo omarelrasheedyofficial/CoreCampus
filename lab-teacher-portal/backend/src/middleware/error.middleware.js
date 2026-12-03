@@ -34,8 +34,6 @@ export function notFound(req, res) {
 export function errorHandler(err, req, res, next) {
   if (err instanceof AppError) {
     if (err.statusCode === 401 || err.statusCode === 403) {
-      // Unauthenticated (401) or unauthorized (403) access attempt (doc §6.7):
-      // who, what, where — never request bodies or tokens.
       logAuditEvent({
         userId: req.user?.userId ?? null,
         eventType: err.statusCode === 401 ? AUDIT_EVENTS.UNAUTHENTICATED_ACCESS : AUDIT_EVENTS.UNAUTHORIZED_ACCESS,
@@ -51,7 +49,6 @@ export function errorHandler(err, req, res, next) {
     return res.status(400).json({ success: false, message: 'Invalid JSON body.' });
   }
 
-  // JSON body larger than the express.json limit (100 KB)
   if (err.type === 'entity.too.large') {
     return res.status(413).json({ success: false, message: 'The request is too large.' });
   }

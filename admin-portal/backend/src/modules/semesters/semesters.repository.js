@@ -1,4 +1,3 @@
-// modules/semesters/semesters.repository.js
 import { query } from '../../config/db.js';
 
 export async function list() {

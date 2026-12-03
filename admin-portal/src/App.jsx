@@ -1,4 +1,3 @@
-// App.jsx — route table for the Administrator Portal.
 import { Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './routes/ProtectedRoute.jsx';
 import AdminLayout from './layouts/AdminLayout.jsx';

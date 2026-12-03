@@ -1,12 +1,3 @@
-// modules/auth/password.service.js — users change their own password (doc §6.6).
-// (Shared file: keep identical in every portal's backend.)
-//
-// Two ways to prove who you are:
-//   • the current password (My Profile, and the forced change after the first sign-in), or
-//   • a password-reset email link opened in the last 15 minutes (Forgot password). Supabase marks
-//     such sessions in the token's `amr` claim, which the browser cannot forge.
-// The new password is checked against the CampusCore rules here, then stored by Supabase Auth
-// (bcrypt). It is never logged or kept by CampusCore.
 import { createClient } from '@supabase/supabase-js';
 import { env } from '../../config/env.js';
 import { AUDIT_EVENTS, logAuditEvent } from '../../config/audit.js';
@@ -17,13 +8,11 @@ import { requiredPassword } from '../../utils/validation.js';
 const EMAIL_LINK_WINDOW_SECONDS = 15 * 60;
 const EMAIL_LINK_METHODS = new Set(['recovery', 'otp']);
 
-/** True when this session was opened from a password-reset email in the last 15 minutes. */
 function openedFromRecentEmailLink(amr = []) {
   const now = Date.now() / 1000;
   return amr.some((entry) => EMAIL_LINK_METHODS.has(entry?.method) && now - Number(entry.timestamp) <= EMAIL_LINK_WINDOW_SECONDS);
 }
 
-/** Checks a password by signing in on a throw-away client, then ends that extra session. */
 async function passwordMatches(email, password) {
   const client = createClient(env.supabaseUrl, env.supabaseServiceRoleKey, {
     auth: { autoRefreshToken: false, persistSession: false },
@@ -38,12 +27,6 @@ async function passwordMatches(email, password) {
   return true;
 }
 
-/**
- * Supabase ends every session of the account when the password changes (other devices included);
- * the browser that made the change signs in again with the new password.
- * @param user     req.user (CampusCore account)
- * @param identity req.auth (verified token: authUserId, email, amr)
- */
 export async function changePassword(user, identity, body = {}) {
   const newPassword = requiredPassword(body.newPassword);
   const viaEmailLink = openedFromRecentEmailLink(identity.amr);

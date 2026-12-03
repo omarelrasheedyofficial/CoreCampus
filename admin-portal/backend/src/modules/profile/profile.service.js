@@ -1,7 +1,3 @@
-// modules/profile/profile.service.js — users view their profile and update basic contact
-// information (doc §2.2: "update basic / own profile information"). Name, email, IDs, roles and
-// academic data stay administrator-managed.
-// (Shared module: keep identical in every portal's backend.)
 import { AppError } from '../../middleware/error.middleware.js';
 import { optionalPhoneNumber } from '../../utils/validation.js';
 import * as profileRepository from './profile.repository.js';

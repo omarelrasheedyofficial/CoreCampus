@@ -1,5 +1,3 @@
-// hooks/useApi.js — runs an async API call and tracks { data, loading, error }.
-// `deps` re-run the call (e.g. when a route parameter changes).
 import { useEffect, useState } from 'react';
 
 export function useApi(fetcher, deps = []) {
@@ -14,7 +12,6 @@ export function useApi(fetcher, deps = []) {
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 
   return state;

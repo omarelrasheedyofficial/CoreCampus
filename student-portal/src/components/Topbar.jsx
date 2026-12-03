@@ -1,4 +1,3 @@
-// Topbar — current user, role-aware links to the user's other portals, and logout.
 import { LogOut, Menu, ArrowRightLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { otherPortalsFor } from '../config/portals.js';

@@ -1,4 +1,3 @@
-// modules/enrollments/enrollments.repository.js — enrollment records (admin view).
 import { query } from '../../config/db.js';
 
 const SELECT_ENROLLMENT = `
@@ -35,8 +34,6 @@ export async function findByStudentAndCourse(studentId, courseId) {
 
 export async function insert({ studentId, courseId, lectureSectionId, labSectionId }) {
   const { rows } = await query(
-    // Status is set explicitly: the live database's column default ('enrolled') is not a status
-    // this app uses, and every portal only shows 'active' enrollments.
     `INSERT INTO enrollments (student_id, course_id, lecture_section_id, lab_section_id, status)
      VALUES ($1, $2, $3, $4, 'active') RETURNING enrollment_id`,
     [studentId, courseId, lectureSectionId, labSectionId],
@@ -51,7 +48,6 @@ export async function update(enrollmentId, { lectureSectionId, labSectionId, sta
   );
 }
 
-/** True when the section exists and belongs to the course. */
 export async function sectionBelongsToCourse(kind, sectionId, courseId) {
   const table = kind === 'lab' ? 'lab_sections' : 'lecture_sections';
   const idColumn = kind === 'lab' ? 'lab_section_id' : 'lecture_section_id';
@@ -62,7 +58,6 @@ export async function sectionBelongsToCourse(kind, sectionId, courseId) {
   return rowCount > 0;
 }
 
-/** True when the student profile exists, the user is active and holds the student role. */
 export async function isEnrollableStudent(studentId) {
   const { rowCount } = await query(
     `SELECT 1 FROM students s

@@ -1,4 +1,3 @@
-// modules/roles/roles.service.js — the four fixed system roles (defined by migration 001).
 import * as rolesRepository from './roles.repository.js';
 
 export async function listRoles() {

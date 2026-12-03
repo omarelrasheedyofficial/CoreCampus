@@ -21,7 +21,6 @@ export function optionalString(value, field, { max = 200 } = {}) {
 }
 
 
-/** Empty / missing phone numbers are allowed; otherwise accept at most 15 digits. */
 export function optionalPhoneNumber(value) {
   const phone = optionalString(value, 'Phone number', { max: 16 });
   if (phone !== null && !/^\+?[0-9]{1,15}$/.test(phone)) {

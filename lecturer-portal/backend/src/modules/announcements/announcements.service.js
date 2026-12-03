@@ -1,7 +1,3 @@
-// modules/announcements/announcements.service.js — teachers publish announcements to their own
-// sections (lecturers may also post course-wide). Authors edit/delete only their own posts.
-// Messages are stored as plain text and rendered as text by React (doc §6.1, XSS).
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { AppError } from '../../middleware/error.middleware.js';
 import { getOwnedSection, TEACHING } from '../../config/teaching.js';
 import { oneOf, requiredId, requiredString } from '../../utils/validation.js';

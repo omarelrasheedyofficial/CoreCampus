@@ -1,5 +1,3 @@
-// pages/course/CourseDetailPage.jsx — one enrolled course: teachers, sections and tabs for
-// materials, assignments and announcements. Not-enrolled courses return 404 from the API.
 import { Link, NavLink, Outlet, useParams } from 'react-router-dom';
 import { ArrowLeft, FlaskConical, Presentation } from 'lucide-react';
 import { useApi } from '../../hooks/useApi.js';

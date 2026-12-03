@@ -1,4 +1,3 @@
-// pages/CoursesPage.jsx — all of the student's enrolled courses, grouped by semester.
 import { Library } from 'lucide-react';
 import { useMyEnrollments } from '../hooks/useMyEnrollments.js';
 import PageHeader from '../components/PageHeader.jsx';
@@ -14,7 +13,6 @@ function groupBySemester(enrollments) {
     if (!groups.has(key)) groups.set(key, { semester: e.semester, items: [] });
     groups.get(key).items.push(e);
   }
-  // API already orders by semester start date (newest first)
   return [...groups.values()];
 }
 

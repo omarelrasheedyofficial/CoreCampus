@@ -1,13 +1,6 @@
-// modules/users/users.repository.js — data access for users, their roles and profiles.
-// findByAuthUserId is the shared function used by authentication in every portal; the
-// management queries below exist only in the administrator portal.
 import { query } from '../../config/db.js';
 import { AppError } from '../../middleware/error.middleware.js';
 
-/**
- * Finds the CampusCore user linked to a Supabase Auth user, with roles and profiles.
- * @returns {Promise<object|null>}
- */
 export async function findByAuthUserId(authUserId) {
   const { rows } = await query(
     `SELECT u.user_id, u.full_name, u.email, u.is_active,
@@ -45,8 +38,6 @@ export async function findByAuthUserId(authUserId) {
   };
 }
 
-// ── Administration ─────────────────────────────────────────────────────
-
 const USER_DETAILS = `
   SELECT u.user_id, u.auth_user_id, u.full_name, u.email, u.is_active, u.created_at,
          COALESCE(array_agg(r.role_name ORDER BY r.role_name)
@@ -60,7 +51,6 @@ const USER_DETAILS = `
     LEFT JOIN staff st      ON st.user_id = u.user_id`;
 const USER_GROUP = 'GROUP BY u.user_id, s.student_id, st.staff_id';
 
-/** Users filtered by optional search text (name, email, university ID, employee number) and role. */
 export async function list({ search, role }) {
   const { rows } = await query(
     `${USER_DETAILS}
@@ -103,7 +93,6 @@ export async function setActive(client, userId, isActive) {
   await client.query('UPDATE users SET is_active = $2 WHERE user_id = $1', [userId, isActive]);
 }
 
-/** Replaces the user's roles with exactly `roleNames`. */
 export async function replaceRoles(client, userId, roleNames) {
   const { rows } = await client.query(
     'SELECT role_id FROM roles WHERE role_name = ANY($1::text[]) FOR KEY SHARE',
@@ -142,7 +131,6 @@ export async function upsertStaffProfile(client, userId, p) {
   );
 }
 
-/** Number of lecture / lab sections a staff member is currently assigned to. */
 export async function countTeachingAssignments(staffId) {
   const { rows } = await query(
     `SELECT (SELECT count(*)::int FROM lecture_sections WHERE lecturer_staff_id = $1) AS lectures,
@@ -152,7 +140,6 @@ export async function countTeachingAssignments(staffId) {
   return rows[0];
 }
 
-/** Active enrollments of a student. */
 export async function countActiveEnrollments(studentId) {
   const { rows } = await query(
     `SELECT count(*)::int AS n FROM enrollments WHERE student_id = $1 AND status = 'active'`,
@@ -161,7 +148,6 @@ export async function countActiveEnrollments(studentId) {
   return rows[0].n;
 }
 
-/** Active staff holding a role (for assigning lecturers / lab teachers to sections). */
 export async function listStaffWithRole(role) {
   const { rows } = await query(
     `SELECT st.staff_id, u.full_name, u.email, st.employee_number, st.academic_title
@@ -176,7 +162,6 @@ export async function listStaffWithRole(role) {
   return rows;
 }
 
-/** Active students matching search text (for enrollment). */
 export async function searchStudents(search) {
   const { rows } = await query(
     `SELECT s.student_id, s.university_id, s.major, u.full_name, u.email

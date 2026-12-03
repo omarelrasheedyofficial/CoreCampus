@@ -1,5 +1,3 @@
-// pages/GradesPage.jsx — the student's own grades and teacher feedback, grouped by course
-// (doc §2.2.1: view personal grades and feedback; never other students').
 import { Link } from 'react-router-dom';
 import { Award } from 'lucide-react';
 import { useApi } from '../hooks/useApi.js';

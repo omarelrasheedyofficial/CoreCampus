@@ -1,4 +1,3 @@
-// pages/CoursesPage.jsx — every lab section assigned to the lab teacher, grouped by semester.
 import { Library } from 'lucide-react';
 import { useApi } from '../hooks/useApi.js';
 import { fetchMySections } from '../api/labSections.api.js';

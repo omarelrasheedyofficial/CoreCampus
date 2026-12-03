@@ -1,7 +1,3 @@
-// pages/section/SectionGradebookTab.jsx — student progress for the section: one row per student,
-// one column per assignment, plus averages. In the lecturer portal, lab results of the course are
-// shown read-only (doc §2.2.2: "review lab assessment results").
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { useOutletContext } from 'react-router-dom';
 import { useApi } from '../../hooks/useApi.js';
 import { fetchGradebook } from '../../api/teaching.api.js';

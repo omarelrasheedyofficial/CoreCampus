@@ -1,5 +1,3 @@
-// DataTable — reusable table. columns: [{ key, header, render?(row) }]
-// Cell values are rendered as React text (never as HTML).
 export default function DataTable({ columns, rows, rowKey, emptyMessage = 'No records.' }) {
   return (
     <div className="table-wrap">

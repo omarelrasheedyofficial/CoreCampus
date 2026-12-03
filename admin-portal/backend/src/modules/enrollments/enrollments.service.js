@@ -1,6 +1,3 @@
-// modules/enrollments/enrollments.service.js — admins enroll students in courses and sections,
-// move them between sections, and remove (drop) them (doc §2.2.4). Records are never deleted,
-// so academic history is kept; a dropped student can be re-enrolled.
 import { AppError } from '../../middleware/error.middleware.js';
 import { oneOf, optionalId, requiredId } from '../../utils/validation.js';
 import { getExisting as getCourse } from '../courses/courses.service.js';
@@ -21,7 +18,6 @@ function toDto(row) {
   };
 }
 
-/** Lecture section is required, lab section optional; both must belong to the course. */
 async function parseSections(courseId, body = {}) {
   const lectureSectionId = requiredId(body.lectureSectionId, 'lecture section');
   const labSectionId = optionalId(body.labSectionId, 'lab section');
@@ -36,11 +32,6 @@ async function parseSections(courseId, body = {}) {
 
 const isMissing = (value) => value === undefined || value === '';
 
-/**
- * When the doctor / TA is not given and the course has exactly one, the student gets that one
- * (so small courses need no choice). With several doctors the admin must choose. An explicit
- * labSectionId of null means "no TA".
- */
 async function defaultSections(courseId, body = {}) {
   const [lectures, labs] = await Promise.all([
     isMissing(body.lectureSectionId) ? sectionsRepository.listByCourse('lecture', courseId) : null,
@@ -78,7 +69,6 @@ export async function enrollStudent(rawCourseId, body = {}) {
 
   let enrollmentId;
   if (existing) {
-    // Re-enroll a previously dropped student by reactivating the same record.
     enrollmentId = existing.enrollment_id;
     await enrollmentsRepository.update(enrollmentId, { ...sections, status: 'active' });
   } else {
@@ -87,7 +77,6 @@ export async function enrollStudent(rawCourseId, body = {}) {
   return toDto(await enrollmentsRepository.findById(enrollmentId));
 }
 
-/** Changes sections and/or status (active | dropped | completed). */
 export async function updateEnrollment(rawEnrollmentId, body = {}) {
   const enrollment = await enrollmentsRepository.findById(requiredId(rawEnrollmentId, 'enrollment id'));
   if (!enrollment) throw new AppError('Enrollment not found.', 404);

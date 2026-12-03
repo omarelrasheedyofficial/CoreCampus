@@ -1,11 +1,8 @@
-// utils/semesters.js — helpers for items carrying a `semester` ({ semesterId, name, startDate, endDate }).
-
 function todayIso() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-/** The semester running today, otherwise the most recent one. Dates are 'YYYY-MM-DD' strings. */
 export function pickCurrentSemester(items) {
   const semesters = [...new Map(items.map((i) => [i.semester.semesterId, i.semester])).values()];
   if (semesters.length === 0) return null;
@@ -16,7 +13,6 @@ export function pickCurrentSemester(items) {
   );
 }
 
-/** Groups items by semester, keeping the incoming order (API sends newest first). */
 export function groupBySemester(items) {
   const groups = new Map();
   for (const item of items) {

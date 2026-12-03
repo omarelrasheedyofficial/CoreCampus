@@ -1,4 +1,3 @@
-// server.js — entry point: checks the database connection, then starts listening.
 import { env } from './config/env.js';
 import app from './app.js';
 import { testConnection } from './config/db.js';

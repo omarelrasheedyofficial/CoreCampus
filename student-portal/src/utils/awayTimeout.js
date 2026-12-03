@@ -1,14 +1,3 @@
-// utils/awayTimeout.js — signs the user out after they have been away from the page for `timeoutMs`.
-// (Shared file: keep identical in every portal.)
-//
-// "Away" = the page is hidden (other tab, minimized), does not have focus, AND has stopped being
-// drawn. Some embedded browsers (e.g. a browser tab inside an editor) report `hidden` and no focus
-// while the page is actually on screen, so those two signals alone are not trusted:
-//   • a focused page is never away;
-//   • a page that is still being painted (requestAnimationFrame keeps running) is on screen, so
-//     it is not away — real hidden tabs stop painting;
-//   • any activity on the page (mouse, click, key, scroll, touch, focus) cancels a countdown.
-// If the browser suspends timers while the page is hidden, the expired deadline is caught on return.
 const ACTIVITY_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'focus'];
 const PAINT_GRACE_MS = 1500;
 const PRESENCE_INTERVAL_MS = 1000;
@@ -88,10 +77,8 @@ export function watchAwayTimeout({
   const reportedAway = () => visibilityDocument.visibilityState === 'hidden' && !hasFocus();
   const stillPainting = () => lastPaintAt !== null && now() - lastPaintAt < PAINT_GRACE_MS;
 
-  // While a countdown runs, watch whether the page is still being drawn.
   const onFrame = () => {
     if (stopped || expired) return;
-    // A resumed frame must not erase time spent genuinely away.
     extendSharedDeadline();
     if (deadline !== null && now() >= deadline && !stillPainting()) {
       fire();
@@ -119,7 +106,6 @@ export function watchAwayTimeout({
 
   const reset = () => {
     clearTimer();
-    // Keep checking paint when an embedded browser incorrectly reports hidden.
     if (!reportedAway() || !stillPainting()) stopPaintWatch();
     deadline = null;
     awaySince = null;
@@ -151,10 +137,8 @@ export function watchAwayTimeout({
     else fire();
   };
 
-  /** The user is demonstrably present: honour an already-passed deadline, otherwise cancel. */
   const markPresent = () => {
     if (stopped || expired) return;
-    // A hidden duplicate must respect activity in another tab of this session.
     extendSharedDeadline();
     if (deadline !== null && now() >= deadline && !stillPainting()) {
       fire();
@@ -168,7 +152,6 @@ export function watchAwayTimeout({
 
   const startPresenceWatch = () => {
     if (!sharingPresence || presenceTimer !== null || stopped || expired) return;
-    // This is a presence heartbeat, not an idle/logout countdown.
     presenceTimer = schedule(() => {
       presenceTimer = null;
       if (stopped || expired) return;
@@ -181,11 +164,8 @@ export function watchAwayTimeout({
     if (stopped || expired) return;
     if (reportedAway()) {
       stopPresenceWatch();
-      // Give all tabs a full timeout after the last visible tab leaves.
-      // A tab that starts hidden must never fabricate active presence.
       if (wasPresent) publishPresence(true);
       wasPresent = false;
-      // Repeated hidden events must not extend the original deadline.
       if (deadline === null) {
         awaySince = now();
         deadline = awaySince + timeoutMs;
@@ -207,7 +187,6 @@ export function watchAwayTimeout({
     reset();
     stopPaintWatch();
     stopPresenceWatch();
-    // Do not erase the timestamp: another visible tab may still be using it.
     visibilityDocument.removeEventListener('visibilitychange', evaluate);
     activityTarget?.removeEventListener('blur', evaluate);
     ACTIVITY_EVENTS.forEach((type) => activityTarget?.removeEventListener(type, markPresent));

@@ -1,5 +1,3 @@
-// modules/grading/grading.repository.js — grades, feedback and the section gradebook.
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { query } from '../../config/db.js';
 import { TEACHING } from '../../config/teaching.js';
 
@@ -14,7 +12,6 @@ export async function saveGrade(submissionId, { grade, feedback, gradedBy }) {
   );
 }
 
-/** Students (not dropped) in the section, with both of their sections. */
 export async function sectionStudents(sectionId) {
   const { rows } = await query(
     `SELECT e.enrollment_id, e.student_id, e.lecture_section_id, e.lab_section_id,
@@ -30,7 +27,6 @@ export async function sectionStudents(sectionId) {
   return rows;
 }
 
-/** This portal's assignments in the section. */
 export async function sectionAssignments(sectionId) {
   const { rows } = await query(
     `SELECT assignment_id, title, due_at, lab_section_id
@@ -42,7 +38,6 @@ export async function sectionAssignments(sectionId) {
   return rows;
 }
 
-/** All lab assignments of a course (read-only lab results for the lecturer). */
 export async function courseLabAssignments(courseId) {
   const { rows } = await query(
     `SELECT a.assignment_id, a.title, a.due_at, a.lab_section_id, lab.section_name AS lab_section_name

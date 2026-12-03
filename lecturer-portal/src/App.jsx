@@ -1,4 +1,3 @@
-// App.jsx — route table for the Lecturer Portal.
 import { Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './routes/ProtectedRoute.jsx';
 import LecturerLayout from './layouts/LecturerLayout.jsx';

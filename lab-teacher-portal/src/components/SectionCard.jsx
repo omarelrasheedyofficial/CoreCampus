@@ -1,4 +1,3 @@
-// SectionCard — one lab section the lab teacher runs, linking to its students and materials.
 import { Link } from 'react-router-dom';
 import { Users } from 'lucide-react';
 

@@ -1,5 +1,3 @@
-// api/student.api.js — course details, materials, assignments/submissions and announcements of the
-// signed-in student. The backend returns only the student's own courses, sections and work.
 import { apiRequest, saveBlob } from './client.js';
 
 const id = (v) => encodeURIComponent(v);

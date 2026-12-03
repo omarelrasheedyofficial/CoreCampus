@@ -12,12 +12,6 @@ export const AUDIT_EVENTS = Object.freeze({
   LOGIN_FAILED: 'login_failed',
 });
 
-// By default a failed audit write is logged and swallowed, so it never breaks the action being
-// audited. Pass { rethrow: true } when the audit record IS the action (e.g. login_failed reports).
-/**
- * @param {{ userId?: number|null, eventType: string, entityType?: string, entityId?: string|number, details?: object }} event
- * @param {{ rethrow?: boolean }} [options]
- */
 export async function logAuditEvent(
   { userId = null, eventType, entityType = null, entityId = null, details = null },
   { rethrow = false } = {},

@@ -1,10 +1,6 @@
-// config/portals.js — the four CampusCore portals and the role each one serves.
-// Each portal is a separate app with its own login session (separate origin).
 export const THIS_PORTAL_ROLE = 'lab_teacher';
 export const THIS_PORTAL_NAME = 'Lab Teacher Portal';
 
-// Local .env files hold full URLs; on Render the other portals' addresses arrive as bare host
-// names (render.yaml fromService), which are always served over HTTPS.
 function toUrl(value) {
   if (!value) return value;
   return /^https?:\/\//.test(value) ? value : `https://${value}`;
@@ -24,7 +20,6 @@ export const ROLE_LABELS = {
   admin: 'Administrator',
 };
 
-/** Portals (other than this one) that the user's roles give access to. */
 export function otherPortalsFor(roles = []) {
   return PORTALS.filter((p) => p.role !== THIS_PORTAL_ROLE && p.url && roles.includes(p.role));
 }

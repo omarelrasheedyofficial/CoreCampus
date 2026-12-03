@@ -1,6 +1,3 @@
-// pages/section/AssignmentSubmissionsPage.jsx — every student of the section for one assignment:
-// submission status, download, grade (0–100) and feedback.
-// (Shared between the lecturer and lab-teacher portals.)
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Download } from 'lucide-react';

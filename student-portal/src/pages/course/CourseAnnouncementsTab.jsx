@@ -1,4 +1,3 @@
-// pages/course/CourseAnnouncementsTab.jsx — announcements of one course for the student.
 import { useOutletContext } from 'react-router-dom';
 import { Megaphone } from 'lucide-react';
 import { useApi } from '../../hooks/useApi.js';

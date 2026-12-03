@@ -1,8 +1,3 @@
-// pages/courses/CourseEnrollmentsTab.jsx — everything about who is in a course:
-//   1. Doctors and teacher assistants (any number of each) — CourseTeachersCard
-//   2. Enroll a student with their doctor and (optional) TA
-//   3. Enrolled students: move between doctors / TAs, change status (active / dropped / completed)
-// Behind the scenes a doctor is a lecture section and a TA a lab section of the course.
 import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Search } from 'lucide-react';
@@ -13,7 +8,6 @@ import CourseTeachersCard from './CourseTeachersCard.jsx';
 
 const STATUSES = ['active', 'dropped', 'completed'];
 
-/** Doctor or TA picker. Values are section ids; options show the teacher's name. */
 function TeacherSelect({ sections, value, onChange, label, noneLabel }) {
   return (
     <select className="select" value={value ?? ''} onChange={(e) => onChange(e.target.value ? Number(e.target.value) : null)} aria-label={label}>
@@ -98,8 +92,6 @@ export default function CourseEnrollmentsTab() {
   const [newTa, setNewTa] = useState(null);
   const [busy, setBusy] = useState(false);
 
-  // When the course has exactly one doctor / TA, pick it for new students; otherwise keep the
-  // admin's current choice if it still exists.
   function applyDefaults(s) {
     const keep = (list, current) => (list.length === 1 ? list[0].sectionId : list.some((x) => x.sectionId === current) ? current : null);
     setNewDoctor((cur) => keep(s.lectureSections, cur));
@@ -116,13 +108,10 @@ export default function CourseEnrollmentsTab() {
     Promise.all([loadSections(), fetchEnrollments(course.courseId).then(setEnrollments)])
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [course.courseId]);
 
-  // Doctors / TAs changed: refresh the lists, student counts and the page header names.
   const handleTeachersChanged = () => Promise.all([loadSections(), fetchCourse(course.courseId).then(setCourse)]);
 
-  // Debounced student search
   useEffect(() => {
     const term = search.trim();
     if (term.length < 2 || chosen) return setResults([]);
@@ -155,7 +144,7 @@ export default function CourseEnrollmentsTab() {
       setNotice(`Enrolled ${enrollment.student.fullName}.`);
       setChosen(null);
       setSearch('');
-      loadSections(); // student counts per doctor / TA
+      loadSections();
     } catch (err) {
       setError(err.message);
     } finally {
@@ -252,7 +241,7 @@ export default function CourseEnrollmentsTab() {
                 onSaved={async (updated) => {
                   setEnrollments((rows) => rows.map((r) => (r.enrollmentId === updated.enrollmentId ? updated : r)));
                   setNotice(`Updated ${updated.student.fullName}.`);
-                  await loadSections(); // student counts per doctor / TA
+                  await loadSections();
                 }}
               />
             ))}

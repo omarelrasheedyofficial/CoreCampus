@@ -1,5 +1,3 @@
-// components/ChangePasswordForm.jsx — current password (optional), new password, confirmation.
-// Used on My Profile, at the forced first-login change, and on the reset-email page.
 import { useState } from 'react';
 import { changePassword, passwordProblem } from '../api/password.api.js';
 import { supabase } from '../api/supabaseClient.js';
@@ -33,7 +31,6 @@ export default function ChangePasswordForm({ requireCurrent = true, staySignedIn
         ...(requireCurrent && { currentPassword: form.currentPassword }),
         newPassword: form.newPassword,
       });
-      // Supabase ends every session when the password changes; stay signed in on this device.
       if (staySignedIn && email) {
         const { error: signInError } = await supabase.auth.signInWithPassword({ email, password: form.newPassword });
         if (signInError) throw new Error('Your password was changed. Please sign in again with the new password.');

@@ -1,4 +1,3 @@
-// pages/DashboardPage.jsx — lab teacher home: staff profile + current-semester lab sections.
 import { Link } from 'react-router-dom';
 import { CalendarDays, FlaskConical, Library, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';

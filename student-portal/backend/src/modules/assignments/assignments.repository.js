@@ -1,5 +1,3 @@
-// modules/assignments/assignments.repository.js — assignments visible to a student, with the
-// student's own submission (never other students').
 import { query } from '../../config/db.js';
 import { READABLE_STATUSES, VISIBLE_TO_ENROLLMENT } from '../courses/courses.repository.js';
 
@@ -17,7 +15,6 @@ const SELECT_ASSIGNMENT = `
     JOIN users u       ON u.user_id = st.user_id
     LEFT JOIN submissions sub ON sub.assignment_id = item.assignment_id AND sub.student_id = e.student_id`;
 
-/** All visible assignments (optionally for one course), soonest deadline first. */
 export async function listForStudent(studentId, courseId) {
   const { rows } = await query(
     `${SELECT_ASSIGNMENT}
@@ -29,7 +26,6 @@ export async function listForStudent(studentId, courseId) {
   return rows;
 }
 
-/** One assignment if visible to this student, with their submission; otherwise null. */
 export async function findVisible(studentId, assignmentId) {
   const { rows } = await query(
     `${SELECT_ASSIGNMENT}

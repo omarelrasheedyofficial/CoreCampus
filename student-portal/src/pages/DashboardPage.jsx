@@ -1,5 +1,3 @@
-// pages/DashboardPage.jsx — student home: profile summary, current-semester courses, upcoming
-// deadlines and the latest announcements. All data comes from the API (no placeholder content).
 import { Link } from 'react-router-dom';
 import { BookOpen, CalendarDays, ClipboardList, Library } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';

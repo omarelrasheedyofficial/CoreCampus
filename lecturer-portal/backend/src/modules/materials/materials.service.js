@@ -1,6 +1,3 @@
-// modules/materials/materials.service.js — business rules for lecture materials.
-// A lecturer manages materials only in lecture sections assigned to them; lab materials
-// (lab teachers) and other lecturers' sections are off-limits (doc §2.2.2, §2.2.3).
 import crypto from 'node:crypto';
 import { env } from '../../config/env.js';
 import { withTransaction } from '../../config/db.js';
@@ -39,7 +36,6 @@ function toDto(row) {
   };
 }
 
-/** Loads a material and verifies it belongs to a lecture section assigned to this lecturer. */
 async function getOwnedMaterial(user, rawMaterialId) {
   const material = await materialsRepository.findById(parseId(rawMaterialId));
   if (!material || material.is_archived) {
@@ -57,10 +53,6 @@ export async function listSectionMaterials(user, rawSectionId) {
   return rows.map(toDto);
 }
 
-/**
- * Stores the PDF in the private bucket first, then records its metadata. If the database insert
- * fails, the stored file is removed again so no orphaned file remains.
- */
 export async function uploadSectionMaterial(user, rawSectionId, rawTitle, pdf) {
   const section = await getOwnedSection(user, rawSectionId);
   const title = validateTitle(rawTitle);
@@ -93,7 +85,6 @@ export async function renameMaterial(user, rawMaterialId, rawTitle) {
   return toDto(await materialsRepository.findOne(material.material_id));
 }
 
-/** Removes the record and the stored file together: if the file cannot be deleted, the record stays. */
 export async function deleteMaterial(user, rawMaterialId) {
   const material = await getOwnedMaterial(user, rawMaterialId);
   await withTransaction(async (client) => {

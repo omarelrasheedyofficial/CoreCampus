@@ -331,7 +331,6 @@ ul.course-sections.card { margin: 0 0 0.5rem; padding: 1rem 1.25rem; border-top:
   .table td.table-empty::before { content: none; }
 }
 
-/* Password: forgot link on the login card, password forms */
 .login-links { display: flex; justify-content: flex-end; margin-top: -0.4rem; font-size: 0.88rem; }
 .password-form { display: flex; flex-direction: column; gap: 0.9rem; }
 .password-form .alert { margin-bottom: 0; }

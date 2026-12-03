@@ -1,11 +1,5 @@
-// modules/users/users.repository.js — data access for users, their roles and profiles.
-// (Shared file: keep identical in every portal's backend.)
 import { query } from '../../config/db.js';
 
-/**
- * Finds the CampusCore user linked to a Supabase Auth user, with roles and profiles.
- * @returns {Promise<object|null>}
- */
 export async function findByAuthUserId(authUserId) {
   const { rows } = await query(
     `SELECT u.user_id, u.full_name, u.email, u.is_active,

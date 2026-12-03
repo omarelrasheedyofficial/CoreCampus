@@ -1,5 +1,3 @@
-// pages/courses/CourseDetailPage.jsx — one course: header + tabs (details, sections, enrollments).
-// Tab pages get { course, setCourse } through the router outlet context.
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';

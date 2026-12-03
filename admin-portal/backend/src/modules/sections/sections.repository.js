@@ -1,6 +1,3 @@
-// modules/sections/sections.repository.js — lecture and lab sections of a course.
-// Both section kinds have the same shape; KINDS maps each to its table and columns.
-// (Identifiers come only from this fixed map — never from user input.)
 import { query } from '../../config/db.js';
 
 export const KINDS = {
@@ -30,7 +27,6 @@ export async function findById(kind, sectionId) {
   return rows[0] ?? null;
 }
 
-/** `db` may be a transaction client (withTransaction); defaults to the pool. */
 export async function insert(kind, { courseId, sectionName, staffId }, db = { query }) {
   const k = KINDS[kind];
   const { rows } = await db.query(
@@ -53,21 +49,18 @@ export async function remove(kind, sectionId, db = { query }) {
   const k = KINDS[kind];
   await db.query(`DELETE FROM ${k.table} WHERE ${k.id} = $1`, [sectionId]);
 }
-/** Enrollments of any status that reference the section (they block deletion). */
 export async function countEnrollments(kind, sectionId) {
   const k = KINDS[kind];
   const { rows } = await query(`SELECT count(*)::int AS n FROM enrollments WHERE ${k.id} = $1`, [sectionId]);
   return rows[0].n;
 }
 
-/** True when this staff member already teaches a group of this kind in the course. */
 export async function staffTeachesCourse(kind, courseId, staffId) {
   const k = KINDS[kind];
   const { rowCount } = await query(`SELECT 1 FROM ${k.table} WHERE course_id = $1 AND ${k.staff} = $2`, [courseId, staffId]);
   return rowCount > 0;
 }
 
-/** Full name of an active staff member holding `role`, or null. */
 export async function activeStaffName(staffId, role) {
   const { rows } = await query(
     `SELECT u.full_name
@@ -81,7 +74,6 @@ export async function activeStaffName(staffId, role) {
   return rows[0]?.full_name ?? null;
 }
 
-/** True when the staff member is active and holds the role required for this section kind. */
 export async function staffHasRole(staffId, role) {
   const { rowCount } = await query(
     `SELECT 1

@@ -1,5 +1,3 @@
-// modules/announcements/announcements.service.js — course and lab announcements for a student
-// (doc §2.2.1). Messages are plain text; the frontend renders them as text (no HTML).
 import { optionalId } from '../../utils/validation.js';
 import { requireStudent } from '../assignments/assignments.service.js';
 import * as announcementsRepository from './announcements.repository.js';

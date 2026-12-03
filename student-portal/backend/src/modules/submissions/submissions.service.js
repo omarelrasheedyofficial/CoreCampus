@@ -1,6 +1,3 @@
-// modules/submissions/submissions.service.js — students upload (and re-upload) their own PDF
-// before the deadline, and download what they submitted (doc §2.2.1).
-// Files go to the private submissions bucket; nobody else's submission is ever reachable here.
 import crypto from 'node:crypto';
 import { env } from '../../config/env.js';
 import { downloadObject, removeObject, uploadObject } from '../../config/storage.js';
@@ -31,7 +28,6 @@ export async function submitAssignment(user, rawAssignmentId, pdf) {
         originalFilename: pdf.originalFilename,
       });
       if (!replaced) throw new AppError('This submission has already been graded and cannot be changed.', 409);
-      // The new file is recorded; the previous one is no longer referenced.
       await removeObject(env.submissionsBucket, assignment.storage_key).catch((err) =>
         console.error('Could not remove replaced submission file:', err.message),
       );

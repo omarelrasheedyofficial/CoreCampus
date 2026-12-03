@@ -1,4 +1,3 @@
-// modules/enrollments/enrollments.service.js — business rules for enrollments.
 import { AppError } from '../../middleware/error.middleware.js';
 import * as enrollmentsRepository from './enrollments.repository.js';
 
@@ -22,7 +21,7 @@ function toDto(row) {
     lectureSection: {
       sectionId: row.lecture_section_id,
       name: row.lecture_section_name,
-      lecturerName: row.lecturer_name, // null while no lecturer is assigned
+      lecturerName: row.lecturer_name,
     },
     labSection: row.lab_section_id
       ? {
@@ -34,10 +33,6 @@ function toDto(row) {
   };
 }
 
-/**
- * A student sees only their own enrollments: the student id comes from the
- * authenticated session, never from the request.
- */
 export async function getMyEnrollments(user) {
   if (!user.studentId) {
     throw new AppError('No student profile is linked to this account.', 403);

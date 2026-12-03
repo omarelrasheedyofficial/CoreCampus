@@ -1,4 +1,3 @@
-// pages/AssignmentsPage.jsx — all of the student's assignments: to do (open), and past ones.
 import { useEffect, useState } from 'react';
 import { ClipboardList } from 'lucide-react';
 import { fetchAssignments } from '../api/student.api.js';
@@ -25,7 +24,7 @@ export default function AssignmentsPage() {
 
   const active = FILTERS.find((f) => f.key === filter);
   const visible = (items ?? []).filter(active.test);
-  if (filter === 'past') visible.reverse(); // most recent first
+  if (filter === 'past') visible.reverse();
 
   return (
     <>

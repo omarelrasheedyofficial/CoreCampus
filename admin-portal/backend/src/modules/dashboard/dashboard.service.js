@@ -1,4 +1,3 @@
-// modules/dashboard/dashboard.service.js — administrative overview (no grades or submissions).
 import * as dashboardRepository from './dashboard.repository.js';
 
 export async function getSummary() {

@@ -1,8 +1,3 @@
-// database/migrate.js — applies database/migrations/*.sql in filename order, once each.
-// Applied files are recorded in schema_migrations, so re-running is safe.
-// Usage (from backend/): npm run db:migrate
-// All four portals share ONE database: identical migration files in each portal's database/
-// folder are recorded by filename, so a migration already applied by another portal is skipped.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

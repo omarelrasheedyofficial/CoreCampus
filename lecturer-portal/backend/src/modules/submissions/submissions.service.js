@@ -1,6 +1,3 @@
-// modules/submissions/submissions.service.js — teachers view and download the submissions of
-// their own assignments (doc §2.2.2–2.2.3). Files come from the private submissions bucket.
-// (Shared between the lecturer and lab-teacher portals — see config/teaching.js.)
 import { env } from '../../config/env.js';
 import { downloadObject } from '../../config/storage.js';
 import { AppError } from '../../middleware/error.middleware.js';
@@ -35,11 +32,10 @@ export async function listAssignmentSubmissions(user, rawAssignmentId) {
   }));
 }
 
-/** Loads a submission and verifies it belongs to one of the teacher's own assignments. */
 export async function getOwnedSubmission(user, rawSubmissionId) {
   const submission = await submissionsRepository.findById(requiredId(rawSubmissionId, 'submission id'));
   if (!submission) throw new AppError('Submission not found.', 404);
-  await getOwnedAssignment(user, submission.assignment_id); // throws 403 for anyone else's
+  await getOwnedAssignment(user, submission.assignment_id);
   return submission;
 }
 

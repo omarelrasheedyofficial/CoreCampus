@@ -1,4 +1,3 @@
-// modules/materials/materials.routes.js — lab materials (lab teacher portal). Mounted at /api.
 import { Router } from 'express';
 import { authenticate } from '../../middleware/auth.middleware.js';
 import { requireRole, ROLES } from '../../middleware/role.middleware.js';
@@ -15,7 +14,6 @@ import {
 const router = Router();
 const labTeacherOnly = [authenticate, requireRole(ROLES.LAB_TEACHER)];
 
-// Authentication runs before multer, so unauthenticated uploads are rejected without reading the file.
 router.get('/lab-sections/:sectionId/materials', labTeacherOnly, listSectionMaterials);
 router.post('/lab-sections/:sectionId/materials', labTeacherOnly, uploadLimiter, uploadSinglePdf, uploadSectionMaterial);
 
