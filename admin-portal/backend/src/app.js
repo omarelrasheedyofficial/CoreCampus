@@ -6,6 +6,7 @@ import cors from 'cors';
 import { env } from './config/env.js';
 import { testConnection } from './config/db.js';
 import { apiLimiter, securityHeaders } from './config/security.js';
+import { clientIpDiagnostics } from './config/clientIpDiagnostics.js';
 import { errorHandler, notFound } from './middleware/error.middleware.js';
 import { authenticate } from './middleware/auth.middleware.js';
 import authRoutes from './modules/auth/auth.routes.js';
@@ -23,6 +24,7 @@ const app = express();
 
 app.disable('x-powered-by');
 if (env.isProduction) app.set('trust proxy', 1);
+app.use(clientIpDiagnostics); // TEMPORARY log-only diagnostic (F-G07-03); inactive unless CLIENT_IP_DIAGNOSTICS=true
 app.use(securityHeaders());
 app.use(cors({ origin: env.clientUrl || false }));
 app.use(express.json({ limit: '100kb' }));
