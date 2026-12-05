@@ -1,5 +1,7 @@
 import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
+import { createRateLimitStore } from '../../config/redis.js';
+import { failClosed } from '../../config/security.js';
 import {
     generateOTP,
     verifyOTP,
@@ -8,11 +10,13 @@ import {
 
 const router = Router();
 
-const limiter = rateLimit({
+const limiter = failClosed(rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 15,
-    keyGenerator: (req) => req.auth.authUserId
-});
+    keyGenerator: (req) => req.auth.authUserId,
+    store: createRateLimitStore('otp'),
+    passOnStoreError: false // Redis outage: the OTP routes are refused with 503 (fail closed)
+}), 'otp');
 
 router.get('/status', async (req, res, next) => {
     try {
