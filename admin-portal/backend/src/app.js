@@ -6,6 +6,7 @@ import cors from 'cors';
 import { env } from './config/env.js';
 import { testConnection } from './config/db.js';
 import { apiLimiter, securityHeaders } from './config/security.js';
+import { resolveClientIpMode, clientIpFromEdge } from './config/clientIp.js';
 import { errorHandler, notFound } from './middleware/error.middleware.js';
 import { authenticate } from './middleware/auth.middleware.js';
 import authRoutes from './modules/auth/auth.routes.js';
@@ -22,7 +23,12 @@ import enrollmentsRoutes from './modules/enrollments/enrollments.routes.js';
 const app = express();
 
 app.disable('x-powered-by');
-if (env.isProduction) app.set('trust proxy', 1);
+if (env.isProduction) {
+  app.set('trust proxy', 1);
+  const clientIpMode = resolveClientIpMode(); // F-G07-03: 'default' (unchanged) or 'x-real-ip' (CLIENT_IP_SOURCE); see config/clientIp.js and RAILWAY.md
+  if (clientIpMode === 'x-real-ip') app.use(clientIpFromEdge());
+  console.log(`[client-ip] source: ${clientIpMode === 'x-real-ip' ? 'X-Real-IP (CLIENT_IP_SOURCE=x-real-ip)' : 'default, trust proxy hop count 1'}`);
+}
 app.use(securityHeaders());
 app.use(cors({ origin: env.clientUrl || false }));
 app.use(express.json({ limit: '100kb' }));
