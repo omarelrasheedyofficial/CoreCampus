@@ -1,6 +1,5 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { query } from '../../config/db.js';
 import { AUDIT_EVENTS, logAuditEvent } from '../../config/audit.js';
 import { AppError } from '../../middleware/error.middleware.js';
 
@@ -41,18 +40,18 @@ function normalizeEmail(body) {
 export async function recordFailedLogin(body, ip) {
   const email = normalizeEmail(body);
 
-  const { rows } = await query('SELECT user_id FROM users WHERE lower(email) = $1 LIMIT 1', [email]);
-  const userId = rows[0]?.user_id ?? null;
-
+  // This route is unauthenticated: the caller is not proven to be the account owner (or anyone at all), so the event must never be attributed to a
+  // real user (F-G07-02). It is stored unattributed and flagged unverified, keyed only by a truncated hash of the reported address.
   await logAuditEvent(
     {
-      userId,
+      userId: null,
       eventType: AUDIT_EVENTS.LOGIN_FAILED,
       entityType: 'user',
-      entityId: userId,
+      entityId: null,
       details: {
         portal: PORTAL,
         source: 'client_report',
+        verified: false,
         emailHash: crypto.createHash('sha256').update(email).digest('hex').slice(0, 16),
         ip: ip ?? null,
       },
