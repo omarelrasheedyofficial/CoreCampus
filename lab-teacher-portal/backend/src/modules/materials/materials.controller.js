@@ -7,7 +7,7 @@ export async function listSectionMaterials(req, res) {
 }
 
 export async function uploadSectionMaterial(req, res) {
-  const pdf = requirePdf(req.file);
+  const pdf = await requirePdf(req.file);
   const material = await materialsService.uploadSectionMaterial(req.user, req.params.sectionId, req.body?.title, pdf);
   res.status(201).json({ success: true, material });
 }
@@ -24,7 +24,7 @@ export async function deleteMaterial(req, res) {
 
 export async function downloadMaterial(req, res) {
   const { buffer, filename, mimeType } = await materialsService.downloadMaterial(req.user, req.params.materialId);
-  res.attachment(filename);
+  res.attachment(filename); 
   res.set({ 'Content-Type': mimeType, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' });
   res.send(buffer);
 }

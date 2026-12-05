@@ -14,9 +14,11 @@ export async function requestPasswordResetEmail(email) {
 }
 
 export function passwordProblem(pw) {
+  // Same symbol set Supabase Auth accepts when "symbols" is a required password character class.
+  const symbols = /[!@#$%^&*()_+\-=[\]{};':"\\|<>?,./`~]/;
   if (pw.length < 10 || pw.length > 72) return 'The new password must be 10–72 characters long.';
-  if (!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/\d/.test(pw)) {
-    return 'The new password must include an upper-case letter, a lower-case letter and a digit.';
+  if (!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/\d/.test(pw) || !symbols.test(pw)) {
+    return 'The new password must include an upper-case letter, a lower-case letter, a digit and a symbol (for example ! @ # $ %).';
   }
   return '';
 }

@@ -4,6 +4,7 @@ import { createAuthUser, deleteAuthUser, sendPasswordResetEmail, setAuthUserBloc
 import { AppError } from '../../middleware/error.middleware.js';
 import { ROLES } from '../../middleware/role.middleware.js';
 import {
+  PASSWORD_REQUIREMENTS_MESSAGE,
   oneOf,
   optionalInt,
   optionalPhoneNumber,
@@ -107,11 +108,14 @@ export async function createUser(actor, body = {}) {
   try {
     authUserId = await createAuthUser(email, password);
   } catch (err) {
-    if (err.authStatus === 422 || /already/i.test(err.message)) {
+    // Sanitised diagnostics for operators; the raw Supabase message is not returned to the client.
+    console.warn('[users] auth account creation rejected:', JSON.stringify({ code: err.authCode ?? null, status: err.authStatus ?? null }));
+    if (err.authCode === 'weak_password') throw new AppError(PASSWORD_REQUIREMENTS_MESSAGE, 400);
+    if (err.authCode === 'email_exists' || err.authCode === 'user_already_exists' || (!err.authCode && /already/i.test(err.message))) {
       throw new AppError('An account with this email already exists in the authentication service.', 409);
     }
-    if (err.authStatus === 400 || /password/i.test(err.message)) {
-      throw new AppError(`The authentication service rejected the account: ${err.message}`, 400);
+    if (err.authStatus === 400 || err.authStatus === 422) {
+      throw new AppError('The authentication service rejected the account details. Check the email address and temporary password and try again.', 400);
     }
     throw err;
   }
@@ -166,6 +170,11 @@ export async function sendPasswordReset(actor, rawUserId, body = {}) {
   } catch (err) {
     if (err.authStatus === 429) {
       throw new AppError('Too many emails were sent recently. Please wait a while and try again.', 429);
+    }
+    // FIX-07: Auth refusing the address (e.g. email_address_invalid) is a client-correctable 400, not a server error.
+    if (err.authCode === 'email_address_invalid' || err.authStatus === 400 || err.authStatus === 422) {
+      console.warn('[users] password reset rejected by Auth:', JSON.stringify({ code: err.authCode ?? null, status: err.authStatus ?? null }));
+      throw new AppError('The authentication service rejected the e-mail address of this account, so no reset e-mail was sent. Check the address and try again.', 400);
     }
     throw err;
   }

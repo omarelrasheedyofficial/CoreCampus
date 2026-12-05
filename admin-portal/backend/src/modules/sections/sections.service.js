@@ -62,6 +62,10 @@ export async function createSection(rawCourseId, rawKind, body = {}) {
   if (await sectionsRepository.staffTeachesCourse(kind, course.course_id, staffId)) {
     throw new AppError(`${staffName} already teaches this course.`, 409);
   }
+  // sectionName is optional; when it is present it must be a string (a number/object/array used to crash .trim()).
+  if (body.sectionName !== undefined && body.sectionName !== null && typeof body.sectionName !== 'string') {
+    throw new AppError('Section name must be text.', 400);
+  }
   const sectionName = body.sectionName?.trim()
     ? requiredString(body.sectionName, 'Section name', { max: 50 })
     : staffName.slice(0, 50);

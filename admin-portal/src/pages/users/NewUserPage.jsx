@@ -9,8 +9,9 @@ import { RoleSelect, StaffProfileFields, StudentProfileFields } from '../../comp
 
 function passwordProblem(pw) {
   if (pw.length < 10 || pw.length > 72) return 'Password must be 10–72 characters long.';
-  if (!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/\d/.test(pw)) {
-    return 'Password must include an upper-case letter, a lower-case letter and a digit.';
+  // Same symbol set Supabase Auth accepts when "symbols" is a required password character class.
+  if (!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/\d/.test(pw) || !/[!@#$%^&*()_+\-=[\]{};':"\\|<>?,./`~]/.test(pw)) {
+    return 'Password must include an upper-case letter, a lower-case letter, a digit and a symbol (for example ! @ # $ %).';
   }
   return '';
 }
@@ -74,7 +75,7 @@ export default function NewUserPage() {
           <label className="field">
             <span>Temporary password * <span className="muted small">(they must change it at first sign-in)</span></span>
             <input type="password" value={form.password} onChange={set('password')} maxLength={72} autoComplete="new-password" required />
-            <small className="muted">10+ characters with upper-case, lower-case and a digit.</small>
+            <small className="muted">10+ characters with upper-case, lower-case, a digit and a symbol (such as ! @ # $ %).</small>
           </label>
         </div>
 
