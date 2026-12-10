@@ -63,7 +63,7 @@ export default function ChangePasswordForm({ requireCurrent = true, staySignedIn
         <span>Confirm new password</span>
         <input type="password" autoComplete="new-password" value={form.confirm} onChange={set('confirm')} maxLength={72} />
       </label>
-      <p className="muted small">At least 10 characters, with an upper-case letter, a lower-case letter and a digit.</p>
+      <p className="muted small">At least 10 characters, with an upper-case letter, a lower-case letter, a digit and a symbol (such as ! @ # $ %).</p>
       <div className="form-actions">
         <button type="submit" className="button button-primary" disabled={busy}>
           {busy ? 'Saving…' : submitLabel}

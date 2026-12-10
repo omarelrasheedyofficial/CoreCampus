@@ -1,4 +1,3 @@
-import { env } from '../config/env.js';
 import { AUDIT_EVENTS, logAuditEvent } from '../config/audit.js';
 
 export class AppError extends Error {
@@ -26,6 +25,16 @@ const PG_STATUS = {
   23503: 409,
   23514: 400,
 };
+
+// Log-safe text: strips tokens, keys and credentials from technical messages before they reach the logs.
+function logSafe(value) {
+  return String(value ?? '')
+    .replace(/eyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]*/g, '[jwt]')
+    .replace(/(postgres(?:ql)?:\/\/)[^\s"'@]+@/gi, '$1[redacted]@')
+    .replace(/\bBearer\s+[\w.~+/=-]{10,}/gi, 'Bearer [redacted]')
+    .replace(/((?:key|secret|password|token|authorization|apikey)["']?\s*[:=]\s*["']?)[^\s"',;]{6,}/gi, '$1[redacted]')
+    .slice(0, 500);
+}
 
 export function notFound(req, res) {
   res.status(404).json({ success: false, message: 'Endpoint not found.' });
@@ -61,6 +70,11 @@ export function errorHandler(err, req, res, next) {
     });
   }
 
+  // Client errors raised by the framework itself (for example malformed percent-encoding in a URL, raised by the router with status 400) are 4xx, never a server error.
+  if (Number.isInteger(err.status) && err.status >= 400 && err.status < 500) {
+    return res.status(err.status).json({ success: false, message: 'The request could not be processed.' });
+  }
+
   if (PG_STATUS[err.code]) {
     const fallback =
       err.code === '23503'
@@ -74,10 +88,15 @@ export function errorHandler(err, req, res, next) {
     });
   }
 
-  console.error(err);
-  res.status(500).json({
-    success: false,
-    message: 'An unexpected error occurred.',
-    ...(!env.isProduction && { detail: err.message }),
-  });
+  // Technical details stay in the server log (sanitised); clients only ever get the generic message, whatever NODE_ENV is.
+  console.error('[error]', JSON.stringify({
+    method: req.method,
+    path: req.originalUrl.split('?')[0],
+    name: err.name,
+    code: err.code ?? null,
+    status: err.status ?? err.authStatus ?? null,
+    message: logSafe(err.message),
+    stack: logSafe(String(err.stack ?? '').split('\n').slice(1, 4).join(' | ')),
+  }));
+  res.status(500).json({ success: false, message: 'An unexpected error occurred.' });
 }

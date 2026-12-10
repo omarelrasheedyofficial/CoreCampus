@@ -93,12 +93,19 @@ export function oneOf(value, field, allowed) {
   return value;
 }
 
+// Same symbol set Supabase Auth accepts when "symbols" is a required password character class.
+const PASSWORD_SYMBOLS = /[!@#$%^&*()_+\-=[\]{};':"\\|<>?,./`~]/;
+
+// Shown when Supabase Auth itself refuses a password (its raw message is never sent to clients).
+export const PASSWORD_REQUIREMENTS_MESSAGE =
+  'The password does not meet the requirements: 10–72 characters with an upper-case letter, a lower-case letter, a digit and a symbol (for example ! @ # $ %).';
+
 export function requiredPassword(value) {
   if (typeof value !== 'string' || value.length < 10 || value.length > 72) {
     throw new AppError('Password must be 10–72 characters long.', 400);
   }
-  if (!/[a-z]/.test(value) || !/[A-Z]/.test(value) || !/\d/.test(value)) {
-    throw new AppError('Password must include an upper-case letter, a lower-case letter and a digit.', 400);
+  if (!/[a-z]/.test(value) || !/[A-Z]/.test(value) || !/\d/.test(value) || !PASSWORD_SYMBOLS.test(value)) {
+    throw new AppError('Password must include an upper-case letter, a lower-case letter, a digit and a symbol (for example ! @ # $ %).', 400);
   }
   return value;
 }

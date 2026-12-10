@@ -3,7 +3,7 @@ import { env } from '../../config/env.js';
 import { AUDIT_EVENTS, logAuditEvent } from '../../config/audit.js';
 import { createSupabaseAdmin } from '../../config/supabase.js';
 import { AppError } from '../../middleware/error.middleware.js';
-import { requiredPassword } from '../../utils/validation.js';
+import { PASSWORD_REQUIREMENTS_MESSAGE, requiredPassword } from '../../utils/validation.js';
 
 const EMAIL_LINK_WINDOW_SECONDS = 15 * 60;
 const EMAIL_LINK_METHODS = new Set(['recovery', 'otp']);
@@ -43,7 +43,11 @@ export async function changePassword(user, identity, body = {}) {
     app_metadata: { must_change_password: false },
   });
   if (error) {
-    if (error.status === 422 || /password/i.test(error.message)) throw new AppError(error.message, 400);
+    // Sanitised diagnostics for operators (error code/status and the character classes Auth reported); no raw message, no password.
+    console.warn('[auth] password update rejected by Supabase:', JSON.stringify({ code: error.code ?? null, status: error.status ?? null, reasons: error.weak_password?.reasons ?? undefined }));
+    if (error.code === 'weak_password') throw new AppError(PASSWORD_REQUIREMENTS_MESSAGE, 400);
+    if (error.code === 'same_password') throw new AppError('Choose a new password that is different from your current one.', 400);
+    if (error.status === 422) throw new AppError('Your new password could not be accepted. Choose a different password that meets the requirements.', 400);
     throw new Error(`Supabase password update failed: ${error.message}`);
   }
 

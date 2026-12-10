@@ -12,6 +12,7 @@ import CourseAssignmentsTab from './pages/course/CourseAssignmentsTab.jsx';
 import CourseAnnouncementsTab from './pages/course/CourseAnnouncementsTab.jsx';
 import AssignmentsPage from './pages/AssignmentsPage.jsx';
 import GradesPage from './pages/GradesPage.jsx';
+import MyAttendance from './pages/MyAttendance.jsx';
 import AnnouncementsPage from './pages/AnnouncementsPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
@@ -35,6 +36,7 @@ export default function App() {
           </Route>
           <Route path="assignments" element={<AssignmentsPage />} />
           <Route path="grades" element={<GradesPage />} />
+          <Route path="attendance" element={<MyAttendance />} />
           <Route path="announcements" element={<AnnouncementsPage />} />
           <Route path="profile" element={<ProfilePage />} />
         </Route>

@@ -7,7 +7,7 @@ export async function listSectionMaterials(req, res) {
 }
 
 export async function uploadSectionMaterial(req, res) {
-  const pdf = requirePdf(req.file);
+  const pdf = await requirePdf(req.file);
   const material = await materialsService.uploadSectionMaterial(req.user, req.params.sectionId, req.body?.title, pdf);
   res.status(201).json({ success: true, material });
 }

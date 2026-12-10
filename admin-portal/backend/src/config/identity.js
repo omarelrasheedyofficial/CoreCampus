@@ -10,6 +10,7 @@ export async function createAuthUser(email, password) {
   if (error) {
     const err = new Error(error.message);
     err.authStatus = error.status;
+    err.authCode = error.code; // e.g. weak_password, email_exists: lets callers tell the cases apart
     throw err;
   }
   return data.user.id;
@@ -21,6 +22,7 @@ export async function sendPasswordResetEmail(email, redirectTo) {
   if (error) {
     const err = new Error(error.message);
     err.authStatus = error.status;
+    err.authCode = error.code; // e.g. email_address_invalid
     throw err;
   }
 }

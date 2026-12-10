@@ -13,6 +13,22 @@ function hashCode(identity, code) {
         .digest('hex');
 }
 
+// FIX-04: seconds of OTP cooldown left for the user (0 = none). Never fails the request: if the DB function is not
+// there yet (app deployed before migration 005) the old messages are used.
+async function lockSeconds(identity) {
+    try {
+        const { data, error } = await createSupabaseAdmin().rpc('email_otp_lock_seconds', { p_user: identity.authUserId });
+        return error ? 0 : Number(data) || 0;
+    } catch {
+        return 0;
+    }
+}
+
+function lockedError(seconds) {
+    const minutes = Math.max(1, Math.ceil(seconds / 60));
+    return new AppError(`Too many incorrect verification codes. Try again in about ${minutes} minute${minutes === 1 ? '' : 's'}.`, 429);
+}
+
 export async function isEmailVerified(identity) {
     const { data, error } = await createSupabaseAdmin()
         .from('login_email_otp')
@@ -40,6 +56,11 @@ export async function generateOTP(identity) {
     if (error) throw error;
 
     if (!data) {
+        const locked = await lockSeconds(identity);
+        if (locked > 0) {
+            console.warn('[OTP] issue refused (user locked out after repeated incorrect codes)');
+            throw lockedError(locked);
+        }
         console.warn('[OTP] issue refused (already sent <60s ago, 5 sends used, or session verified)');
         throw new AppError(
             'Code already sent, session verified or limit reached.',
@@ -71,6 +92,8 @@ export async function verifyOTP(identity, code) {
     if (error) throw error;
 
     if (!data) {
+        const locked = await lockSeconds(identity);
+        if (locked > 0) throw lockedError(locked);
         throw new AppError(
             'Incorrect or expired verification code.',
             400
