@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { BookOpen, LayoutDashboard, UserRound } from 'lucide-react';
+import { BookOpen, ClipboardCheck, LayoutDashboard, UserRound } from 'lucide-react';
 import Sidebar from '../components/Sidebar.jsx';
 import Topbar from '../components/Topbar.jsx';
 import { THIS_PORTAL_NAME } from '../config/portals.js';
@@ -8,6 +8,7 @@ import { THIS_PORTAL_NAME } from '../config/portals.js';
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/courses', label: 'My Lab Sections', icon: BookOpen },
+  { to: '/attendance', label: 'Attendance', icon: ClipboardCheck },
   { to: '/profile', label: 'My Profile', icon: UserRound },
 ];
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { Award, BookOpen, ClipboardList, LayoutDashboard, Megaphone, UserRound } from 'lucide-react';
+import { Award, BookOpen, ClipboardCheck, ClipboardList, LayoutDashboard, Megaphone, UserRound } from 'lucide-react';
 import Sidebar from '../components/Sidebar.jsx';
 import Topbar from '../components/Topbar.jsx';
 import AnnouncementNotifications from '../components/AnnouncementNotifications.jsx';
@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { to: '/courses', label: 'My Courses', icon: BookOpen },
   { to: '/assignments', label: 'Assignments', icon: ClipboardList },
   { to: '/grades', label: 'Grades & Feedback', icon: Award },
+  { to: '/attendance', label: 'My Attendance', icon: ClipboardCheck },
   { to: '/announcements', label: 'Announcements', icon: Megaphone },
   { to: '/profile', label: 'My Profile', icon: UserRound },
 ];

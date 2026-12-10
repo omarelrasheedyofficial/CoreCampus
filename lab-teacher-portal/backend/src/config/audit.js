@@ -10,6 +10,10 @@ export const AUDIT_EVENTS = Object.freeze({
   PASSWORD_CHANGED: 'password_changed',
   PASSWORD_RESET_SENT: 'password_reset_sent',
   LOGIN_FAILED: 'login_failed',
+  ATTENDANCE_SESSION_CREATED: 'attendance_session_created',
+  ATTENDANCE_SESSION_FINALIZED: 'attendance_session_finalized',
+  ATTENDANCE_SESSION_CANCELLED: 'attendance_session_cancelled',
+  ATTENDANCE_CORRECTED: 'attendance_corrected',
 });
 
 export async function logAuditEvent(
