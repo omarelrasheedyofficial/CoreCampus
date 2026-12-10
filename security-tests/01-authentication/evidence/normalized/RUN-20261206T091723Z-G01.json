@@ -1,0 +1,96 @@
+{
+  "run_id": "RUN-20261206T091723Z-G01",
+  "group": "01",
+  "group_name": "01-authentication",
+  "started": "2026-12-06T09:17:23.032Z",
+  "finished": "2026-12-06T09:17:23.045Z",
+  "runner_notes": [
+    "TC-12-ALL-03 genuine token natural expiry (targeted, two-stage script)."
+  ],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-12": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261206T091723Z-G01",
+      "category_id": "TC-12",
+      "scenario_id": "TC-12-ALL-03",
+      "timestamp": "2026-12-06T09:17:23.032Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test project: real Student backend, genuine Supabase token, natural expiry (no setting changed)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "two-stage script (issue, wait, verify); automated end to end",
+      "http_status": null,
+      "test_kind": "blocked",
+      "evidence_type": "blocked",
+      "source_location": "[tc12-genuine-expiry.mjs]",
+      "evidence_ref": "01-authentication/evidence/execution-logs/RUN-20261206T091723Z-G01",
+      "expected": "Genuine Supabase-issued token past expiry is rejected (real signing key)",
+      "actual": "Genuine token (ES256/ES256, lifetime 3600s) accepted before expiry (200) and rejected 30s after exp with 401 \"Invalid or expired session. Please log in again.\"; a fresh genuine token was accepted (200).",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "tc12-genuine-expiry",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/me",
+        "authorization": "Bearer <genuine token, redacted>"
+      },
+      "response": {
+        "token": "genuine Supabase-issued access token of the synthetic Student account (test project), not modified; value never stored",
+        "alg": "ES256",
+        "kid_present": true,
+        "issuer_is_test_project": true,
+        "lifetime_s": 3600,
+        "iat": "2026-12-06T08:16:53.000Z",
+        "exp": "2026-12-06T09:16:53.000Z",
+        "before_expiry": {
+          "at": "2026-12-06T08:16:59.291Z",
+          "endpoint": "GET /api/auth/me (Student backend, real JWKS)",
+          "status": 200,
+          "message": null
+        },
+        "after_expiry": {
+          "at": "2026-12-06T09:17:23.032Z",
+          "seconds_after_exp": 30,
+          "status": 401,
+          "message": "Invalid or expired session. Please log in again."
+        },
+        "control_fresh_token_after": {
+          "status": 200,
+          "message": null
+        }
+      },
+      "assertions": [
+        "before exp: HTTP 200",
+        "after exp: HTTP 401 with the invalid/expired-session message",
+        "control: a new genuine token is accepted"
+      ]
+    }
+  ]
+}

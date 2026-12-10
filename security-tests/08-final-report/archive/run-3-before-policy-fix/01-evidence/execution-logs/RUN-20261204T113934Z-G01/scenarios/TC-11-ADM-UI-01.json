@@ -1,0 +1,21 @@
+{
+  "http_status": "n/a (browser flow)",
+  "request": {
+    "action": "open recovery link in the portal, click Continue, submit a no-symbol password, then a strong one"
+  },
+  "response": {
+    "currentPasswordFieldShown": false,
+    "noSymbolAttemptMessage": "Password should contain at least one character of each: abcdefghijklmnopqrstuvwxyz, ABCDEFGHIJKLMNOPQRSTUVWXYZ, 0123456789, !@#$%^&*()_+-=[]{};'\\:\"|<>?,./`~.",
+    "redirectedToLogin": true,
+    "successNoticeShown": false,
+    "newPasswordSignsIn": true,
+    "oldPasswordRejected": true
+  },
+  "checks": [
+    "link accepted and form shown without a current-password field",
+    "portal-valid but no-symbol password is refused with a message (policy mismatch evidence)",
+    "strong password saved and user sent to /login",
+    "new password works, old does not"
+  ],
+  "environment_note": "Supabase Auth: Require current password when updating = ON (test project)."
+}

@@ -1,0 +1,410 @@
+{
+  "run_id": "RUN-20261205T213615Z-G05",
+  "group": "05",
+  "group_name": "05-database-security",
+  "started": "2026-12-05T21:36:15.045Z",
+  "finished": "2026-12-05T21:37:25.555Z",
+  "runner_notes": [
+    "Targeted retest (--only TC-40-ALL-02,TC-42-ALL-02); other scenarios were not executed in this run and keep their earlier results and run IDs."
+  ],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-40": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-42": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": {
+    "g05SemestersFound": 0,
+    "coursesRemoved": 0,
+    "semestersRemoved": 0,
+    "otpRowsRemoved": 0,
+    "otpLockoutRowsRemoved": 0,
+    "auditRowsDeleted": 0,
+    "leftoversAfterCleanup": {
+      "sem": 0,
+      "crs": 0,
+      "otp": 0
+    },
+    "seededFixturesAfterCleanup": {
+      "seededusers": 11,
+      "seededcourses": 5,
+      "enrollments": 14,
+      "schemamigrations": 4
+    },
+    "anonAuthenticatedGrantsOnApplicationTables": 0,
+    "lecturerSignIn": {
+      "LECTURER": 200
+    }
+  },
+  "egress": {
+    "allowedHosts": [
+      "shared-supabase-pooler-host (test project DB user)",
+      "test-project-api-host"
+    ],
+    "blockedAttempts": 0
+  },
+  "records": [
+    {
+      "run_id": "RUN-20261205T213615Z-G05",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-01",
+      "timestamp": "2026-12-05T21:36:15.045Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (database + Data API)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261205T213615Z-G05",
+      "expected": "Preflight: identity of the database connection and the Data API is the isolated test project; effective role of the pool, availability of SET ROLE for anon/authenticated/service_role, key roles and synthetic sign-in verified; production .env files never loaded",
+      "actual": "Isolation verified: the database URL and the Data API URL resolve to the one allowlisted test project; effective role of the connection is postgres (BYPASSRLS, trusted backend-equivalent), SET LOCAL ROLE works for anon / authenticated / service_role, the anon and service keys carry the expected roles, the anon Data API answers 42501 for public.users, synthetic accounts sign in with database role authenticated; portal .env files (production) are never loaded.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "guardApi": "ALLOWLISTED",
+        "guardDb": "ALLOWLISTED",
+        "connection": {
+          "current_user": "postgres",
+          "session_user": "postgres",
+          "database": "postgres",
+          "server": "PostgreSQL 17.12"
+        },
+        "rolesInCatalog": [
+          {
+            "rolname": "anon",
+            "rolsuper": false,
+            "rolbypassrls": false,
+            "rolcanlogin": false
+          },
+          {
+            "rolname": "authenticated",
+            "rolsuper": false,
+            "rolbypassrls": false,
+            "rolcanlogin": false
+          },
+          {
+            "rolname": "postgres",
+            "rolsuper": false,
+            "rolbypassrls": true,
+            "rolcanlogin": true
+          },
+          {
+            "rolname": "service_role",
+            "rolsuper": false,
+            "rolbypassrls": true,
+            "rolcanlogin": false
+          }
+        ],
+        "setRole": {
+          "anon": "anon",
+          "authenticated": "authenticated",
+          "service_role": "service_role"
+        },
+        "keyRoles": {
+          "anonKey": "anon (denied on public.users)",
+          "serviceKey": "[REDACTED] (can read public.users)"
+        },
+        "anonProbe": {
+          "status": 401,
+          "code": "42501"
+        },
+        "jwtDbRoles": {
+          "student": "authenticated",
+          "lecturer": "authenticated",
+          "admin": "authenticated"
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T213615Z-G05",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-02",
+      "timestamp": "2026-12-05T21:36:15.045Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (database + Data API)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261205T213615Z-G05",
+      "expected": "Preflight: synthetic fixtures are present (seeded users, courses, enrollments), a G05 synthetic row can be created and removed by the trusted identity, and no G05 leftovers exist",
+      "actual": "Synthetic fixtures present (seeded accounts, courses, enrollments); a G05 synthetic semester/course was created and removed by the trusted identity; no G05 leftovers.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "seeded": {
+          "users": 11,
+          "courses": 5,
+          "enrollments": 14
+        },
+        "syntheticRoundTrip": true,
+        "leftovers": {
+          "c": 0,
+          "s": 0
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T213615Z-G05",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-03",
+      "timestamp": "2026-12-05T21:36:15.045Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (database + Data API)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261205T213615Z-G05",
+      "expected": "Preflight: live catalog inventory (relations, policies, functions, default privileges) and the archived production snapshot are both available and comparable",
+      "actual": "Live catalog inventory collected (19 tables, 1 view, 14 sequences, 6 routines, 0 policies); archived production snapshot (metadata only) loaded for comparison; inventory saved to evidence/catalog-inventory.json.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "tables": 19,
+        "views": 1,
+        "functions": 6,
+        "policies": 0,
+        "productionRelations": 28,
+        "productionFunctions": 5
+      }
+    },
+    {
+      "run_id": "RUN-20261205T213615Z-G05",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-04",
+      "timestamp": "2026-12-05T21:36:15.045Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (database + Data API)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261205T213615Z-G05",
+      "expected": "Preflight: approved Group 01-04 improvements are present in the database (OTP lockout objects, profiles view privileges, S1/S2 sync) and S4 is recorded as an open configuration difference",
+      "actual": "Approved earlier improvements are present in the database under test: OTP lockout objects (Group 02), profiles view privileges (earlier remediation), S1/S2 schema synchronization (Group 03). S4 (test-only unique storage_key, grading-consistency check, RESTRICT foreign keys) remains an open configuration difference and is not used as proof of protection.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "fixes": {
+          "FIX-04 lockout table present with RLS": true,
+          "FIX-04 email_otp_lock_seconds present, not executable by anon/authenticated": true,
+          "profiles view privileges remediated (no anon/authenticated/PUBLIC)": true,
+          "G03 S1/S2 schema sync applied": true
+        },
+        "s4": "open, unchanged"
+      }
+    },
+    {
+      "run_id": "RUN-20261205T213615Z-G05",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-05",
+      "timestamp": "2026-12-05T21:36:15.045Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (database + Data API)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261205T213615Z-G05",
+      "expected": "Preflight: approved group gate (05) satisfied and the egress guard / bounded pool settings are in force",
+      "actual": "Approved group gate satisfied (05 is in approved-groups.json); tests run under the egress guard with a bounded pool (max 2 connections); no Groups 01-04 suites are executed.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "approved": true,
+        "poolMax": 2
+      }
+    },
+    {
+      "run_id": "RUN-20261205T213615Z-G05",
+      "category_id": "TC-40",
+      "scenario_id": "TC-40-ALL-02",
+      "timestamp": "2026-12-05T21:36:15.045Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (pg_catalog, read only)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "catalog-inspection",
+      "evidence_type": "catalog-inspection",
+      "source_location": "[05-database-security/tests/tc40.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261205T213615Z-G05",
+      "expected": "[Catalog + live SQL] Write privileges of anon/authenticated on the remaining public objects: the migration tracking table (schema_migrations) and the identity sequences must carry no write-capable grants; runtime behaviour of any grant found is recorded",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "schema_migrations is created by the project migration runner; the archived production snapshot lists no such table, so production exposure is unknown (not claimed).",
+      "request": {
+        "query": "has_table_privilege / has_sequence_privilege for anon, authenticated, public; then INSERT / UPDATE / DELETE / TRUNCATE on public.schema_migrations as anon and authenticated inside a transaction that is rolled back"
+      },
+      "response": {
+        "privilegesOnSchemaMigrations": {
+          "anon": [],
+          "authenticated": [],
+          "public": []
+        },
+        "sequencesWithUntrustedGrants": 0,
+        "sequencesTotal": 14,
+        "runtimeAtSqlLevel": {
+          "anon": {
+            "insert": "PRIV_DENIED",
+            "update": "PRIV_DENIED",
+            "delete": "PRIV_DENIED",
+            "truncate": "PRIV_DENIED"
+          },
+          "authenticated": {
+            "insert": "PRIV_DENIED",
+            "update": "PRIV_DENIED",
+            "delete": "PRIV_DENIED",
+            "truncate": "PRIV_DENIED"
+          }
+        },
+        "stateBefore": {
+          "schema_migrations": "4:1029f55483fd"
+        },
+        "stateAfterRollback": {
+          "schema_migrations": "4:1029f55483fd"
+        },
+        "unchangedAfterRollback": true,
+        "defaultPrivilegesCause": [
+          {
+            "type": "S",
+            "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"
+          },
+          {
+            "type": "f",
+            "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+          },
+          {
+            "type": "r",
+            "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+          }
+        ]
+      },
+      "observations": "FINDING F-G05-01 (Low): excess default grants. Not reachable through the Data API (PostgREST has no TRUNCATE, nextval/setval are not exposed) and no actual unauthorized write was demonstrated through any application or Data API interface; the SQL-level TRUNCATE needs a direct session as anon/authenticated, which untrusted users do not have. Sequences were NOT advanced (nextval is not transactional); their exposure is catalog evidence only.",
+      "assertions": [
+        "expected: no write-capable grant for anon/authenticated/PUBLIC on schema_migrations or the sequences",
+        "actual: full table privileges on schema_migrations and USAGE+UPDATE on every identity sequence (Supabase default privileges on objects created by postgres)",
+        "INSERT/UPDATE/DELETE on schema_migrations are stopped by RLS; TRUNCATE is NOT (RLS does not apply to TRUNCATE) and succeeds at SQL level (rolled back, table verified unchanged)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T213615Z-G05",
+      "category_id": "TC-42",
+      "scenario_id": "TC-42-ALL-02",
+      "timestamp": "2026-12-05T21:36:15.045Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (pg_catalog, read only)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "catalog-inspection",
+      "evidence_type": "catalog-inspection",
+      "source_location": "[05-database-security/tests/tc42.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261205T213615Z-G05",
+      "expected": "[Catalog] Effective privileges of anon, authenticated and PUBLIC on every public table, view and sequence, plus default privileges for future objects: none expected on any object",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "query": "all privileges of anon, authenticated, public over every public table, view and sequence; default privileges for future objects"
+      },
+      "response": {
+        "objectsChecked": 34,
+        "objectsWithoutUntrustedPrivileges": 34,
+        "objectsWithUntrustedPrivileges": 0,
+        "tablesAndViewsAffected": [],
+        "sequencesAffected": 0,
+        "detail": [],
+        "defaultPrivilegesInPublicForPostgres": [
+          {
+            "type": "S",
+            "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"
+          },
+          {
+            "type": "f",
+            "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+          },
+          {
+            "type": "r",
+            "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+          }
+        ],
+        "productionSnapshotDefaultPrivilegesIdentical": true
+      },
+      "observations": "FINDING F-G05-01 (Low) - same root cause as TC-40-ALL-02. A configuration difference, not demonstrated data exposure: RLS (enabled, no policy) stops reads and writes to schema_migrations through the Data API (TC-40-API-03, TC-42-API-01), and sequences are not exposed through the Data API. Default privileges are identical to the archived production snapshot; whether production has the same sequence grants cannot be confirmed from that snapshot (sequences not captured).",
+      "assertions": [
+        "expected: no privilege for anon, authenticated or PUBLIC on any public object",
+        "actual: all 18 application tables, the profiles view and the OTP tables are clean; schema_migrations carries full table privileges and the identity sequences USAGE+UPDATE+SELECT",
+        "root cause: Supabase default privileges for objects created by postgres in public grant ALL to anon/authenticated/service_role; the application tables were explicitly revoked, objects created later (migration table) and the sequences were not"
+      ]
+    }
+  ]
+}

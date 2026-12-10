@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-05T17:17:52.994Z",
+  "method": "POST",
+  "path": "/api/auth/password",
+  "authorization": "none",
+  "body": "none",
+  "status": 401,
+  "headers": {
+    "ratelimit": "limit=10, remaining=9, reset=900",
+    "ratelimit-policy": "10;w=900",
+    "date": "Sat, 05 Dec 2026 17:17:53 GMT",
+    "content-type": "application/json; charset=utf-8",
+    "x-railway-request-id": "Nc-Riq4NS4KO7UZIBT7zVQ",
+    "x-railway-edge": "cdg1"
+  },
+  "bodyHead": "{\"success\":false,\"message\":\"Authentication required.\"}"
+}

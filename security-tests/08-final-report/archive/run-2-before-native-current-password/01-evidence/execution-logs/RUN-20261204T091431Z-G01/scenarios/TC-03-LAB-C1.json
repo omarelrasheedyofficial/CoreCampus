@@ -1,0 +1,19 @@
+{
+  "http_status": 503,
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "authorization": "[REDACTED] <same claims, signed by TRUSTED key>"
+  },
+  "response": {
+    "status": 503,
+    "body": {
+      "success": false,
+      "message": "Unable to validate session."
+    }
+  },
+  "checks": [
+    "trusted-key token is NOT rejected with the invalid-JWT 401"
+  ],
+  "observations": "Downstream HTTP 503 \"Unable to validate session.\" (503 = check_session_activity missing). Proves the 401s in TC-03-*-01..05 come from signature checking, not from claims/fixture."
+}

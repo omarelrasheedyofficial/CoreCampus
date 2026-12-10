@@ -1,0 +1,58 @@
+{
+  "_note": "Owner-supplied output of the production Redis console (read-only commands). I did not access Redis. Reading time is derived, not reported.",
+  "suppliedBy": "project owner",
+  "suppliedAfter": "2026-12-05T12:53Z request run (RUN-20261205T125350Z-G07 requests)",
+  "keys": [
+    {
+      "portal": "admin",
+      "key": "cc:rl:admin:api:79.127.178.82",
+      "value": 3,
+      "ttlSeconds": 530,
+      "myFirstRequestAt": "2026-12-05T12:52:29.271Z"
+    },
+    {
+      "portal": "student",
+      "key": "cc:rl:student:api:79.127.178.82",
+      "value": 3,
+      "ttlSeconds": 536,
+      "myFirstRequestAt": "2026-12-05T12:52:36.044Z"
+    },
+    {
+      "portal": "lecturer",
+      "key": "cc:rl:lecturer:api:79.127.178.81",
+      "value": 3,
+      "ttlSeconds": 543,
+      "myFirstRequestAt": "2026-12-05T12:52:42.625Z"
+    },
+    {
+      "portal": "lab-teacher",
+      "key": "cc:rl:lab-teacher:api:79.127.178.81",
+      "value": 3,
+      "ttlSeconds": 550,
+      "myFirstRequestAt": "2026-12-05T12:52:49.207Z"
+    }
+  ],
+  "additionalKeys": {
+    "count": 3,
+    "clientPart": "100.64.0.1",
+    "valueEach": 1,
+    "namesSupplied": false,
+    "ttlSupplied": false
+  },
+  "totalKeysReported": 7,
+  "myPublicAddress": "197.134.*.* (IPv4, last two octets withheld; checked with a public address echo service from node and curl on this machine; both agreed)",
+  "windowSeconds": 900,
+  "networkChangeSequence": {
+    "note": "owner-described sequence, owner-supplied Redis console readings; I did not observe or perform it",
+    "target": "Admin production GET /api/health",
+    "steps": [
+      "1. requests made over mobile data; the Redis counter reached 4",
+      "2. mobile data switched off, device connected to Wi-Fi",
+      "3. same Admin /api/health opened and refreshed twice (2 further requests)",
+      "4. the Redis key stayed cc:rl:admin:api:79.127.178.81 and its value rose from 4 to 6"
+    ],
+    "earlierAdminKeyClientPart": "79.127.178.82 (expired)",
+    "observed": "the same Redis key was used across a network change (mobile data to Wi-Fi)",
+    "notEstablished": "whether the two connections genuinely had the same public outgoing address (judged implausible for mobile carrier vs home Wi-Fi) or whether the key is an infrastructure address; the log-only diagnostic is designed to decide this"
+  }
+}

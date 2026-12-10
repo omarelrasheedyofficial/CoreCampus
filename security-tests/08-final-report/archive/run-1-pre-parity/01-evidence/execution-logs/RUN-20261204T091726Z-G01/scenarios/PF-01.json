@@ -1,0 +1,43 @@
+{
+  "actual": "Test DB, Auth and API share one verified non-production project ID; every portal .env resolves to a DIFFERENT (production) project and is never used.",
+  "observations": {
+    "testProjectRefMatchesAcrossDbAndApi": true,
+    "guardVerdictApi": "ALLOWLISTED",
+    "guardVerdictDb": "ALLOWLISTED",
+    "portalEnvFilesClassifiedProduction": [
+      {
+        "file": "admin-portal\\.env",
+        "safeToUse": false
+      },
+      {
+        "file": "admin-portal\\backend\\.env",
+        "safeToUse": false
+      },
+      {
+        "file": "student-portal\\.env",
+        "safeToUse": false
+      },
+      {
+        "file": "student-portal\\backend\\.env",
+        "safeToUse": false
+      },
+      {
+        "file": "lecturer-portal\\.env",
+        "safeToUse": false
+      },
+      {
+        "file": "lecturer-portal\\backend\\.env",
+        "safeToUse": false
+      },
+      {
+        "file": "lab-teacher-portal\\.env",
+        "safeToUse": false
+      },
+      {
+        "file": "lab-teacher-portal\\backend\\.env",
+        "safeToUse": false
+      }
+    ]
+  },
+  "checks": []
+}

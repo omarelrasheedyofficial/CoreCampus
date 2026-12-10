@@ -1,0 +1,87 @@
+{
+  "run_id": "RUN-20261205T201635Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T20:16:35.505Z",
+  "finished": "2026-12-05T20:16:35.557Z",
+  "runner_notes": [
+    "Student Railway deployment evidence (partial)."
+  ],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 1,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 1,
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED": 1,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "BLOCKED"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T201635Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-STU-02",
+      "timestamp": "2026-12-05T20:16:35.505Z",
+      "portal": "Student (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION Student (owner-supplied Railway screenshots)",
+      "method": "Railway deploy log",
+      "endpoint": "deployment log",
+      "test_conditions": "read-only evidence; no request sent",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-adm02-partial.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201635Z-G07",
+      "expected": "[Student, production] Railway deploy log for this service: the line \"Redis connected: shared rate-limit store active\", the deployed commit SHA and the replica count",
+      "actual": "Verified from owner-supplied screenshots: Redis connected log (preceded by the benign \"not ready at start; scripts will load on first use\" warning in the same second), 1 replica, healthcheck path /api/health (retry window 5 min, succeeded), restart policy, and a Railway log timestamp of the restart (SIGTERM then fresh start 16:30:03Z) that fits the persistence readings. NOT verified: Git commit SHA and branch (not visible) and the healthcheck interval (not established). Remaining BLOCKED for those items.",
+      "requires_to_unblock": "The full Git commit SHA and branch of deployment b2622da0 (the Deployed via GitHub box or its menu)",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "owner-evidence",
+      "request": {
+        "environment": "PRODUCTION Student (read-only owner screenshots)"
+      },
+      "response": {
+        "deployment": "b2622da0, Active, build 2026-12-05 14:49 GMT+2 (12:49Z), image pushed 14:49:36",
+        "environment": "Production",
+        "builder": "Railpack",
+        "startCommand": "npm start --prefix backend",
+        "region": "iad",
+        "replicas": 1,
+        "healthcheckPath": "/api/health",
+        "healthcheckRetryWindow": "5m0s (build log: [1/1] Healthcheck succeeded! 14:49:46 GMT+2)",
+        "restartPolicy": "on failure, max retries 10",
+        "deployLog_2026_12_05_18_30_03_GMT2": [
+          "npm error command failed / signal SIGTERM (previous process, started 12:49:44Z)",
+          "> node src/server.js (new process)",
+          "[rate-limit] Redis not ready at start; scripts will load on first use.",
+          "[rate-limit] Redis connected: shared rate-limit store active.",
+          "Connected to PostgreSQL database",
+          "Student Portal API running on http://localhost:8080",
+          "Environment: production"
+        ],
+        "restartCrossCheck": "the new process started at 16:30:03Z, between the owner Redis readings 16:29:32Z (counter 3, TTL 873) and 16:30:22Z (counter 3, TTL 823) of TC-53-STU-03/-06: a Railway log timestamp for the Student restart"
+      },
+      "observations": "Verified from owner-supplied screenshots: Redis connected log (preceded by the benign \"not ready at start; scripts will load on first use\" warning in the same second), 1 replica, healthcheck path /api/health (retry window 5 min, succeeded), restart policy, and a Railway log timestamp of the restart (SIGTERM then fresh start 16:30:03Z) that fits the persistence readings. NOT verified: Git commit SHA and branch (not visible) and the healthcheck interval (not established). Remaining BLOCKED for those items."
+    }
+  ]
+}

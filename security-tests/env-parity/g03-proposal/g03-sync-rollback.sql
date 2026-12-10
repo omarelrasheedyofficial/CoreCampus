@@ -1,0 +1,21 @@
+-- ROLLBACK for g03-sync-proposal.sql (test project only). Narrowing fails safely if any value is longer than the old limit.
+BEGIN;
+ALTER TABLE lecture_sections ALTER COLUMN lecturer_staff_id    DROP NOT NULL;
+ALTER TABLE lab_sections     ALTER COLUMN lab_teacher_staff_id DROP NOT NULL;
+ALTER TABLE announcements     ALTER COLUMN title           TYPE varchar(200);
+ALTER TABLE assignments       ALTER COLUMN title           TYPE varchar(200);
+ALTER TABLE assignments       ALTER COLUMN assignment_type TYPE varchar(10);
+ALTER TABLE course_materials  ALTER COLUMN title           TYPE varchar(200);
+ALTER TABLE courses           ALTER COLUMN course_code     TYPE varchar(20);
+ALTER TABLE courses           ALTER COLUMN title           TYPE varchar(200);
+ALTER TABLE lab_sections      ALTER COLUMN section_name    TYPE varchar(50);
+ALTER TABLE lecture_sections  ALTER COLUMN section_name    TYPE varchar(50);
+ALTER TABLE semesters         ALTER COLUMN name            TYPE varchar(60);
+ALTER TABLE staff             ALTER COLUMN employee_number TYPE varchar(30);
+ALTER TABLE staff             ALTER COLUMN department      TYPE varchar(120);
+ALTER TABLE staff             ALTER COLUMN academic_title  TYPE varchar(60);
+ALTER TABLE students          ALTER COLUMN university_id   TYPE varchar(30);
+ALTER TABLE students          ALTER COLUMN major           TYPE varchar(120);
+ALTER TABLE users             ALTER COLUMN full_name       TYPE varchar(150);
+ALTER TABLE roles             ALTER COLUMN role_name       TYPE varchar(30);
+COMMIT;

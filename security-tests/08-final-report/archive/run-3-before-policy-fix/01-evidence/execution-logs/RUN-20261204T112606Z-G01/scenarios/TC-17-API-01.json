@@ -1,0 +1,25 @@
+{
+  "http_status": "A-after-logout:403 B-after:200",
+  "request": {
+    "method": "POST/GET",
+    "path": "/auth/v1/token, /auth/v1/logout?scope=local, /auth/v1/user",
+    "note": "two logins of the same synthetic user"
+  },
+  "response": {
+    "sameUser": true,
+    "sessionIdsDistinct": true,
+    "refreshTokensDistinct": true,
+    "statusBothBeforeLogout": [
+      200,
+      200
+    ],
+    "logoutA": 204,
+    "userCallWithAAfterLogout": 403,
+    "userCallWithBAfter": 200
+  },
+  "checks": [
+    "distinct session_id and refresh tokens",
+    "logging out session A leaves session B authenticated"
+  ],
+  "observations": "Session A after its own logout: HTTP 403 (informational; documented policy does not state revocation semantics). No policy forbidding concurrent sessions was found in code or frontend text."
+}

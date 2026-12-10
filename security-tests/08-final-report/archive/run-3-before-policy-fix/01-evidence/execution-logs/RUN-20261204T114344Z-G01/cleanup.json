@@ -1,0 +1,22 @@
+{
+  "auditRowsDeleted": 141,
+  "auditRowsByType": [
+    {
+      "event_type": "login_failed",
+      "n": 17
+    },
+    {
+      "event_type": "password_changed",
+      "n": 19
+    },
+    {
+      "event_type": "unauthenticated_access",
+      "n": 104
+    },
+    {
+      "event_type": "unauthorized_access",
+      "n": 1
+    }
+  ],
+  "mutatedAccountPasswordRestored": true
+}

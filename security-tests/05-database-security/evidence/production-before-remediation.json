@@ -1,0 +1,362 @@
+{
+  "collected": "2026-12-04T19:49:55.821Z",
+  "method": "read-only catalog inspection (BEGIN READ ONLY, default_transaction_read_only=on); no rows read, no function bodies stored",
+  "connection": {
+    "current_user": "postgres",
+    "database": "postgres",
+    "transactionReadOnly": "on",
+    "isTestProject": false
+  },
+  "schemaMigrations": {
+    "exists": false,
+    "rls": null,
+    "acl": null,
+    "privileges": null,
+    "truncateByRole": null
+  },
+  "sequences": {
+    "total": 14,
+    "withUntrustedPrivileges": 14,
+    "excess": [
+      {
+        "name": "announcements_announcement_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "assignments_assignment_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "audit_logs_log_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "course_materials_material_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "courses_course_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "enrollments_enrollment_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "lab_sections_lab_section_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "lecture_sections_lecture_section_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "roles_role_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "semesters_semester_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "staff_staff_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "students_student_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "submissions_submission_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "users_user_id_seq",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      }
+    ],
+    "sample": [
+      {
+        "name": "announcements_announcement_id_seq",
+        "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      },
+      {
+        "name": "assignments_assignment_id_seq",
+        "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}",
+        "anon": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "authenticated": [
+          "USAGE",
+          "SELECT",
+          "UPDATE"
+        ],
+        "public": []
+      }
+    ]
+  },
+  "tablesAndViews": {
+    "total": 18,
+    "withUntrustedPrivileges": [],
+    "withoutRls": []
+  },
+  "defaultPrivilegesPublic": [
+    {
+      "for_role": "postgres",
+      "type": "S",
+      "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"
+    },
+    {
+      "for_role": "postgres",
+      "type": "f",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "for_role": "postgres",
+      "type": "r",
+      "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "type": "S",
+      "acl": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "type": "f",
+      "acl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "type": "r",
+      "acl": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"
+    }
+  ],
+  "functions": [
+    {
+      "name": "check_session_activity",
+      "secdef": true,
+      "search_path": "{\"search_path=public, auth\"}",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "anon": false,
+      "authenticated": false,
+      "public": false
+    },
+    {
+      "name": "handle_profile_update",
+      "secdef": true,
+      "search_path": null,
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "anon": true,
+      "authenticated": true,
+      "public": true
+    },
+    {
+      "name": "issue_email_otp",
+      "secdef": false,
+      "search_path": null,
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "anon": false,
+      "authenticated": false,
+      "public": false
+    },
+    {
+      "name": "rls_auto_enable",
+      "secdef": true,
+      "search_path": "{search_path=pg_catalog}",
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "anon": true,
+      "authenticated": true,
+      "public": true
+    },
+    {
+      "name": "verify_email_otp",
+      "secdef": false,
+      "search_path": null,
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "anon": false,
+      "authenticated": false,
+      "public": false
+    }
+  ],
+  "handle_profile_update": {
+    "securityDefiner": true,
+    "searchPathConfig": null,
+    "publicExecute": true,
+    "returns": "trigger"
+  },
+  "comparisonWithArchivedSnapshotDefaults": "identical",
+  "relationsInProductionNow": [
+    "announcements",
+    "assignments",
+    "audit_logs",
+    "course_materials",
+    "courses",
+    "enrollments",
+    "lab_sections",
+    "lecture_sections",
+    "login_email_otp",
+    "profiles",
+    "roles",
+    "semesters",
+    "session_activity",
+    "staff",
+    "students",
+    "submissions",
+    "user_roles",
+    "users"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "run_id": "RUN-20261205T134930Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T13:49:30.658Z",
+  "finished": "2026-12-05T13:49:30.692Z",
+  "runner_notes": [
+    "Network-change evidence recorded; supersedes the BLOCKED record of TC-53-PROD-ALL-04 (history kept)."
+  ],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 1,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 1,
+      "PASS": 0,
+      "FAIL": 1,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "FAIL"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T134930Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ALL-04",
+      "timestamp": "2026-12-05T13:49:30.658Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console",
+      "endpoint": "cc:rl:*:api:<client>",
+      "test_conditions": "PRODUCTION; sequence described and Redis readings supplied by the owner; nothing contacted by me",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-network-change.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134930Z-G07",
+      "expected": "[All portals, production] Shared bucket: two different real clients receive different counters (the second client must not increment the first client's key)",
+      "actual": "After a network change (mobile data to Wi-Fi) the same Redis key cc:rl:admin:api:79.127.178.81 was incremented from 4 to 6: a different network did not get a different counter. Cause not yet established (infrastructure address expected; identical public egress address judged implausible). Evidence owner-supplied.",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "production-evidence",
+      "request": {
+        "sequence": [
+          "1. requests made over mobile data; the Redis counter reached 4",
+          "2. mobile data switched off, device connected to Wi-Fi",
+          "3. same Admin /api/health opened and refreshed twice (2 further requests)",
+          "4. the Redis key stayed cc:rl:admin:api:79.127.178.81 and its value rose from 4 to 6"
+        ]
+      },
+      "response": {
+        "sameKeyAcrossNetworkChange": "cc:rl:admin:api:79.127.178.81",
+        "value": "4 then 6"
+      },
+      "observations": "OBSERVED (owner-supplied): the same Redis key was used across a network change (mobile data to Wi-Fi). NOT ESTABLISHED: whether the two connections genuinely had the same public outgoing address (judged implausible for mobile carrier vs home Wi-Fi) or whether the key is an infrastructure address; the log-only diagnostic is designed to decide this. Combined with my own requests (third network, public address never in the key; key part .82 and .81) the key behaves like an infrastructure address, not a client identity. One client, two networks: a second, different person has still not been observed.",
+      "assertions": [
+        "a change of the caller's network produces a different counter key"
+      ]
+    }
+  ]
+}

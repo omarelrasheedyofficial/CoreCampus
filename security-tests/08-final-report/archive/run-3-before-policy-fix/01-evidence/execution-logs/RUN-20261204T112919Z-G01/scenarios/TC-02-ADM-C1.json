@@ -1,0 +1,28 @@
+{
+  "http_status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "authorization": "[REDACTED] Supabase access token, synthetic account>"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "user": {
+        "fullName": "Amira Hassan",
+        "email": "admin@campuscore.test",
+        "roles": [
+          "admin"
+        ],
+        "studentProfile": null,
+        "staffProfile": null,
+        "mustChangePassword": false
+      }
+    }
+  },
+  "checks": [
+    "genuine token is NOT rejected with the invalid-JWT 401"
+  ],
+  "observations": "JWT layer accepted the token. Downstream result: HTTP 200 \"\". A 503 \"Unable to validate session.\" means check_session_activity is missing; this control proves signature/issuer/audience verification passed, not that the request fully succeeded."
+}

@@ -1,0 +1,591 @@
+{
+  "note": "SIMULATED inputs on loopback with documentation addresses; fingerprints are per-process random",
+  "samples": {
+    "10": {
+      "event": "client-ip-diagnostic",
+      "n": 1,
+      "at": "2026-12-05T13:48:42.075Z",
+      "requestId": "req-abc-123",
+      "edge": null,
+      "trustProxySetting": 1,
+      "reqIp": {
+        "masked": "198.51.100.0/24",
+        "class": "documentation",
+        "fp": "2c350f986b6f"
+      },
+      "reqIps": [
+        {
+          "masked": "198.51.100.0/24",
+          "class": "documentation",
+          "fp": "2c350f986b6f"
+        }
+      ],
+      "socketPeer": {
+        "masked": "127.0.0.0/24",
+        "class": "loopback",
+        "fp": "cdc99c8a5d3e"
+      },
+      "xForwardedFor": {
+        "headerLines": 1,
+        "entries": [
+          {
+            "masked": "203.0.113.0/24",
+            "class": "documentation",
+            "fp": "d647d418adb4"
+          },
+          {
+            "masked": "198.51.100.0/24",
+            "class": "documentation",
+            "fp": "2c350f986b6f"
+          }
+        ]
+      },
+      "xRealIp": {
+        "headerLines": 1,
+        "value": {
+          "masked": "203.0.113.0/24",
+          "class": "documentation",
+          "fp": "d647d418adb4"
+        },
+        "equalsReqIp": false,
+        "equalsXffEntry": [
+          true,
+          false
+        ]
+      },
+      "forwardedHeaderPresent": false,
+      "cfConnectingIpPresent": false,
+      "xForwardedProto": null,
+      "rateLimitKeyFp": "2c350f986b6f",
+      "rateLimitKeyEqualsRealIpFp": false
+    },
+    "01": {
+      "event": "client-ip-diagnostic",
+      "n": 1,
+      "at": "2026-12-05T13:48:41.906Z",
+      "requestId": null,
+      "edge": null,
+      "trustProxySetting": 1,
+      "reqIp": {
+        "masked": "203.0.113.0/24",
+        "class": "documentation",
+        "fp": "66ee40e8de05"
+      },
+      "reqIps": [
+        {
+          "masked": "203.0.113.0/24",
+          "class": "documentation",
+          "fp": "66ee40e8de05"
+        }
+      ],
+      "socketPeer": {
+        "masked": "127.0.0.0/24",
+        "class": "loopback",
+        "fp": "aed06254461f"
+      },
+      "xForwardedFor": {
+        "headerLines": 1,
+        "entries": [
+          {
+            "masked": "203.0.113.0/24",
+            "class": "documentation",
+            "fp": "66ee40e8de05"
+          }
+        ]
+      },
+      "xRealIp": {
+        "headerLines": 0,
+        "value": null,
+        "equalsReqIp": false,
+        "equalsXffEntry": null
+      },
+      "forwardedHeaderPresent": false,
+      "cfConnectingIpPresent": false,
+      "xForwardedProto": null,
+      "rateLimitKeyFp": "66ee40e8de05",
+      "rateLimitKeyEqualsRealIpFp": null
+    },
+    "02": {
+      "none": {
+        "event": "client-ip-diagnostic",
+        "n": 1,
+        "at": "2026-12-05T13:48:41.920Z",
+        "requestId": null,
+        "edge": null,
+        "trustProxySetting": 1,
+        "reqIp": {
+          "masked": "127.0.0.0/24",
+          "class": "loopback",
+          "fp": "fb08240af39d"
+        },
+        "reqIps": [],
+        "socketPeer": {
+          "masked": "127.0.0.0/24",
+          "class": "loopback",
+          "fp": "fb08240af39d"
+        },
+        "xForwardedFor": {
+          "headerLines": 0,
+          "entries": []
+        },
+        "xRealIp": {
+          "headerLines": 0,
+          "value": null,
+          "equalsReqIp": false,
+          "equalsXffEntry": null
+        },
+        "forwardedHeaderPresent": false,
+        "cfConnectingIpPresent": false,
+        "xForwardedProto": null,
+        "rateLimitKeyFp": "fb08240af39d",
+        "rateLimitKeyEqualsRealIpFp": null
+      },
+      "two": {
+        "event": "client-ip-diagnostic",
+        "n": 2,
+        "at": "2026-12-05T13:48:41.923Z",
+        "requestId": null,
+        "edge": null,
+        "trustProxySetting": 1,
+        "reqIp": {
+          "masked": "198.51.100.0/24",
+          "class": "documentation",
+          "fp": "8a7fdc5b4919"
+        },
+        "reqIps": [
+          {
+            "masked": "198.51.100.0/24",
+            "class": "documentation",
+            "fp": "8a7fdc5b4919"
+          }
+        ],
+        "socketPeer": {
+          "masked": "127.0.0.0/24",
+          "class": "loopback",
+          "fp": "fb08240af39d"
+        },
+        "xForwardedFor": {
+          "headerLines": 1,
+          "entries": [
+            {
+              "masked": "203.0.113.0/24",
+              "class": "documentation",
+              "fp": "8489bd96f54c"
+            },
+            {
+              "masked": "198.51.100.0/24",
+              "class": "documentation",
+              "fp": "8a7fdc5b4919"
+            }
+          ]
+        },
+        "xRealIp": {
+          "headerLines": 0,
+          "value": null,
+          "equalsReqIp": false,
+          "equalsXffEntry": null
+        },
+        "forwardedHeaderPresent": false,
+        "cfConnectingIpPresent": false,
+        "xForwardedProto": null,
+        "rateLimitKeyFp": "8a7fdc5b4919",
+        "rateLimitKeyEqualsRealIpFp": null
+      },
+      "dup": {
+        "event": "client-ip-diagnostic",
+        "n": 3,
+        "at": "2026-12-05T13:48:41.925Z",
+        "requestId": null,
+        "edge": null,
+        "trustProxySetting": 1,
+        "reqIp": {
+          "masked": "198.51.100.0/24",
+          "class": "documentation",
+          "fp": "8a7fdc5b4919"
+        },
+        "reqIps": [
+          {
+            "masked": "198.51.100.0/24",
+            "class": "documentation",
+            "fp": "8a7fdc5b4919"
+          }
+        ],
+        "socketPeer": {
+          "masked": "127.0.0.0/24",
+          "class": "loopback",
+          "fp": "fb08240af39d"
+        },
+        "xForwardedFor": {
+          "headerLines": 2,
+          "entries": [
+            {
+              "masked": "203.0.113.0/24",
+              "class": "documentation",
+              "fp": "8489bd96f54c"
+            },
+            {
+              "masked": "198.51.100.0/24",
+              "class": "documentation",
+              "fp": "8a7fdc5b4919"
+            }
+          ]
+        },
+        "xRealIp": {
+          "headerLines": 0,
+          "value": null,
+          "equalsReqIp": false,
+          "equalsXffEntry": null
+        },
+        "forwardedHeaderPresent": false,
+        "cfConnectingIpPresent": false,
+        "xForwardedProto": null,
+        "rateLimitKeyFp": "8a7fdc5b4919",
+        "rateLimitKeyEqualsRealIpFp": null
+      }
+    },
+    "03": {
+      "forgedFirst": {
+        "event": "client-ip-diagnostic",
+        "n": 1,
+        "at": "2026-12-05T13:48:41.932Z",
+        "requestId": null,
+        "edge": null,
+        "trustProxySetting": 1,
+        "reqIp": {
+          "masked": "203.0.113.0/24",
+          "class": "documentation",
+          "fp": "cfc436a9076b"
+        },
+        "reqIps": [
+          {
+            "masked": "203.0.113.0/24",
+            "class": "documentation",
+            "fp": "cfc436a9076b"
+          }
+        ],
+        "socketPeer": {
+          "masked": "127.0.0.0/24",
+          "class": "loopback",
+          "fp": "a7509b03c75d"
+        },
+        "xForwardedFor": {
+          "headerLines": 1,
+          "entries": [
+            {
+              "masked": "198.51.100.0/24",
+              "class": "documentation",
+              "fp": "6ceeef018190"
+            },
+            {
+              "masked": "203.0.113.0/24",
+              "class": "documentation",
+              "fp": "cfc436a9076b"
+            }
+          ]
+        },
+        "xRealIp": {
+          "headerLines": 0,
+          "value": null,
+          "equalsReqIp": false,
+          "equalsXffEntry": null
+        },
+        "forwardedHeaderPresent": false,
+        "cfConnectingIpPresent": false,
+        "xForwardedProto": null,
+        "rateLimitKeyFp": "cfc436a9076b",
+        "rateLimitKeyEqualsRealIpFp": null
+      },
+      "loneForged": {
+        "event": "client-ip-diagnostic",
+        "n": 2,
+        "at": "2026-12-05T13:48:41.935Z",
+        "requestId": null,
+        "edge": null,
+        "trustProxySetting": 1,
+        "reqIp": {
+          "masked": "198.51.100.0/24",
+          "class": "documentation",
+          "fp": "6ceeef018190"
+        },
+        "reqIps": [
+          {
+            "masked": "198.51.100.0/24",
+            "class": "documentation",
+            "fp": "6ceeef018190"
+          }
+        ],
+        "socketPeer": {
+          "masked": "127.0.0.0/24",
+          "class": "loopback",
+          "fp": "a7509b03c75d"
+        },
+        "xForwardedFor": {
+          "headerLines": 1,
+          "entries": [
+            {
+              "masked": "198.51.100.0/24",
+              "class": "documentation",
+              "fp": "6ceeef018190"
+            }
+          ]
+        },
+        "xRealIp": {
+          "headerLines": 0,
+          "value": null,
+          "equalsReqIp": false,
+          "equalsXffEntry": null
+        },
+        "forwardedHeaderPresent": false,
+        "cfConnectingIpPresent": false,
+        "xForwardedProto": null,
+        "rateLimitKeyFp": "6ceeef018190",
+        "rateLimitKeyEqualsRealIpFp": null
+      }
+    },
+    "04": {
+      "event": "client-ip-diagnostic",
+      "n": 1,
+      "at": "2026-12-05T13:48:41.941Z",
+      "requestId": null,
+      "edge": null,
+      "trustProxySetting": 1,
+      "reqIp": {
+        "masked": "203.0.113.0/24",
+        "class": "documentation",
+        "fp": "c412a502d5de"
+      },
+      "reqIps": [
+        {
+          "masked": "203.0.113.0/24",
+          "class": "documentation",
+          "fp": "c412a502d5de"
+        }
+      ],
+      "socketPeer": {
+        "masked": "127.0.0.0/24",
+        "class": "loopback",
+        "fp": "8539af691223"
+      },
+      "xForwardedFor": {
+        "headerLines": 1,
+        "entries": [
+          {
+            "masked": "203.0.113.0/24",
+            "class": "documentation",
+            "fp": "c412a502d5de"
+          }
+        ]
+      },
+      "xRealIp": {
+        "headerLines": 1,
+        "value": {
+          "masked": "198.51.100.0/24",
+          "class": "documentation",
+          "fp": "f07fe4ab34bd"
+        },
+        "equalsReqIp": false,
+        "equalsXffEntry": [
+          false
+        ]
+      },
+      "forwardedHeaderPresent": false,
+      "cfConnectingIpPresent": false,
+      "xForwardedProto": null,
+      "rateLimitKeyFp": "c412a502d5de",
+      "rateLimitKeyEqualsRealIpFp": false
+    },
+    "05": {
+      "event": "client-ip-diagnostic",
+      "n": 1,
+      "at": "2026-12-05T13:48:41.950Z",
+      "requestId": null,
+      "edge": null,
+      "trustProxySetting": 1,
+      "reqIp": {
+        "masked": "100.64.0.0/24",
+        "class": "cgnat-100.64/10",
+        "fp": "d6a315510af4"
+      },
+      "reqIps": [
+        {
+          "masked": "100.64.0.0/24",
+          "class": "cgnat-100.64/10",
+          "fp": "d6a315510af4"
+        }
+      ],
+      "socketPeer": {
+        "masked": "127.0.0.0/24",
+        "class": "loopback",
+        "fp": "3bf98bab7c19"
+      },
+      "xForwardedFor": {
+        "headerLines": 1,
+        "entries": [
+          {
+            "masked": "203.0.113.0/24",
+            "class": "documentation",
+            "fp": "fbad11046e81"
+          },
+          {
+            "masked": "10.1.2.0/24",
+            "class": "private",
+            "fp": "8032599e335b"
+          },
+          {
+            "masked": "100.64.0.0/24",
+            "class": "cgnat-100.64/10",
+            "fp": "d6a315510af4"
+          }
+        ]
+      },
+      "xRealIp": {
+        "headerLines": 0,
+        "value": null,
+        "equalsReqIp": false,
+        "equalsXffEntry": null
+      },
+      "forwardedHeaderPresent": false,
+      "cfConnectingIpPresent": false,
+      "xForwardedProto": null,
+      "rateLimitKeyFp": "d6a315510af4",
+      "rateLimitKeyEqualsRealIpFp": null
+    },
+    "06": {
+      "event": "client-ip-diagnostic",
+      "n": 1,
+      "at": "2026-12-05T13:48:41.957Z",
+      "requestId": null,
+      "edge": null,
+      "trustProxySetting": 1,
+      "reqIp": {
+        "masked": "127.0.0.0/24",
+        "class": "loopback",
+        "fp": "f194e007f341"
+      },
+      "reqIps": [],
+      "socketPeer": {
+        "masked": "127.0.0.0/24",
+        "class": "loopback",
+        "fp": "f194e007f341"
+      },
+      "xForwardedFor": {
+        "headerLines": 0,
+        "entries": []
+      },
+      "xRealIp": {
+        "headerLines": 0,
+        "value": null,
+        "equalsReqIp": false,
+        "equalsXffEntry": null
+      },
+      "forwardedHeaderPresent": false,
+      "cfConnectingIpPresent": false,
+      "xForwardedProto": null,
+      "rateLimitKeyFp": "f194e007f341",
+      "rateLimitKeyEqualsRealIpFp": null
+    },
+    "07": {
+      "v6": {
+        "event": "client-ip-diagnostic",
+        "n": 1,
+        "at": "2026-12-05T13:48:41.963Z",
+        "requestId": null,
+        "edge": null,
+        "trustProxySetting": 1,
+        "reqIp": {
+          "masked": "2001:db8:abcd::/48",
+          "class": "documentation",
+          "fp": "fb5d807ea893"
+        },
+        "reqIps": [
+          {
+            "masked": "2001:db8:abcd::/48",
+            "class": "documentation",
+            "fp": "fb5d807ea893"
+          }
+        ],
+        "socketPeer": {
+          "masked": "127.0.0.0/24",
+          "class": "loopback",
+          "fp": "bbc12adf8b42"
+        },
+        "xForwardedFor": {
+          "headerLines": 1,
+          "entries": [
+            {
+              "masked": "2001:db8:abcd::/48",
+              "class": "documentation",
+              "fp": "fb5d807ea893"
+            }
+          ]
+        },
+        "xRealIp": {
+          "headerLines": 0,
+          "value": null,
+          "equalsReqIp": false,
+          "equalsXffEntry": null
+        },
+        "forwardedHeaderPresent": false,
+        "cfConnectingIpPresent": false,
+        "xForwardedProto": null,
+        "rateLimitKeyFp": "203ac8e2447c",
+        "rateLimitKeyEqualsRealIpFp": null
+      },
+      "mapped": {
+        "event": "client-ip-diagnostic",
+        "n": 2,
+        "at": "2026-12-05T13:48:41.967Z",
+        "requestId": null,
+        "edge": null,
+        "trustProxySetting": 1,
+        "reqIp": {
+          "masked": "::ffff:203.0.113.0/24",
+          "class": "mapped-v4:documentation",
+          "fp": "2d3f23257009"
+        },
+        "reqIps": [
+          {
+            "masked": "::ffff:203.0.113.0/24",
+            "class": "mapped-v4:documentation",
+            "fp": "2d3f23257009"
+          }
+        ],
+        "socketPeer": {
+          "masked": "127.0.0.0/24",
+          "class": "loopback",
+          "fp": "bbc12adf8b42"
+        },
+        "xForwardedFor": {
+          "headerLines": 1,
+          "entries": [
+            {
+              "masked": "::ffff:203.0.113.0/24",
+              "class": "mapped-v4:documentation",
+              "fp": "2d3f23257009"
+            }
+          ]
+        },
+        "xRealIp": {
+          "headerLines": 0,
+          "value": null,
+          "equalsReqIp": false,
+          "equalsXffEntry": null
+        },
+        "forwardedHeaderPresent": false,
+        "cfConnectingIpPresent": false,
+        "xForwardedProto": null,
+        "rateLimitKeyFp": "9b20cc4deeb8",
+        "rateLimitKeyEqualsRealIpFp": null
+      },
+      "classes": {
+        "10.1.2.3": "private",
+        "100.64.0.1": "cgnat-100.64/10",
+        "8.8.8.8": "public",
+        "127.0.0.1": "loopback",
+        "203.0.113.7": "documentation",
+        "2606:4700::1111": "public",
+        "fe80::1": "link-local"
+      }
+    }
+  }
+}

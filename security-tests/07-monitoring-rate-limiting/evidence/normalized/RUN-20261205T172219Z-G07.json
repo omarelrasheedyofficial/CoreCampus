@@ -1,0 +1,99 @@
+{
+  "run_id": "RUN-20261205T172219Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T17:22:19.843Z",
+  "finished": "2026-12-05T17:22:19.872Z",
+  "runner_notes": [
+    "TC-54 production authentication limiter Redis storage, one portal at a time."
+  ],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-54": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T172219Z-G07",
+      "category_id": "TC-54",
+      "scenario_id": "TC-54-PROD-LAB-01",
+      "timestamp": "2026-12-05T17:22:19.843Z",
+      "portal": "Lab Teacher (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (Railway Redis)",
+      "method": "POST",
+      "endpoint": "/api/auth/password (no Authorization, no body) + Redis console",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-tc54-auth-storage.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T172219Z-G07",
+      "expected": "[Lab Teacher, production] Authentication limiter Redis storage: one unauthenticated POST /api/auth/password gives HTTP 401 with RateLimit limit 10 and policy 10;w=900, and creates the key cc:rl:<portal>:auth:<client> with value 1 and TTL at most 900, independent of the api key. Proves storage only, NOT enforcement (429 after 10)",
+      "actual": "HTTP 401, RateLimit limit=10, policy 10;w=900. Baseline 2026-12-05T17:20:04Z: no keys. After 2026-12-05T17:21:14Z: auth key value 1 TTL 881; api key value 1 TTL 881. Expiry from the reading (2026-12-05T17:35:55.000Z) equals request time + 900 s (2026-12-05T17:35:54.584Z) within 0.416 s. Redis storage of the authentication counter only: enforcement (429 after 10) NOT tested (TC-54-LAB-03 stays BLOCKED). Cost: one unattributed UNAUTHENTICATED_ACCESS audit row.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "tc54-auth-storage",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis)",
+        "portal": "lab-teacher",
+        "call": "POST /api/auth/password, no Authorization, no body",
+        "at": "2026-12-05T17:20:54.584Z",
+        "requestId": "jF8BCyWBSTO3KK9Tqmzx2A"
+      },
+      "response": {
+        "code": "LAB",
+        "portal": "lab-teacher",
+        "requestAt": "2026-12-05T17:20:54.584Z",
+        "requestId": "jF8BCyWBSTO3KK9Tqmzx2A",
+        "status": 401,
+        "limitHeader": "limit=10",
+        "policy": "10;w=900",
+        "baselineAt": "2026-12-05T17:20:04Z",
+        "baselineEmpty": true,
+        "readAt": "2026-12-05T17:21:14Z",
+        "authValue": 1,
+        "authTtl": 881,
+        "apiValue": 1,
+        "apiTtl": 881,
+        "evidence": [
+          "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-lab-teacher/request.json",
+          "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-lab-teacher/TC-54-LAB_pretest-redis-baseline_redacted.png",
+          "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-lab-teacher/TC-54-LAB_after-request-redis_redacted.png"
+        ],
+        "recorded": false
+      },
+      "observations": "HTTP 401, RateLimit limit=10, policy 10;w=900. Baseline 2026-12-05T17:20:04Z: no keys. After 2026-12-05T17:21:14Z: auth key value 1 TTL 881; api key value 1 TTL 881. Expiry from the reading (2026-12-05T17:35:55.000Z) equals request time + 900 s (2026-12-05T17:35:54.584Z) within 0.416 s. Redis storage of the authentication counter only: enforcement (429 after 10) NOT tested (TC-54-LAB-03 stays BLOCKED). Cost: one unattributed UNAUTHENTICATED_ACCESS audit row.",
+      "assertions": [
+        "401 Authentication required",
+        "RateLimit limit=10, policy 10;w=900",
+        "baseline empty",
+        "auth key value 1, TTL <= 900",
+        "api key value 1",
+        "expiry = request + 900 s"
+      ]
+    }
+  ]
+}

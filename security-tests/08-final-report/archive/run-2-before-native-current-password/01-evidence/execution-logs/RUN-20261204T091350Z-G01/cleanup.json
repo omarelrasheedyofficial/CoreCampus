@@ -1,0 +1,10 @@
+{
+  "auditRowsDeleted": 1,
+  "auditRowsByType": [
+    {
+      "event_type": "login_failed",
+      "n": 1
+    }
+  ],
+  "mutatedAccountPasswordRestored": true
+}

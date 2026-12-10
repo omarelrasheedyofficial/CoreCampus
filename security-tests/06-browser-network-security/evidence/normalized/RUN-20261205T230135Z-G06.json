@@ -1,0 +1,381 @@
+{
+  "run_id": "RUN-20261205T230135Z-G06",
+  "group": "06",
+  "group_name": "06-browser-network-security",
+  "started": "2026-12-05T23:01:35.787Z",
+  "finished": "2026-12-05T23:02:12.042Z",
+  "runner_notes": [
+    "Targeted retest (--only TC-45-ADM-UI-01); other scenarios were not executed in this run and keep their earlier results and run IDs."
+  ],
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-45": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": {
+    "phoneNumbersRestored": 0,
+    "g06SemestersRemoved": 0,
+    "auditRowsDeleted": 0,
+    "leftoversAfterCleanup": {
+      "sem": 0
+    },
+    "seededFixturesAfterCleanup": {
+      "seededusers": 11,
+      "seededcourses": 5,
+      "enrollments": 14,
+      "semesters": 2
+    },
+    "lecturerSignIn": {
+      "LECTURER": 200
+    }
+  },
+  "egress": {
+    "allowedHosts": [
+      "shared-supabase-pooler-host (test project DB user)",
+      "test-project-api-host"
+    ],
+    "blockedAttempts": 0
+  },
+  "records": [
+    {
+      "run_id": "RUN-20261205T230135Z-G06",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-01",
+      "timestamp": "2026-12-05T23:01:35.787Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261205T230135Z-G06",
+      "expected": "Preflight: identity and safety: backends and browser use only the isolated test project and loopback; production .env files are never loaded; no production request is sent",
+      "actual": "Isolation verified: backends and browser use only the allowlisted test project and loopback; portal .env files (production values) are never loaded; no production request is sent by this group unless production-origins.json is supplied (it is present).",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "guardApi": "ALLOWLISTED",
+        "productionOriginsFile": true
+      }
+    },
+    {
+      "run_id": "RUN-20261205T230135Z-G06",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-02",
+      "timestamp": "2026-12-05T23:01:35.787Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261205T230135Z-G06",
+      "expected": "Preflight: security-relevant source map of the four portals (CORS, helmet/CSP, cache, error handler, authentication transport, cookie use, frontend token handling) derived from source and recorded with file hashes",
+      "actual": "Source map derived from the code of all four portals: cors(origin: CLIENT_URL || false) without credentials, helmet with an enforcing CSP (identical security.js in all four), Cache-Control: no-store on /api, generic 500 handler, bearer-token authentication from the Authorization header, no cookie handling in any backend or frontend (scanner positive control passed), no HTTP-to-HTTPS redirect code (delegated to the Railway edge). Saved to evidence/source-map.json.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "sameSecurity": true,
+        "noCookies": true,
+        "scannerWorks": true,
+        "sample": {
+          "cors": "app.use(cors({ origin: env.clientUrl || false }));",
+          "corsCredentials": false,
+          "helmetUsed": true,
+          "cspDirectives": [
+            "defaultSrc: [\"'self'\"]",
+            "scriptSrc: [\"'self'\"]",
+            "styleSrc: [\"'self'\"]",
+            "imgSrc: [\"'self'\", 'data:']",
+            "fontSrc: [\"'self'\"]",
+            "connectSrc: [\"'self'\", env.supabaseUrl]",
+            "objectSrc: [\"'none'\"]",
+            "frameAncestors: [\"'none'\"]",
+            "baseUri: [\"'self'\"]",
+            "formAction: [\"'self'\"]"
+          ],
+          "helmetHsts": "helmet default",
+          "trustProxy": "app.set('trust proxy', 1)",
+          "apiNoStore": true,
+          "xPoweredByDisabled": true,
+          "errorHandlerGeneric500": true,
+          "authHeader": true,
+          "cookiesInBackend": [],
+          "cookiesInFrontend": [],
+          "spaFallbackServesDist": true,
+          "httpsRedirectCode": false
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T230135Z-G06",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-03",
+      "timestamp": "2026-12-05T23:01:35.787Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261205T230135Z-G06",
+      "expected": "Preflight: test builds of the four frontends (test-only Supabase URL/key baked, no production endpoint) are produced outside the project dist folders",
+      "actual": "Test builds of the four frontends were produced in .runtime (project dist folders untouched): each bakes only the test Supabase endpoint and contains no production endpoint.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "ADM": {
+          "files": 4,
+          "bytes": 567001,
+          "containsTestSupabaseHost": true,
+          "containsProductionSupabaseHost": false,
+          "inlineScriptInHtml": false
+        },
+        "STU": {
+          "files": 4,
+          "bytes": 551750,
+          "containsTestSupabaseHost": true,
+          "containsProductionSupabaseHost": false,
+          "inlineScriptInHtml": false
+        },
+        "LEC": {
+          "files": 4,
+          "bytes": 554400,
+          "containsTestSupabaseHost": true,
+          "containsProductionSupabaseHost": false,
+          "inlineScriptInHtml": false
+        },
+        "LAB": {
+          "files": 4,
+          "bytes": 554285,
+          "containsTestSupabaseHost": true,
+          "containsProductionSupabaseHost": false,
+          "inlineScriptInHtml": false
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T230135Z-G06",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-04",
+      "timestamp": "2026-12-05T23:01:35.787Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261205T230135Z-G06",
+      "expected": "Preflight: the four real backends start in NODE_ENV=production against the test project, health checks answer, synthetic accounts sign in",
+      "actual": "The four real backends start in NODE_ENV=production against the test project (health 200) and the synthetic Admin, Student, Lecturer and Lab Teacher accounts sign in.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "ADM": {
+          "health": 200,
+          "signIn": 200,
+          "nodeEnv": "production"
+        },
+        "STU": {
+          "health": 200,
+          "signIn": 200,
+          "nodeEnv": "production"
+        },
+        "LEC": {
+          "health": 200,
+          "signIn": 200,
+          "nodeEnv": "production"
+        },
+        "LAB": {
+          "health": 200,
+          "signIn": 200,
+          "nodeEnv": "production"
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T230135Z-G06",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-05",
+      "timestamp": "2026-12-05T23:01:35.787Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261205T230135Z-G06",
+      "expected": "Preflight: approved group gate (06), egress guard and cleanup scope",
+      "actual": "Approved group gate satisfied (06 is in approved-groups.json); tests run under the egress guard; cleanup restores synthetic changes and removes audit rows written during the run.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "approved": true
+      }
+    },
+    {
+      "run_id": "RUN-20261205T230135Z-G06",
+      "category_id": "TC-45",
+      "scenario_id": "TC-45-ADM-UI-01",
+      "timestamp": "2026-12-05T23:01:35.787Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261205T230135Z-G06",
+      "expected": "[Admin] CSP in a real browser: the portal renders and signs in with zero CSP violations; injected inline script, inline handler, eval, inline style, external script and external frame are blocked and reported",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "playwright",
+      "request": {
+        "page": "/login and the signed-in start page",
+        "injections": [
+          "inline script",
+          "inline event handler",
+          "eval",
+          "Function()",
+          "inline style attribute",
+          "style element",
+          "external script",
+          "external iframe",
+          "external image",
+          "cross-origin fetch"
+        ]
+      },
+      "response": {
+        "baseline": {
+          "cspViolations": [],
+          "consoleCspMessages": [],
+          "loggedIn": true,
+          "url": "/"
+        },
+        "injection": {
+          "evalBlocked": true,
+          "evalMessage": "Evaluating a string as JavaScript violates the following Content Security Policy",
+          "functionBlocked": true,
+          "probeLoaded": true,
+          "inlineStyleAttrApplied": false,
+          "styleElementApplied": false,
+          "externalScript": "blocked",
+          "connectBlocked": true,
+          "flags": {
+            "inline": false,
+            "handler": false,
+            "eval": false,
+            "fn": false,
+            "external": false
+          }
+        },
+        "violationDirectivesReported": [
+          "script-src-elem",
+          "script-src-attr",
+          "script-src",
+          "style-src-attr",
+          "style-src-elem",
+          "connect-src",
+          "img-src",
+          "frame-src"
+        ],
+        "violationCount": 10,
+        "attackerRequestsReceived": [],
+        "policy": {
+          "default-src": [
+            "'self'"
+          ],
+          "base-uri": [
+            "'self'"
+          ],
+          "font-src": [
+            "'self'"
+          ],
+          "form-action": [
+            "'self'"
+          ],
+          "frame-ancestors": [
+            "'none'"
+          ],
+          "img-src": [
+            "'self'",
+            "data:"
+          ],
+          "object-src": [
+            "'none'"
+          ],
+          "script-src": [
+            "'self'"
+          ],
+          "script-src-attr": [
+            "'none'"
+          ],
+          "style-src": [
+            "'self'"
+          ],
+          "upgrade-insecure-requests": [],
+          "connect-src": [
+            "'self'",
+            "https://[REDACTED_SUPABASE_HOST]"
+          ]
+        }
+      },
+      "observations": "Admin sign-in includes the e-mail OTP step through the loopback mail sink.",
+      "assertions": [
+        "the real UI loads, the login works and the signed-in page renders with ZERO CSP violations (the policy does not break the application)",
+        "nothing injected runs: inline script, inline handler, eval/Function, inline styles and external script all fail",
+        "the external script, frame, image and fetch requests never reached the attacker server",
+        "each blocked injection is reported by the browser (securitypolicyviolation)"
+      ]
+    }
+  ]
+}

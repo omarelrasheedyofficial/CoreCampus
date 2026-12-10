@@ -1,0 +1,28 @@
+{
+  "http_status": "422,422",
+  "request": {
+    "method": "PUT",
+    "path": "/auth/v1/user",
+    "body": "{ password: [REDACTED] value> } with the user's own session token"
+  },
+  "response": [
+    {
+      "case": "8 chars, mixed (below app minimum of 10)",
+      "status": 422,
+      "error_code": "weak_password",
+      "msg": "Password should be at least 10 characters. Password should contain at least one character of each: abcdefghijklmnopqrstuvwxyz, ABCDEFGHIJKLMNOPQRSTUVWXYZ, 0123456789, !@#$%^&*()_+-=[]{};'\\:\"|<>?,./`~.",
+      "accepted": false
+    },
+    {
+      "case": "12 chars, no upper-case and no digit",
+      "status": 422,
+      "error_code": "weak_password",
+      "msg": "Password should contain at least one character of each: abcdefghijklmnopqrstuvwxyz, ABCDEFGHIJKLMNOPQRSTUVWXYZ, 0123456789, !@#$%^&*()_+-=[]{};'\\:\"|<>?,./`~.",
+      "accepted": false
+    }
+  ],
+  "checks": [
+    "Auth rejects both policy-violating passwords (400/422)"
+  ],
+  "observations": "Auth enforced a policy at least as strict as these cases."
+}

@@ -1,0 +1,35 @@
+{
+  "http_status": 400,
+  "request": {
+    "method": "POST",
+    "path": "/auth/v1/token?grant_type=password",
+    "cases": [
+      "correct password (control)",
+      "wrong password, existing account",
+      "wrong password, unknown account"
+    ]
+  },
+  "response": {
+    "control": {
+      "status": 200,
+      "hasToken": true
+    },
+    "wrongKnown": {
+      "status": 400,
+      "error_code": "invalid_credentials",
+      "msg": "Invalid login credentials",
+      "hasToken": false
+    },
+    "wrongUnknown": {
+      "status": 400,
+      "error_code": "invalid_credentials",
+      "msg": "Invalid login credentials",
+      "hasToken": false
+    }
+  },
+  "checks": [
+    "control sign-in 200",
+    "wrong password rejected without token",
+    "known-account and unknown-account responses are identical"
+  ]
+}

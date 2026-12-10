@@ -1,0 +1,16 @@
+{
+  "http_status": 400,
+  "request": {
+    "action": "submit sign-in form",
+    "email": "nobody.lab.ui.synthetic@campuscore.test",
+    "password": "[REDACTED]"
+  },
+  "response": {
+    "authTokenEndpointStatus": 400,
+    "visibleMessage": "Incorrect email or password.",
+    "identicalToExistingAccountMessage": true
+  },
+  "checks": [
+    "same HTTP status and visible message as existing-account failure"
+  ]
+}

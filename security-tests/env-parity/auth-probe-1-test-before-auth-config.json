@@ -1,0 +1,159 @@
+{
+  "label": "1-test-before-auth-config",
+  "at": "2026-12-04T11:10:00.428Z",
+  "settings": {
+    "disable_signup": false,
+    "mailer_autoconfirm": false,
+    "providers": [
+      "email"
+    ]
+  },
+  "policy": [
+    {
+      "password_case": "7 chars, all 4 classes",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "accepted": true
+    },
+    {
+      "password_case": "10 lower only",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "accepted": true
+    },
+    {
+      "password_case": "10, no symbol",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "accepted": true
+    },
+    {
+      "password_case": "10, no digit",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "accepted": true
+    },
+    {
+      "password_case": "10, no upper",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "accepted": true
+    },
+    {
+      "password_case": "10, no lower",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "accepted": true
+    },
+    {
+      "password_case": "TC-09 case: 8 chars, no symbol",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "accepted": true
+    },
+    {
+      "password_case": "common/leaked-style, meets rules",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "accepted": true
+    },
+    {
+      "password_case": "valid under production rules",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "accepted": true
+    }
+  ],
+  "nativeCurrentPassword": [
+    {
+      "case": "no current_password",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "accepted": true
+    },
+    {
+      "case": "wrong current_password",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "accepted": true
+    },
+    {
+      "case": "correct current_password",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "accepted": true
+    }
+  ],
+  "workflows": [
+    {
+      "workflow": "backend verifies current password (service-key signInWithPassword)",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "ok": true
+    },
+    {
+      "workflow": "backend sets new password (admin updateUserById, no current_password)",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "ok": true
+    },
+    {
+      "workflow": "user can sign in with the new password",
+      "ok": true
+    },
+    {
+      "workflow": "first login token carries must_change_password=true",
+      "ok": true
+    },
+    {
+      "workflow": "first-login change clears flag (admin update)",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "ok": true
+    },
+    {
+      "workflow": "after first-login change token has must_change_password=false",
+      "ok": true
+    },
+    {
+      "workflow": "recovery link generation (no email sent)",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "ok": true
+    },
+    {
+      "workflow": "recovery token verifies into a session",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "ok": true,
+      "amr_methods": [
+        "otp"
+      ]
+    },
+    {
+      "workflow": "INFO: native PUT /user from a recovery session (the app does NOT use this path)",
+      "status": 200,
+      "code": null,
+      "msg": null,
+      "ok": true
+    }
+  ],
+  "cleanup": "deleted 2 probe users"
+}

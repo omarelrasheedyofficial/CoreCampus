@@ -1,0 +1,19 @@
+{
+  "http_status": 200,
+  "request": {
+    "action": "submit sign-in form",
+    "email": "student1@campuscore.test",
+    "password": "[REDACTED], synthetic)"
+  },
+  "response": {
+    "authTokenEndpointStatus": 200,
+    "sessionStored": true,
+    "storedEmail": "student1@campuscore.test",
+    "pageTextAfterLogin": "CampusCore Student Portal Dashboard My Courses Assignments Grades & Feedback Announcements My Profile YA Youssef Ali student1@campuscore.test Log out Welcome back, Youssef Computer Science · Year 3 · ID 20230001 Fall 202"
+  },
+  "checks": [
+    "Auth returned 200",
+    "portal stored a Supabase session for the synthetic user"
+  ],
+  "observations": "Credentials are accepted by the real login form. What the app shows afterwards depends on /api/auth/me, which is 503 until check_session_activity exists (see pageTextAfterLogin)."
+}

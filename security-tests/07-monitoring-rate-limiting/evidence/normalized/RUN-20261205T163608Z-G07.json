@@ -1,0 +1,290 @@
+{
+  "run_id": "RUN-20261205T163608Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T16:36:08.808Z",
+  "finished": "2026-12-05T16:36:08.875Z",
+  "runner_notes": [
+    "Production restart persistence of the Redis counters, four portals, one at a time."
+  ],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 0,
+    "BLOCKED": 2,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 6,
+      "PASS": 4,
+      "FAIL": 0,
+      "BLOCKED": 2,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PARTIAL"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T163608Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ADM-06",
+      "timestamp": "2026-12-05T16:36:08.808Z",
+      "portal": "Admin (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (Railway Redis)",
+      "method": "Redis console (GET/TTL) around one owner-approved restart",
+      "endpoint": "cc:rl:admin:api:<client>",
+      "test_conditions": "one owner-approved restart per portal; 3 requests before; counters 3 to 4; no limit exhausted",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-persistence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T163608Z-G07",
+      "expected": "[Admin, production] Counter persistence across a backend restart (low volume, no limit exhausted): the same Redis key exists after the restart with the same counter value, and its TTL has decreased by the elapsed wall-clock time (the window was not reset). Proves the counter survives; does NOT prove that a limit is enforced after the restart",
+      "actual": "Counter 3 before and 3 after the restart on the same key; TTL 826 s to 760 s (decrease 66 s, wall-clock 66 s). Evidence quality: owner-supplied Redis console screenshots with date -u; restart stated by the owner (Railway restart time stamp not supplied). Counter persistence only: no limit was exhausted, so enforcement after the restart is not shown.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "redis-persistence",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis)",
+        "portal": "admin",
+        "requestsSent": "3 sequential GET /api/health before the restart (pilot-persistence-admin/before.json)",
+        "deployedCommit": "UNRESOLVED (Railway shows 38dc74c9 for Lab Teacher, which is not in the repository; intended ddc3c9d / 19343f0)"
+      },
+      "response": {
+        "before": {
+          "at": "2026-12-05T16:21:40Z",
+          "counter": 3,
+          "ttl": 826
+        },
+        "after": {
+          "at": "2026-12-05T16:22:46Z",
+          "counter": 3,
+          "ttl": 760
+        },
+        "ttlDecrease": 66,
+        "wallClockSeconds": 66,
+        "screenshots": [
+          "evidence/persistence/TC-53-ADM-03_admin_before-restart_redacted.png",
+          "evidence/persistence/TC-53-ADM-03_admin_after-restart_redacted.png"
+        ]
+      },
+      "observations": "Counter 3 before and 3 after the restart on the same key; TTL 826 s to 760 s (decrease 66 s, wall-clock 66 s). Evidence quality: owner-supplied Redis console screenshots with date -u; restart stated by the owner (Railway restart time stamp not supplied). Counter persistence only: no limit was exhausted, so enforcement after the restart is not shown.",
+      "assertions": [
+        "same key",
+        "counter equal before and after",
+        "TTL decreased by about the elapsed time (window not reset)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T163608Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-STU-06",
+      "timestamp": "2026-12-05T16:36:08.808Z",
+      "portal": "Student (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (Railway Redis)",
+      "method": "Redis console (GET/TTL) around one owner-approved restart",
+      "endpoint": "cc:rl:student:api:<client>",
+      "test_conditions": "one owner-approved restart per portal; 3 requests before; counters 3 to 4; no limit exhausted",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-persistence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T163608Z-G07",
+      "expected": "[Student, production] Counter persistence across a backend restart (low volume, no limit exhausted): the same Redis key exists after the restart with the same counter value, and its TTL has decreased by the elapsed wall-clock time (the window was not reset). Proves the counter survives; does NOT prove that a limit is enforced after the restart",
+      "actual": "Counter 3 before and 3 after the restart on the same key; TTL 873 s to 823 s (decrease 50 s, wall-clock 50 s). Evidence quality: owner-supplied Redis console screenshots with date -u; restart stated by the owner (Railway restart time stamp not supplied). Counter persistence only: no limit was exhausted, so enforcement after the restart is not shown.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "redis-persistence",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis)",
+        "portal": "student",
+        "requestsSent": "3 sequential GET /api/health before the restart (pilot-persistence-student/before.json)",
+        "deployedCommit": "UNRESOLVED (Railway shows 38dc74c9 for Lab Teacher, which is not in the repository; intended ddc3c9d / 19343f0)"
+      },
+      "response": {
+        "before": {
+          "at": "2026-12-05T16:29:32Z",
+          "counter": 3,
+          "ttl": 873
+        },
+        "after": {
+          "at": "2026-12-05T16:30:22Z",
+          "counter": 3,
+          "ttl": 823
+        },
+        "ttlDecrease": 50,
+        "wallClockSeconds": 50,
+        "screenshots": [
+          "evidence/persistence/TC-53-STU-03_student_before-restart_redacted.png",
+          "evidence/persistence/TC-53-STU-03_student_after-restart_redacted.png"
+        ]
+      },
+      "observations": "Counter 3 before and 3 after the restart on the same key; TTL 873 s to 823 s (decrease 50 s, wall-clock 50 s). Evidence quality: owner-supplied Redis console screenshots with date -u; restart stated by the owner (Railway restart time stamp not supplied). Counter persistence only: no limit was exhausted, so enforcement after the restart is not shown.",
+      "assertions": [
+        "same key",
+        "counter equal before and after",
+        "TTL decreased by about the elapsed time (window not reset)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T163608Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LEC-06",
+      "timestamp": "2026-12-05T16:36:08.808Z",
+      "portal": "Lecturer (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (Railway Redis)",
+      "method": "Redis console (GET/TTL) around one owner-approved restart",
+      "endpoint": "cc:rl:lecturer:api:<client>",
+      "test_conditions": "one owner-approved restart per portal; 3 requests before; counters 3 to 4; no limit exhausted",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-persistence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T163608Z-G07",
+      "expected": "[Lecturer, production] Counter persistence across a backend restart (low volume, no limit exhausted): the same Redis key exists after the restart with the same counter value, and its TTL has decreased by the elapsed wall-clock time (the window was not reset). Proves the counter survives; does NOT prove that a limit is enforced after the restart",
+      "actual": "Counter 3 before and 3 after the restart on the same key; TTL 863 s to 824 s (decrease 39 s, wall-clock 39 s). Evidence quality: owner-supplied Redis console screenshots with date -u; owner confirmed which screenshot is before and after the restart (Railway restart time stamp not supplied). Counter persistence only: no limit was exhausted, so enforcement after the restart is not shown.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "redis-persistence",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis)",
+        "portal": "lecturer",
+        "requestsSent": "3 sequential GET /api/health before the restart (pilot-persistence-lecturer/before.json)",
+        "deployedCommit": "UNRESOLVED (Railway shows 38dc74c9 for Lab Teacher, which is not in the repository; intended ddc3c9d / 19343f0)"
+      },
+      "response": {
+        "before": {
+          "at": "2026-12-05T16:32:41Z",
+          "counter": 3,
+          "ttl": 863
+        },
+        "after": {
+          "at": "2026-12-05T16:33:20Z",
+          "counter": 3,
+          "ttl": 824
+        },
+        "ttlDecrease": 39,
+        "wallClockSeconds": 39,
+        "screenshots": [
+          "evidence/persistence/TC-53-LEC-03_lecturer_before-restart_redacted.png",
+          "evidence/persistence/TC-53-LEC-03_lecturer_after-restart_redacted.png"
+        ]
+      },
+      "observations": "Counter 3 before and 3 after the restart on the same key; TTL 863 s to 824 s (decrease 39 s, wall-clock 39 s). Evidence quality: owner-supplied Redis console screenshots with date -u; owner confirmed which screenshot is before and after the restart (Railway restart time stamp not supplied). Counter persistence only: no limit was exhausted, so enforcement after the restart is not shown.",
+      "assertions": [
+        "same key",
+        "counter equal before and after",
+        "TTL decreased by about the elapsed time (window not reset)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T163608Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LAB-06",
+      "timestamp": "2026-12-05T16:36:08.808Z",
+      "portal": "Lab Teacher (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (Railway Redis)",
+      "method": "Redis console (GET/TTL) around one owner-approved restart",
+      "endpoint": "cc:rl:lab-teacher:api:<client>",
+      "test_conditions": "one owner-approved restart per portal; 3 requests before; counters 3 to 4; no limit exhausted",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-persistence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T163608Z-G07",
+      "expected": "[Lab Teacher, production] Counter persistence across a backend restart (low volume, no limit exhausted): the same Redis key exists after the restart with the same counter value, and its TTL has decreased by the elapsed wall-clock time (the window was not reset). Proves the counter survives; does NOT prove that a limit is enforced after the restart",
+      "actual": "Counter 4 before and 4 after the restart on the same key; TTL 108 s to 44 s (decrease 64 s, wall-clock not verifiable). Evidence quality: WEAKER: readings reported by the owner in chat only; no screenshot and no time stamps supplied, so the TTL decrease cannot be checked against the wall clock. Replica count 1 and a successful Railway restart were also reported by the owner. Counter persistence only: no limit was exhausted, so enforcement after the restart is not shown.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "redis-persistence",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis)",
+        "portal": "lab-teacher",
+        "requestsSent": "3 sequential GET /api/health before the restart (pilot-lab-teacher-persistence/before.json)",
+        "deployedCommit": "UNRESOLVED (Railway shows 38dc74c9 for Lab Teacher, which is not in the repository; intended ddc3c9d / 19343f0)"
+      },
+      "response": {
+        "before": {
+          "at": null,
+          "counter": 4,
+          "ttl": 108
+        },
+        "after": {
+          "at": null,
+          "counter": 4,
+          "ttl": 44
+        },
+        "ttlDecrease": 64,
+        "wallClockSeconds": null,
+        "screenshots": []
+      },
+      "observations": "Counter 4 before and 4 after the restart on the same key; TTL 108 s to 44 s (decrease 64 s, wall-clock not verifiable). Evidence quality: WEAKER: readings reported by the owner in chat only; no screenshot and no time stamps supplied, so the TTL decrease cannot be checked against the wall clock. Replica count 1 and a successful Railway restart were also reported by the owner. Counter persistence only: no limit was exhausted, so enforcement after the restart is not shown.",
+      "assertions": [
+        "same key",
+        "counter equal before and after",
+        "TTL decreased by about the elapsed time (window not reset)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T163608Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ADM-07",
+      "timestamp": "2026-12-05T16:36:08.808Z",
+      "portal": "Admin (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (Railway Redis)",
+      "method": "GET",
+      "endpoint": "/api/health + Redis scan",
+      "test_conditions": "one owner-approved restart per portal; 3 requests before; counters 3 to 4; no limit exhausted",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T163608Z-G07",
+      "expected": "[Admin, production] After the restart, one more GET /api/health continues the surviving counter (RateLimit remaining below 597, reset below 900)",
+      "actual": "No result produced.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "none",
+      "note": "missing result is never inferred as PASS"
+    },
+    {
+      "run_id": "RUN-20261205T163608Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-STU-07",
+      "timestamp": "2026-12-05T16:36:08.808Z",
+      "portal": "Student (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (Railway Redis)",
+      "method": "GET",
+      "endpoint": "/api/health + Redis scan",
+      "test_conditions": "one owner-approved restart per portal; 3 requests before; counters 3 to 4; no limit exhausted",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T163608Z-G07",
+      "expected": "[Student, production] After the restart, one more GET /api/health continues the surviving counter (RateLimit remaining below 597, reset below 900)",
+      "actual": "No result produced.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "none",
+      "note": "missing result is never inferred as PASS"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "actual": "11 DB users match the Auth users of the same project; issued token iss equals the test project.",
+  "observations": {
+    "dbUsers": 11,
+    "authUsers": 11,
+    "mismatches": 0,
+    "issuerMatchesTestProject": true
+  },
+  "checks": []
+}

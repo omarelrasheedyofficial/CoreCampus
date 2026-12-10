@@ -1,0 +1,19 @@
+{
+  "http_status": 503,
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "authorization": "[REDACTED] token, exp = now+3600s>"
+  },
+  "response": {
+    "status": 503,
+    "body": {
+      "success": false,
+      "message": "Unable to validate session."
+    }
+  },
+  "checks": [
+    "non-expired sibling is NOT rejected with the invalid-JWT 401"
+  ],
+  "observations": "Downstream HTTP 503 \"Unable to validate session.\"."
+}

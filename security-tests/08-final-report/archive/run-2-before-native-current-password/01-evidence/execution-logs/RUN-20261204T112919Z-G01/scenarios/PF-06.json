@@ -1,0 +1,9 @@
+{
+  "actual": "check_session_activity present.",
+  "observations": {
+    "pgProcRows": 1,
+    "rpcStatus": 200,
+    "otpFunctionsPresent": "2/2 (issue_email_otp, verify_email_otp; relevant to Group 02)"
+  },
+  "checks": []
+}

@@ -1,0 +1,415 @@
+{
+  "run_id": "RUN-20261205T130343Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T13:03:43.882Z",
+  "finished": "2026-12-05T13:03:43.930Z",
+  "runner_notes": [
+    "PRODUCTION verification, read-only: 12 GET /api/health requests (3 per portal). Test-environment results unchanged."
+  ],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 0,
+    "BLOCKED": 4,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 8,
+      "PASS": 4,
+      "FAIL": 0,
+      "BLOCKED": 4,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PARTIAL"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T130343Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ADM-01",
+      "timestamp": "2026-12-05T13:03:43.882Z",
+      "portal": "Admin (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET, no token, 3 sequential requests)",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET /api/health, 3 sequential requests per portal, no token, no state change",
+      "http_status": "200,200,200",
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "[production-verify-redis.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130343Z-G07",
+      "expected": "[Admin, production] 3 sequential GET /api/health: HTTP 200 each, RateLimit limit 600 with policy 600;w=900, remaining decreases by exactly 1 per request, reset never above 900 s and never increases, Cache-Control no-store",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "method": "GET",
+        "url": "https://campuscore-admin-production.up.railway.app/api/health",
+        "count": 3,
+        "spacingSeconds": 1.5,
+        "auth": "none"
+      },
+      "response": {
+        "perRequest": [
+          {
+            "n": 1,
+            "at": "2026-12-05T12:52:29.271Z",
+            "status": 200,
+            "limit": 600,
+            "remaining": 599,
+            "resetSeconds": 900,
+            "policy": "600;w=900",
+            "cacheControl": "no-store"
+          },
+          {
+            "n": 2,
+            "at": "2026-12-05T12:52:31.544Z",
+            "status": 200,
+            "limit": 600,
+            "remaining": 598,
+            "resetSeconds": 899,
+            "policy": "600;w=900",
+            "cacheControl": "no-store"
+          },
+          {
+            "n": 3,
+            "at": "2026-12-05T12:52:33.292Z",
+            "status": 200,
+            "limit": 600,
+            "remaining": 597,
+            "resetSeconds": 897,
+            "policy": "600;w=900",
+            "cacheControl": "no-store"
+          }
+        ]
+      },
+      "observations": "Production, read-only. The RateLimit headers are also sent by the previous in-memory store, so this scenario does NOT prove the Redis store; see TC-53-PROD-*-02.",
+      "assertions": [
+        "3 x HTTP 200",
+        "limit 600, policy 600;w=900",
+        "remaining decreases by 1 per request",
+        "0 < reset <= 900 and not increasing",
+        "Cache-Control no-store"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130343Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ADM-02",
+      "timestamp": "2026-12-05T13:03:43.882Z",
+      "portal": "Admin (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Railway deploy log",
+      "endpoint": "deployment log",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET /api/health, 3 sequential requests per portal, no token, no state change",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130343Z-G07",
+      "expected": "[Admin, production] Railway deploy log for this service: the line \"Redis connected: shared rate-limit store active\", the deployed commit SHA and the replica count",
+      "actual": "The Railway log lines, the deployed commit SHA and the replica count have not been supplied (only the Redis console output was). The Redis connection itself is evidenced separately by TC-53-PROD-*-03 (the backend wrote its key).",
+      "requires_to_unblock": "Per service: the deployment commit SHA, the \"Redis connected\" log line with its time stamp (and any in-memory or Redis error line), and the replica count",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "production-readonly"
+    },
+    {
+      "run_id": "RUN-20261205T130343Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-STU-01",
+      "timestamp": "2026-12-05T13:03:43.882Z",
+      "portal": "Student (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET, no token, 3 sequential requests)",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET /api/health, 3 sequential requests per portal, no token, no state change",
+      "http_status": "200,200,200",
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "[production-verify-redis.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130343Z-G07",
+      "expected": "[Student, production] 3 sequential GET /api/health: HTTP 200 each, RateLimit limit 600 with policy 600;w=900, remaining decreases by exactly 1 per request, reset never above 900 s and never increases, Cache-Control no-store",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "method": "GET",
+        "url": "https://campuscore-student-production.up.railway.app/api/health",
+        "count": 3,
+        "spacingSeconds": 1.5,
+        "auth": "none"
+      },
+      "response": {
+        "perRequest": [
+          {
+            "n": 1,
+            "at": "2026-12-05T12:52:36.044Z",
+            "status": 200,
+            "limit": 600,
+            "remaining": 599,
+            "resetSeconds": 900,
+            "policy": "600;w=900",
+            "cacheControl": "no-store"
+          },
+          {
+            "n": 2,
+            "at": "2026-12-05T12:52:38.059Z",
+            "status": 200,
+            "limit": 600,
+            "remaining": 598,
+            "resetSeconds": 899,
+            "policy": "600;w=900",
+            "cacheControl": "no-store"
+          },
+          {
+            "n": 3,
+            "at": "2026-12-05T12:52:39.842Z",
+            "status": 200,
+            "limit": 600,
+            "remaining": 597,
+            "resetSeconds": 897,
+            "policy": "600;w=900",
+            "cacheControl": "no-store"
+          }
+        ]
+      },
+      "observations": "Production, read-only. The RateLimit headers are also sent by the previous in-memory store, so this scenario does NOT prove the Redis store; see TC-53-PROD-*-02.",
+      "assertions": [
+        "3 x HTTP 200",
+        "limit 600, policy 600;w=900",
+        "remaining decreases by 1 per request",
+        "0 < reset <= 900 and not increasing",
+        "Cache-Control no-store"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130343Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-STU-02",
+      "timestamp": "2026-12-05T13:03:43.882Z",
+      "portal": "Student (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Railway deploy log",
+      "endpoint": "deployment log",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET /api/health, 3 sequential requests per portal, no token, no state change",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130343Z-G07",
+      "expected": "[Student, production] Railway deploy log for this service: the line \"Redis connected: shared rate-limit store active\", the deployed commit SHA and the replica count",
+      "actual": "The Railway log lines, the deployed commit SHA and the replica count have not been supplied (only the Redis console output was). The Redis connection itself is evidenced separately by TC-53-PROD-*-03 (the backend wrote its key).",
+      "requires_to_unblock": "Per service: the deployment commit SHA, the \"Redis connected\" log line with its time stamp (and any in-memory or Redis error line), and the replica count",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "production-readonly"
+    },
+    {
+      "run_id": "RUN-20261205T130343Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LEC-01",
+      "timestamp": "2026-12-05T13:03:43.882Z",
+      "portal": "Lecturer (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET, no token, 3 sequential requests)",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET /api/health, 3 sequential requests per portal, no token, no state change",
+      "http_status": "200,200,200",
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "[production-verify-redis.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130343Z-G07",
+      "expected": "[Lecturer, production] 3 sequential GET /api/health: HTTP 200 each, RateLimit limit 600 with policy 600;w=900, remaining decreases by exactly 1 per request, reset never above 900 s and never increases, Cache-Control no-store",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "method": "GET",
+        "url": "https://campuscore-lecturer-production.up.railway.app/api/health",
+        "count": 3,
+        "spacingSeconds": 1.5,
+        "auth": "none"
+      },
+      "response": {
+        "perRequest": [
+          {
+            "n": 1,
+            "at": "2026-12-05T12:52:42.625Z",
+            "status": 200,
+            "limit": 600,
+            "remaining": 599,
+            "resetSeconds": 900,
+            "policy": "600;w=900",
+            "cacheControl": "no-store"
+          },
+          {
+            "n": 2,
+            "at": "2026-12-05T12:52:44.625Z",
+            "status": 200,
+            "limit": 600,
+            "remaining": 598,
+            "resetSeconds": 899,
+            "policy": "600;w=900",
+            "cacheControl": "no-store"
+          },
+          {
+            "n": 3,
+            "at": "2026-12-05T12:52:46.394Z",
+            "status": 200,
+            "limit": 600,
+            "remaining": 597,
+            "resetSeconds": 897,
+            "policy": "600;w=900",
+            "cacheControl": "no-store"
+          }
+        ]
+      },
+      "observations": "Production, read-only. The RateLimit headers are also sent by the previous in-memory store, so this scenario does NOT prove the Redis store; see TC-53-PROD-*-02.",
+      "assertions": [
+        "3 x HTTP 200",
+        "limit 600, policy 600;w=900",
+        "remaining decreases by 1 per request",
+        "0 < reset <= 900 and not increasing",
+        "Cache-Control no-store"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130343Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LEC-02",
+      "timestamp": "2026-12-05T13:03:43.882Z",
+      "portal": "Lecturer (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Railway deploy log",
+      "endpoint": "deployment log",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET /api/health, 3 sequential requests per portal, no token, no state change",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130343Z-G07",
+      "expected": "[Lecturer, production] Railway deploy log for this service: the line \"Redis connected: shared rate-limit store active\", the deployed commit SHA and the replica count",
+      "actual": "The Railway log lines, the deployed commit SHA and the replica count have not been supplied (only the Redis console output was). The Redis connection itself is evidenced separately by TC-53-PROD-*-03 (the backend wrote its key).",
+      "requires_to_unblock": "Per service: the deployment commit SHA, the \"Redis connected\" log line with its time stamp (and any in-memory or Redis error line), and the replica count",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "production-readonly"
+    },
+    {
+      "run_id": "RUN-20261205T130343Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LAB-01",
+      "timestamp": "2026-12-05T13:03:43.882Z",
+      "portal": "Lab Teacher (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET, no token, 3 sequential requests)",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET /api/health, 3 sequential requests per portal, no token, no state change",
+      "http_status": "200,200,200",
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "[production-verify-redis.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130343Z-G07",
+      "expected": "[Lab Teacher, production] 3 sequential GET /api/health: HTTP 200 each, RateLimit limit 600 with policy 600;w=900, remaining decreases by exactly 1 per request, reset never above 900 s and never increases, Cache-Control no-store",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "method": "GET",
+        "url": "https://campuscore-lab-teacher-production.up.railway.app/api/health",
+        "count": 3,
+        "spacingSeconds": 1.5,
+        "auth": "none"
+      },
+      "response": {
+        "perRequest": [
+          {
+            "n": 1,
+            "at": "2026-12-05T12:52:49.207Z",
+            "status": 200,
+            "limit": 600,
+            "remaining": 599,
+            "resetSeconds": 900,
+            "policy": "600;w=900",
+            "cacheControl": "no-store"
+          },
+          {
+            "n": 2,
+            "at": "2026-12-05T12:52:51.243Z",
+            "status": 200,
+            "limit": 600,
+            "remaining": 598,
+            "resetSeconds": 899,
+            "policy": "600;w=900",
+            "cacheControl": "no-store"
+          },
+          {
+            "n": 3,
+            "at": "2026-12-05T12:52:53.108Z",
+            "status": 200,
+            "limit": 600,
+            "remaining": 597,
+            "resetSeconds": 897,
+            "policy": "600;w=900",
+            "cacheControl": "no-store"
+          }
+        ]
+      },
+      "observations": "Production, read-only. The RateLimit headers are also sent by the previous in-memory store, so this scenario does NOT prove the Redis store; see TC-53-PROD-*-02.",
+      "assertions": [
+        "3 x HTTP 200",
+        "limit 600, policy 600;w=900",
+        "remaining decreases by 1 per request",
+        "0 < reset <= 900 and not increasing",
+        "Cache-Control no-store"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130343Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LAB-02",
+      "timestamp": "2026-12-05T13:03:43.882Z",
+      "portal": "Lab Teacher (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Railway deploy log",
+      "endpoint": "deployment log",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET /api/health, 3 sequential requests per portal, no token, no state change",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130343Z-G07",
+      "expected": "[Lab Teacher, production] Railway deploy log for this service: the line \"Redis connected: shared rate-limit store active\", the deployed commit SHA and the replica count",
+      "actual": "The Railway log lines, the deployed commit SHA and the replica count have not been supplied (only the Redis console output was). The Redis connection itself is evidenced separately by TC-53-PROD-*-03 (the backend wrote its key).",
+      "requires_to_unblock": "Per service: the deployment commit SHA, the \"Redis connected\" log line with its time stamp (and any in-memory or Redis error line), and the replica count",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "production-readonly"
+    }
+  ]
+}

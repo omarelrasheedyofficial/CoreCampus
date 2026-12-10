@@ -1,0 +1,38 @@
+{
+  "http_status": 401,
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "variants": 5
+  },
+  "response": [
+    {
+      "authorization": "Basic dXNlcjpwYXNz",
+      "status": 401,
+      "message": "Authentication required."
+    },
+    {
+      "authorization": "[REDACTED]",
+      "status": 401,
+      "message": "Authentication required."
+    },
+    {
+      "authorization": "[REDACTED] ",
+      "status": 401,
+      "message": "Authentication required."
+    },
+    {
+      "authorization": "[REDACTED]",
+      "status": 401,
+      "message": "Authentication required."
+    },
+    {
+      "authorization": "[REDACTED] header)",
+      "status": 401,
+      "message": "Authentication required."
+    }
+  ],
+  "checks": [
+    "every variant returns 401 \"Authentication required.\""
+  ]
+}

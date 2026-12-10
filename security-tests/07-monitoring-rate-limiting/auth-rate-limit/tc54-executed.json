@@ -1,0 +1,90 @@
+[
+ {
+  "code": "ADM",
+  "portal": "admin",
+  "requestAt": "2026-12-05T17:06:43.994Z",
+  "requestId": "asDMJLRURsmfzFeABT7zVQ",
+  "status": 401,
+  "limitHeader": "limit=10",
+  "policy": "10;w=900",
+  "baselineAt": "2026-12-05T17:06:03Z",
+  "baselineEmpty": true,
+  "readAt": "2026-12-05T17:07:06Z",
+  "authValue": 1,
+  "authTtl": 878,
+  "apiValue": 1,
+  "apiTtl": 878,
+  "evidence": [
+   "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-admin/request.json",
+   "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-admin/TC-54-ADM_pretest-redis-baseline_redacted.png",
+   "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-admin/TC-54-ADM_after-request-redis_redacted.png"
+  ],
+  "recorded": true
+ },
+ {
+  "code": "STU",
+  "portal": "student",
+  "requestAt": "2026-12-05T17:13:37.806Z",
+  "requestId": "hcPZs9SCQPeQa_z1ezItjw",
+  "status": 401,
+  "limitHeader": "limit=10",
+  "policy": "10;w=900",
+  "baselineAt": "2026-12-05T17:11:59Z",
+  "baselineEmpty": true,
+  "readAt": "2026-12-05T17:14:50Z",
+  "authValue": 1,
+  "authTtl": 828,
+  "apiValue": 1,
+  "apiTtl": 828,
+  "evidence": [
+   "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-student/request.json",
+   "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-student/TC-54-STU_pretest-redis-baseline.png",
+   "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-student/TC-54-STU_after-request-redis_redacted.png"
+  ],
+  "recorded": true
+ },
+ {
+  "code": "LEC",
+  "portal": "lecturer",
+  "requestAt": "2026-12-05T17:17:52.994Z",
+  "requestId": "Nc-Riq4NS4KO7UZIBT7zVQ",
+  "status": 401,
+  "limitHeader": "limit=10",
+  "policy": "10;w=900",
+  "baselineAt": "2026-12-05T17:16:50Z",
+  "baselineEmpty": true,
+  "readAt": "2026-12-05T17:18:31Z",
+  "authValue": 1,
+  "authTtl": 862,
+  "apiValue": 1,
+  "apiTtl": 862,
+  "evidence": [
+   "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-lecturer/request.json",
+   "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-lecturer/TC-54-LEC_pretest-redis-baseline_redacted.png",
+   "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-lecturer/TC-54-LEC_after-request-redis_redacted.png"
+  ],
+  "recorded": true
+ },
+ {
+  "code": "LAB",
+  "portal": "lab-teacher",
+  "requestAt": "2026-12-05T17:20:54.584Z",
+  "requestId": "jF8BCyWBSTO3KK9Tqmzx2A",
+  "status": 401,
+  "limitHeader": "limit=10",
+  "policy": "10;w=900",
+  "baselineAt": "2026-12-05T17:20:04Z",
+  "baselineEmpty": true,
+  "readAt": "2026-12-05T17:21:14Z",
+  "authValue": 1,
+  "authTtl": 881,
+  "apiValue": 1,
+  "apiTtl": 881,
+  "evidence": [
+   "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-lab-teacher/request.json",
+   "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-lab-teacher/TC-54-LAB_pretest-redis-baseline_redacted.png",
+   "08-final-report/ADMIN-REDIS-DEPLOY/tc54-auth-lab-teacher/TC-54-LAB_after-request-redis_redacted.png"
+  ],
+  "recorded": true
+ }
+]

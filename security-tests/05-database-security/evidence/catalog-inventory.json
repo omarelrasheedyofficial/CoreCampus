@@ -1,0 +1,731 @@
+{
+  "collected": "2026-12-05T21:36:35.584Z",
+  "tables": [
+    {
+      "name": "announcements",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "assignments",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "audit_logs",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "course_materials",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "courses",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "enrollments",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "lab_sections",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "lecture_sections",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "login_email_otp",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "login_email_otp_lockout",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "roles",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "schema_migrations",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "semesters",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "session_activity",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "staff",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "students",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "submissions",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "user_roles",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    },
+    {
+      "name": "users",
+      "rls": true,
+      "force": false,
+      "owner": "postgres",
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "profiles",
+      "owner": "postgres",
+      "opts": null,
+      "priv": {
+        "anon": [],
+        "authenticated": [],
+        "public": [],
+        "service_role": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    }
+  ],
+  "sequences": 14,
+  "functions": [
+    {
+      "name": "check_session_activity",
+      "args": "p_session_id uuid, p_user_id uuid",
+      "secdef": true,
+      "owner": "postgres",
+      "cfg": "{\"search_path=public, auth\"}",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "ret": "boolean",
+      "vol": "v",
+      "kind": "f",
+      "anon_x": false,
+      "auth_x": false,
+      "svc_x": true,
+      "public_x": false
+    },
+    {
+      "name": "email_otp_lock_seconds",
+      "args": "p_user uuid",
+      "secdef": false,
+      "owner": "postgres",
+      "cfg": null,
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "ret": "integer",
+      "vol": "s",
+      "kind": "f",
+      "anon_x": false,
+      "auth_x": false,
+      "svc_x": true,
+      "public_x": false
+    },
+    {
+      "name": "handle_profile_update",
+      "args": "",
+      "secdef": true,
+      "owner": "postgres",
+      "cfg": null,
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "ret": "trigger",
+      "vol": "v",
+      "kind": "f",
+      "anon_x": true,
+      "auth_x": true,
+      "svc_x": true,
+      "public_x": true
+    },
+    {
+      "name": "issue_email_otp",
+      "args": "p_session uuid, p_user uuid, p_hash text",
+      "secdef": false,
+      "owner": "postgres",
+      "cfg": null,
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "ret": "boolean",
+      "vol": "v",
+      "kind": "f",
+      "anon_x": false,
+      "auth_x": false,
+      "svc_x": true,
+      "public_x": false
+    },
+    {
+      "name": "rls_auto_enable",
+      "args": "",
+      "secdef": true,
+      "owner": "postgres",
+      "cfg": "{search_path=pg_catalog}",
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "ret": "event_trigger",
+      "vol": "v",
+      "kind": "f",
+      "anon_x": true,
+      "auth_x": true,
+      "svc_x": true,
+      "public_x": true
+    },
+    {
+      "name": "verify_email_otp",
+      "args": "p_session uuid, p_user uuid, p_hash text",
+      "secdef": false,
+      "owner": "postgres",
+      "cfg": null,
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "ret": "boolean",
+      "vol": "v",
+      "kind": "f",
+      "anon_x": false,
+      "auth_x": false,
+      "svc_x": true,
+      "public_x": false
+    }
+  ],
+  "policies": [],
+  "defaultPrivileges": [
+    {
+      "for_role": "postgres",
+      "ns": "public",
+      "typ": "S",
+      "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"
+    },
+    {
+      "for_role": "postgres",
+      "ns": "public",
+      "typ": "f",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "for_role": "postgres",
+      "ns": "public",
+      "typ": "r",
+      "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+    },
+    {
+      "for_role": "postgres",
+      "ns": "storage",
+      "typ": "S",
+      "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"
+    },
+    {
+      "for_role": "postgres",
+      "ns": "storage",
+      "typ": "f",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "for_role": "postgres",
+      "ns": "storage",
+      "typ": "r",
+      "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "extensions",
+      "typ": "S",
+      "acl": "{postgres=r*w*U*/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "extensions",
+      "typ": "f",
+      "acl": "{postgres=X*/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "extensions",
+      "typ": "r",
+      "acl": "{postgres=a*r*w*d*D*x*t*m*/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "graphql",
+      "typ": "S",
+      "acl": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "graphql",
+      "typ": "f",
+      "acl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "graphql",
+      "typ": "r",
+      "acl": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "graphql_public",
+      "typ": "S",
+      "acl": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "graphql_public",
+      "typ": "f",
+      "acl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "graphql_public",
+      "typ": "r",
+      "acl": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "public",
+      "typ": "S",
+      "acl": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "public",
+      "typ": "f",
+      "acl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "public",
+      "typ": "r",
+      "acl": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "realtime",
+      "typ": "S",
+      "acl": "{postgres=rwU/supabase_admin,dashboard_user=rwU/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "realtime",
+      "typ": "f",
+      "acl": "{postgres=X/supabase_admin,dashboard_user=X/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_admin",
+      "ns": "realtime",
+      "typ": "r",
+      "acl": "{postgres=a*r*wdDxtm/supabase_admin,dashboard_user=arwdDxtm/supabase_admin}"
+    },
+    {
+      "for_role": "supabase_auth_admin",
+      "ns": "auth",
+      "typ": "S",
+      "acl": "{postgres=rwU/supabase_auth_admin,dashboard_user=rwU/supabase_auth_admin}"
+    },
+    {
+      "for_role": "supabase_auth_admin",
+      "ns": "auth",
+      "typ": "f",
+      "acl": "{postgres=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}"
+    },
+    {
+      "for_role": "supabase_auth_admin",
+      "ns": "auth",
+      "typ": "r",
+      "acl": "{postgres=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}"
+    }
+  ],
+  "schemas": [
+    {
+      "nspname": "public",
+      "acl": "{pg_database_owner=UC/pg_database_owner,=U/pg_database_owner,postgres=U/pg_database_owner,anon=U/pg_database_owner,authenticated=U/pg_database_owner,service_role=U/pg_database_owner}",
+      "owner": "pg_database_owner",
+      "anon_c": false,
+      "auth_c": false,
+      "pub_c": false,
+      "anon_u": true,
+      "auth_u": true
+    },
+    {
+      "nspname": "auth",
+      "acl": "{supabase_admin=UC/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_auth_admin=UC/supabase_admin,dashboard_user=UC/supabase_admin,postgres=U/supabase_admin}",
+      "owner": "supabase_admin",
+      "anon_c": false,
+      "auth_c": false,
+      "pub_c": false,
+      "anon_u": true,
+      "auth_u": true
+    },
+    {
+      "nspname": "storage",
+      "acl": "{supabase_admin=UC/supabase_admin,postgres=U*/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_storage_admin=U*C*/supabase_admin,dashboard_user=UC/supabase_admin}",
+      "owner": "supabase_admin",
+      "anon_c": false,
+      "auth_c": false,
+      "pub_c": false,
+      "anon_u": true,
+      "auth_u": true
+    }
+  ],
+  "triggers": [
+    {
+      "tgname": "trg_profiles_update",
+      "tbl": "profiles",
+      "fn": "handle_profile_update",
+      "tgenabled": "O",
+      "def": "CREATE TRIGGER trg_profiles_update INSTEAD OF UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION handle_profile_update()"
+    }
+  ],
+  "eventTriggers": [
+    {
+      "evtname": "ensure_rls",
+      "evtevent": "ddl_command_end",
+      "evtenabled": "O",
+      "fn": "rls_auto_enable"
+    },
+    {
+      "evtname": "issue_graphql_placeholder",
+      "evtevent": "sql_drop",
+      "evtenabled": "O",
+      "fn": "set_graphql_placeholder"
+    },
+    {
+      "evtname": "issue_pg_cron_access",
+      "evtevent": "ddl_command_end",
+      "evtenabled": "O",
+      "fn": "grant_pg_cron_access"
+    },
+    {
+      "evtname": "issue_pg_graphql_access",
+      "evtevent": "ddl_command_end",
+      "evtenabled": "O",
+      "fn": "grant_pg_graphql_access"
+    },
+    {
+      "evtname": "issue_pg_net_access",
+      "evtevent": "ddl_command_end",
+      "evtenabled": "O",
+      "fn": "grant_pg_net_access"
+    },
+    {
+      "evtname": "pgrst_ddl_watch",
+      "evtevent": "ddl_command_end",
+      "evtenabled": "O",
+      "fn": "pgrst_ddl_watch"
+    },
+    {
+      "evtname": "pgrst_drop_watch",
+      "evtevent": "sql_drop",
+      "evtenabled": "O",
+      "fn": "pgrst_drop_watch"
+    }
+  ]
+}

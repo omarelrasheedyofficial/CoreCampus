@@ -1,0 +1,18 @@
+// TC-53-PROD-ADM-02: partial Railway evidence supplied by the owner (3 screenshots, 2026-12-05). Stays BLOCKED for the two items that are not displayed.
+import fs from 'node:fs';
+import path from 'node:path';
+import { WORKSPACE } from '../../shared/config/paths.mjs';
+import { buildScenarios } from '../../shared/config/group07-scenarios.mjs';
+import { buildRecords, summarize, rollupCategories } from '../../shared/reporting/normalize.mjs';
+const all = buildScenarios(); const id = 'TC-53-PROD-ADM-02';
+const facts = { deployment: '2c7feb12, Active, "Deployment successful", 2026-12-05 19:45 GMT+2', source: 'GitHub omarelrasheedyofficial/CoreCampus, branch diagnostic-client-ip-logging, root /admin-portal', deploymentMessage: 'Add temporary log-only client-address diagnostic to the Admin backend ... (equals the first line of commit f3b9e4f)', environment: 'Production', builder: 'Railpack', startCommand: 'npm start --prefix backend', region: 'iad', replicas: 1, healthcheckPath: '/api/health', restartPolicy: 'on failure, max retries 10', redisLogLine: '[rate-limit] Redis connected: shared rate-limit store active. (19:45:51 GMT+2 = 17:45:51Z, before "Connected to PostgreSQL" and "Administrator Portal API running")', firstDiagnosticLine: 'n=1 at 17:45:51.984Z: requestId null, edge null, no X-Forwarded-For, no X-Real-IP, socket peer and req.ip = ::ffff:100.64.0.x (cgnat) = a request without edge headers, consistent with the Railway healthcheck on /api/health' };
+const msg = 'Verified from owner-supplied screenshots: Redis log line, 1 replica, healthcheck path /api/health, restart policy, deployed branch and deployment message (matches commit f3b9e4f). NOT verified: the full commit SHA (not displayed; message match is consistent, not proof) Healthcheck interval: not applicable (Railway healthchecks are deployment-time checks, not continuous monitoring; the build log shows one attempt and its result). Remaining BLOCKED for the commit SHA only.';
+const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'); const runId = `RUN-${stamp}-G07`; const startedAt = new Date().toISOString();
+const evRoot = path.join(WORKSPACE, '07-monitoring-rate-limiting/evidence'); const rawDir = path.join(evRoot, 'execution-logs', runId); fs.mkdirSync(path.join(rawDir, 'scenarios'), { recursive: true });
+fs.writeFileSync(path.join(rawDir, 'scenarios', `${id}.json`), JSON.stringify({ request: { environment: 'PRODUCTION Admin (read-only owner screenshots)' }, response: facts, observations: msg }, null, 2));
+const items = [{ runner: 'owner-evidence', title: `${id} ${all[id].title}`, outcome: 'BLOCKED', message: msg, file: 'record-adm02-partial.mjs' }];
+const records = buildRecords({ runId, groupName: '07-monitoring-rate-limiting', categoryId: 'TC-53', registry: { [id]: all[id] }, items, runnerNotes: [], evidenceDir: path.relative(WORKSPACE, rawDir).split(path.sep).join('/'), rawDir, timestamp: startedAt });
+for (const r of records) { r.environment = 'PRODUCTION Admin (owner-supplied Railway screenshots)'; r.test_conditions = 'read-only evidence; no request sent'; }
+fs.mkdirSync(path.join(evRoot, 'normalized'), { recursive: true });
+fs.writeFileSync(path.join(evRoot, 'normalized', `${runId}.json`), JSON.stringify({ run_id: runId, group: '07', group_name: '07-monitoring-rate-limiting', started: startedAt, finished: new Date().toISOString(), runner_notes: ['Admin Railway deployment evidence (partial).'], summary: summarize(records), categories: rollupCategories(records), cleanup: null, egress: null, records }, null, 2));
+console.log(runId, records[0].outcome);

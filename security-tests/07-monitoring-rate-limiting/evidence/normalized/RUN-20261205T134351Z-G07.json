@@ -1,0 +1,509 @@
+{
+  "run_id": "RUN-20261205T134351Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T13:43:51.611Z",
+  "finished": "2026-12-05T13:43:51.691Z",
+  "runner_notes": [
+    "F-G07-03 log-only diagnostic: simulated tests of the branch code; nothing contacted."
+  ],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 12,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 13,
+      "PASS": 1,
+      "FAIL": 12,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "FAIL"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-01",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] Client address extraction: with a single X-Forwarded-For entry (edge overwrote with the client) the diagnostic reports req.ip equal to that entry, masked to /24 and with the same fingerprint, and the socket peer separately",
+      "actual": "exception: SyntaxError: \"undefined\" is not valid JSON\n    at JSON.parse (<anonymous>)\n    at J (file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:59:23)\n    at file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:72:64\n    at process.proces",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {},
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] Client address extraction: with a single X-Forwarded-For entry (edge overwrote with the client) the diagnostic reports req.ip equal to that entry, masked to /24 and with the sa"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-02",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] Header configurations: no forwarded header (req.ip = socket peer), single entry, client+edge (req.ip = the right-most entry), and two separate X-Forwarded-For header lines (counted as 2 lines, req.ip = right-most) are each reported correctly",
+      "actual": "exception: SyntaxError: \"undefined\" is not valid JSON\n    at JSON.parse (<anonymous>)\n    at J (file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:59:23)\n    at file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:79:53\n    at process.proces",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {},
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] Header configurations: no forwarded header (req.ip = socket peer), single entry, client+edge (req.ip = the right-most entry), and two separate X-Forwarded-For header lines (cou"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-03",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] Forged X-Forwarded-For: a caller-supplied first entry followed by the genuine entry is reported at its position and never becomes req.ip; a lone forged entry (edge adds nothing) IS taken by Express as req.ip, which the diagnostic makes visible",
+      "actual": "exception: SyntaxError: \"undefined\" is not valid JSON\n    at JSON.parse (<anonymous>)\n    at J (file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:59:23)\n    at file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:89:79\n    at process.proces",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {},
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] Forged X-Forwarded-For: a caller-supplied first entry followed by the genuine entry is reported at its position and never becomes req.ip; a lone forged entry (edge adds nothing"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-04",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] Forged X-Real-IP: the diagnostic reports it (masked, fingerprint, equal-to-req.ip flag false) and the rate-limit key is unchanged because nothing reads X-Real-IP",
+      "actual": "exception: SyntaxError: \"undefined\" is not valid JSON\n    at JSON.parse (<anonymous>)\n    at J (file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:59:23)\n    at file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:98:98\n    at process.proces",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {},
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] Forged X-Real-IP: the diagnostic reports it (masked, fingerprint, equal-to-req.ip flag false) and the rate-limit key is unchanged because nothing reads X-Real-IP"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-05",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] Multiple proxy hops: client, hop1, hop2 gives req.ip = hop2 and a req.ips list consistent with trust proxy 1",
+      "actual": "exception: SyntaxError: \"undefined\" is not valid JSON\n    at JSON.parse (<anonymous>)\n    at J (file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:59:23)\n    at file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:106:86\n    at process.proce",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {},
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] Multiple proxy hops: client, hop1, hop2 gives req.ip = hop2 and a req.ips list consistent with trust proxy 1"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-06",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] Missing headers: no X-Forwarded-For and no X-Real-IP is reported as absent (null), no exception, req.ip = socket peer",
+      "actual": "exception: SyntaxError: \"undefined\" is not valid JSON\n    at JSON.parse (<anonymous>)\n    at J (file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:59:23)\n    at file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:112:60\n    at process.proce",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {},
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] Missing headers: no X-Forwarded-For and no X-Real-IP is reported as absent (null), no exception, req.ip = socket peer"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-07",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] IPv4 and IPv6: IPv4 masked to /24, IPv6 to /48, IPv4-mapped IPv6 handled, classes correct (public, private, 100.64/10, loopback, documentation), and addresses in the same /56 share the rate-limit key fingerprint while different /56 do not",
+      "actual": "exception: SyntaxError: \"undefined\" is not valid JSON\n    at JSON.parse (<anonymous>)\n    at J (file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:59:23)\n    at get (file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:117:185)\n    at proces",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {},
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] IPv4 and IPv6: IPv4 masked to /24, IPv6 to /48, IPv4-mapped IPv6 handled, classes correct (public, private, 100.64/10, loopback, documentation), and addresses in the same /56 s"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-08",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] Consistent rate-limit key: the key fingerprint in the log is a one-to-one image of the key that the real express-rate-limit instance actually stored (same key, same fingerprint; different key, different fingerprint)",
+      "actual": "exception: SyntaxError: \"undefined\" is not valid JSON\n    at JSON.parse (<anonymous>)\n    at J (file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:59:23)\n    at file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:126:94\n    at process.proce",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {},
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] Consistent rate-limit key: the key fingerprint in the log is a one-to-one image of the key that the real express-rate-limit instance actually stored (same key, same fingerprint"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-09",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] No behaviour change: identical request sequences with the diagnostic disabled, enabled and capped give identical status codes, RateLimit headers, 429 timing and stored keys",
+      "actual": "log lines only when enabled; the limit really did reject some requests",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {
+        "disabled": {
+          "rows": [
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||"
+          ],
+          "keys": [],
+          "logLines": 0
+        },
+        "enabled": {
+          "rows": [
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||"
+          ],
+          "keys": [],
+          "logLines": 0
+        },
+        "capped": {
+          "rows": [
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||",
+            "400||"
+          ],
+          "keys": [],
+          "logLines": 0
+        }
+      },
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] No behaviour change: identical request sequences with the diagnostic disabled, enabled and capped give identical status codes, RateLimit headers, 429 timing and stored keys"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-10",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] Privacy: Authorization, Cookie, API-key headers, query-string secrets and every full IP address that was sent are absent from the output; only the documented fields are written; masked values and fingerprints only",
+      "actual": "exception: SyntaxError: Unexpected end of JSON input\n    at JSON.parse (<anonymous>)\n    at J (file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:59:23)\n    at file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:146:60\n    at process.proces",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {},
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] Privacy: Authorization, Cookie, API-key headers, query-string secrets and every full IP address that was sent are absent from the output; only the documented fields are written"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-11",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] Gating: disabled by default (no output, no start-up line); when enabled only GET /api/health is observed (other paths, methods and the query string are not); the per-process cap is enforced with one stop line",
+      "actual": "cap of 3 lines; exactly one stop line; invalid MAX falls back to 50",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {
+        "startup": [
+          {
+            "event": "client-ip-diagnostic-enabled",
+            "max": 3,
+            "note": "log-only, GET /api/health only, addresses masked, no behaviour change"
+          }
+        ],
+        "capLines": 0,
+        "invalidMaxLines": 0
+      },
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] Gating: disabled by default (no output, no start-up line); when enabled only GET /api/health is observed (other paths, methods and the query string are not); the per-process ca"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-12",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] Robustness: malformed, oversized and empty X-Forwarded-For and X-Real-IP values never throw, never change the response, and are reported as invalid",
+      "actual": "status 400 for garbage, , ,,,; one normal line for garbage, , ,,,; status 400 for xxxxxxxxxxxxxxxxxxxx; one normal line for xxxxxxxxxxxxxxxxxxxx; status 400 for ; one normal line for ; status 400 for 203.0.113.7; one normal line for 203.0.113.7; status 400 for 999.999.1.1; one normal line for 999.999.1.1; status 400 for 1.2.3.4, 5.6.7.8, 5.; one normal line for 1.2.3.4, 5.6.7.8, 5.; exception: TypeError: Cannot read properties of undefined (reading '0')\n    at file:///D:/LLMs_system/security-tests/07-monitoring-rate-limiting/diagnostic-tests.mjs:164:35\n    at process.processTicksAndRejections ",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {},
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] Robustness: malformed, oversized and empty X-Forwarded-For and X-Real-IP values never throw, never change the response, and are reported as invalid"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T134351Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-DIAG-13",
+      "timestamp": "2026-12-05T13:43:51.611Z",
+      "portal": "Admin",
+      "role": "N/A",
+      "environment": "SIMULATED: diagnostic module from branch diagnostic-client-ip-logging in a local Express 5 + express-rate-limit 8 app on loopback; header sets are inputs chosen by the test, NOT observations of Railway",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "SIMULATED: local Express app on loopback with documentation addresses; the diagnostic module is the branch file; production not contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[diagnostic-tests.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T134351Z-G07",
+      "expected": "[Diagnostic, simulated] Branch scope: the branch differs from ddc3c9d only by the new diagnostic module and two added lines in the Admin app.js; trust proxy, the key generator, the limiters and every other file are unchanged; the module tested is byte-identical to the branch file",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "simulated-diagnostic-tests",
+      "request": {
+        "simulated": true,
+        "note": "header sets are test inputs, not Railway observations"
+      },
+      "response": {
+        "branch": "diagnostic-client-ip-logging",
+        "files": [
+          "admin-portal/backend/src/app.js",
+          "admin-portal/backend/src/config/clientIpDiagnostics.js"
+        ],
+        "appNumstat": "2\t0\tadmin-portal/backend/src/app.js",
+        "moduleSha256": "b35d530044271b23a258554ffd7fab48cbb199cb3bfa25faf82988eeffc27994"
+      },
+      "observations": "SIMULATED test of the diagnostic code. It shows the diagnostic reports what Express computes; it does not show what Railway sends.",
+      "assertions": [
+        "[Diagnostic, simulated] Branch scope: the branch differs from ddc3c9d only by the new diagnostic module and two added lines in the Admin app.js; trust proxy, the key generator, the limiters and every "
+      ]
+    }
+  ]
+}

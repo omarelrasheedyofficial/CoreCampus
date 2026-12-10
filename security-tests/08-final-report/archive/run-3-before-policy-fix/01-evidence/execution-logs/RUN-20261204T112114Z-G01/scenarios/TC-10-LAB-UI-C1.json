@@ -1,0 +1,19 @@
+{
+  "http_status": 200,
+  "request": {
+    "action": "submit sign-in form",
+    "email": "o.fathy@campuscore.test",
+    "password": "[REDACTED], synthetic)"
+  },
+  "response": {
+    "authTokenEndpointStatus": 200,
+    "sessionStored": true,
+    "storedEmail": "o.fathy@campuscore.test",
+    "pageTextAfterLogin": "CampusCore Lab Teacher Portal Dashboard My Lab Sections My Profile OF Omar Fathy o.fathy@campuscore.test Log out Welcome, Omar Fathy Teaching Assistant · Computer Science Fall 2026 Current semester 3 Lab sections 6 Assig"
+  },
+  "checks": [
+    "Auth returned 200",
+    "portal stored a Supabase session for the synthetic user"
+  ],
+  "observations": "Credentials are accepted by the real login form. What the app shows afterwards depends on /api/auth/me, which is 503 until check_session_activity exists (see pageTextAfterLogin)."
+}

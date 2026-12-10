@@ -1,0 +1,28 @@
+{
+  "http_status": "n/a (client-side)",
+  "request": {
+    "action": "open /profile, submit the change-password form with weak new passwords (correct current password)"
+  },
+  "response": {
+    "outcomes": [
+      {
+        "case": "too short",
+        "message": "The new password must be 10–72 characters long."
+      },
+      {
+        "case": "no upper-case",
+        "message": "The new password must include an upper-case letter, a lower-case letter and a digit."
+      },
+      {
+        "case": "no digit",
+        "message": "The new password must include an upper-case letter, a lower-case letter and a digit."
+      }
+    ],
+    "backendPasswordRequests": 0
+  },
+  "checks": [
+    "weak password shows the policy message in the UI",
+    "no request reached POST /api/auth/password (rejected before submission)"
+  ],
+  "observations": "The form text and passwordProblem() do not mention a symbol, which production Auth now requires; that mismatch is exercised at API level in TC-09-*-03."
+}

@@ -1,0 +1,361 @@
+{
+  "columns": {
+    "prodOnly": [],
+    "testOnly": [
+      "login_email_otp_lockout.auth_user_id",
+      "login_email_otp_lockout.failed_attempts",
+      "login_email_otp_lockout.window_started_at",
+      "login_email_otp_lockout.locked_until",
+      "schema_migrations.filename",
+      "schema_migrations.applied_at"
+    ],
+    "changed": [
+      {
+        "key": "audit_logs.log_id",
+        "prod": {
+          "type": "integer",
+          "nullable": "NO",
+          "default": null,
+          "max_len": null
+        },
+        "test": {
+          "type": "bigint",
+          "nullable": "NO",
+          "default": null,
+          "max_len": null
+        }
+      },
+      {
+        "key": "audit_logs.event_type",
+        "prod": {
+          "type": "character varying",
+          "nullable": "NO",
+          "default": null,
+          "max_len": 100
+        },
+        "test": {
+          "type": "character varying",
+          "nullable": "NO",
+          "default": null,
+          "max_len": 60
+        }
+      },
+      {
+        "key": "audit_logs.entity_type",
+        "prod": {
+          "type": "character varying",
+          "nullable": "YES",
+          "default": null,
+          "max_len": 100
+        },
+        "test": {
+          "type": "character varying",
+          "nullable": "YES",
+          "default": null,
+          "max_len": 60
+        }
+      },
+      {
+        "key": "audit_logs.details",
+        "prod": {
+          "type": "text",
+          "nullable": "YES",
+          "default": null,
+          "max_len": null
+        },
+        "test": {
+          "type": "jsonb",
+          "nullable": "YES",
+          "default": null,
+          "max_len": null
+        }
+      },
+      {
+        "key": "enrollments.status",
+        "prod": {
+          "type": "character varying",
+          "nullable": "NO",
+          "default": "'enrolled'::character varying",
+          "max_len": 30
+        },
+        "test": {
+          "type": "character varying",
+          "nullable": "NO",
+          "default": "'active'::character varying",
+          "max_len": 20
+        }
+      },
+      {
+        "key": "roles.role_id",
+        "prod": {
+          "type": "integer",
+          "nullable": "NO",
+          "default": null,
+          "max_len": null
+        },
+        "test": {
+          "type": "smallint",
+          "nullable": "NO",
+          "default": null,
+          "max_len": null
+        }
+      },
+      {
+        "key": "students.academic_year",
+        "prod": {
+          "type": "character varying",
+          "nullable": "YES",
+          "default": null,
+          "max_len": 50
+        },
+        "test": {
+          "type": "smallint",
+          "nullable": "YES",
+          "default": null,
+          "max_len": null
+        }
+      },
+      {
+        "key": "user_roles.role_id",
+        "prod": {
+          "type": "integer",
+          "nullable": "NO",
+          "default": null,
+          "max_len": null
+        },
+        "test": {
+          "type": "smallint",
+          "nullable": "NO",
+          "default": null,
+          "max_len": null
+        }
+      }
+    ]
+  },
+  "constraints": {
+    "prodOnly": [
+      "announcements.announcements_lab_course_fk",
+      "announcements.announcements_lecture_course_fk",
+      "announcements.announcements_single_section_check",
+      "assignments.assignments_lab_course_fk",
+      "assignments.assignments_lecture_course_fk",
+      "assignments.assignments_single_section_check",
+      "course_materials.materials_lab_course_fk",
+      "course_materials.materials_lecture_course_fk",
+      "course_materials.materials_single_section_check",
+      "courses.courses_semester_code_unique",
+      "enrollments.enrollments_lab_course_fk",
+      "enrollments.enrollments_lecture_course_fk",
+      "lab_sections.lab_sections_course_name_unique",
+      "lecture_sections.lecture_sections_course_name_unique",
+      "submissions.submissions_grade_range_check",
+      "submissions.submissions_student_assignment_unique",
+      "users.users_auth_user_id_fkey",
+      "users.users_email_key"
+    ],
+    "testOnly": [
+      "announcements.announcements_lab_section_fk",
+      "announcements.announcements_lecture_section_fk",
+      "announcements.announcements_one_section",
+      "assignments.assignments_assignment_type_check",
+      "assignments.assignments_lab_section_fk",
+      "assignments.assignments_lecture_section_fk",
+      "assignments.assignments_type_section_check",
+      "course_materials.course_materials_lab_section_fk",
+      "course_materials.course_materials_lecture_section_fk",
+      "course_materials.course_materials_one_section",
+      "course_materials.course_materials_storage_key_key",
+      "courses.courses_code_per_semester_unique",
+      "enrollments.enrollments_lab_section_fk",
+      "enrollments.enrollments_lecture_section_fk",
+      "enrollments.enrollments_status_check",
+      "lab_sections.lab_sections_name_unique",
+      "lecture_sections.lecture_sections_name_unique",
+      "login_email_otp_lockout.login_email_otp_lockout_pkey",
+      "schema_migrations.schema_migrations_pkey",
+      "semesters.semesters_name_key",
+      "students.students_academic_year_check",
+      "submissions.submissions_assignment_student_unique",
+      "submissions.submissions_grade_check",
+      "submissions.submissions_grading_consistency",
+      "submissions.submissions_storage_key_key",
+      "users.users_auth_user_fk",
+      "users.users_full_name_check"
+    ],
+    "changed": [
+      {
+        "key": "announcements.announcements_course_id_fkey",
+        "prod": "FOREIGN KEY (course_id) REFERENCES courses(course_id)",
+        "test": "FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "announcements.announcements_posted_by_fkey",
+        "prod": "FOREIGN KEY (posted_by) REFERENCES staff(staff_id)",
+        "test": "FOREIGN KEY (posted_by) REFERENCES staff(staff_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "assignments.assignments_course_id_fkey",
+        "prod": "FOREIGN KEY (course_id) REFERENCES courses(course_id)",
+        "test": "FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "assignments.assignments_created_by_fkey",
+        "prod": "FOREIGN KEY (created_by) REFERENCES staff(staff_id)",
+        "test": "FOREIGN KEY (created_by) REFERENCES staff(staff_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "course_materials.course_materials_course_id_fkey",
+        "prod": "FOREIGN KEY (course_id) REFERENCES courses(course_id)",
+        "test": "FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "course_materials.course_materials_uploaded_by_fkey",
+        "prod": "FOREIGN KEY (uploaded_by) REFERENCES staff(staff_id)",
+        "test": "FOREIGN KEY (uploaded_by) REFERENCES staff(staff_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "courses.courses_semester_id_fkey",
+        "prod": "FOREIGN KEY (semester_id) REFERENCES semesters(semester_id)",
+        "test": "FOREIGN KEY (semester_id) REFERENCES semesters(semester_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "enrollments.enrollments_course_id_fkey",
+        "prod": "FOREIGN KEY (course_id) REFERENCES courses(course_id)",
+        "test": "FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "enrollments.enrollments_student_id_fkey",
+        "prod": "FOREIGN KEY (student_id) REFERENCES students(student_id)",
+        "test": "FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "lab_sections.lab_sections_course_id_fkey",
+        "prod": "FOREIGN KEY (course_id) REFERENCES courses(course_id)",
+        "test": "FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "lab_sections.lab_sections_lab_teacher_staff_id_fkey",
+        "prod": "FOREIGN KEY (lab_teacher_staff_id) REFERENCES staff(staff_id)",
+        "test": "FOREIGN KEY (lab_teacher_staff_id) REFERENCES staff(staff_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "lecture_sections.lecture_sections_course_id_fkey",
+        "prod": "FOREIGN KEY (course_id) REFERENCES courses(course_id)",
+        "test": "FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "lecture_sections.lecture_sections_lecturer_staff_id_fkey",
+        "prod": "FOREIGN KEY (lecturer_staff_id) REFERENCES staff(staff_id)",
+        "test": "FOREIGN KEY (lecturer_staff_id) REFERENCES staff(staff_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "staff.staff_user_id_fkey",
+        "prod": "FOREIGN KEY (user_id) REFERENCES users(user_id)",
+        "test": "FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "students.students_user_id_fkey",
+        "prod": "FOREIGN KEY (user_id) REFERENCES users(user_id)",
+        "test": "FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "submissions.submissions_assignment_id_fkey",
+        "prod": "FOREIGN KEY (assignment_id) REFERENCES assignments(assignment_id)",
+        "test": "FOREIGN KEY (assignment_id) REFERENCES assignments(assignment_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "submissions.submissions_graded_by_staff_id_fkey",
+        "prod": "FOREIGN KEY (graded_by_staff_id) REFERENCES staff(staff_id)",
+        "test": "FOREIGN KEY (graded_by_staff_id) REFERENCES staff(staff_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "submissions.submissions_student_id_fkey",
+        "prod": "FOREIGN KEY (student_id) REFERENCES students(student_id)",
+        "test": "FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "user_roles.user_roles_role_id_fkey",
+        "prod": "FOREIGN KEY (role_id) REFERENCES roles(role_id)",
+        "test": "FOREIGN KEY (role_id) REFERENCES roles(role_id) ON DELETE RESTRICT"
+      },
+      {
+        "key": "user_roles.user_roles_user_id_fkey",
+        "prod": "FOREIGN KEY (user_id) REFERENCES users(user_id)",
+        "test": "FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE"
+      }
+    ]
+  },
+  "indexes": {
+    "prodOnly": [
+      "courses_semester_code_unique",
+      "lab_sections_course_name_unique",
+      "lecture_sections_course_name_unique",
+      "submissions_student_assignment_unique",
+      "users_email_key"
+    ],
+    "testOnly": [
+      "announcements_course_idx",
+      "assignments_course_idx",
+      "audit_logs_created_idx",
+      "audit_logs_user_idx",
+      "course_materials_course_idx",
+      "course_materials_storage_key_key",
+      "courses_code_per_semester_unique",
+      "courses_semester_idx",
+      "enrollments_course_idx",
+      "lab_sections_name_unique",
+      "lab_sections_teacher_idx",
+      "lecture_sections_lecturer_idx",
+      "lecture_sections_name_unique",
+      "login_email_otp_lockout_pkey",
+      "schema_migrations_pkey",
+      "semesters_name_key",
+      "submissions_assignment_student_unique",
+      "submissions_storage_key_key",
+      "submissions_student_idx",
+      "users_email_unique"
+    ],
+    "changed": []
+  },
+  "functions": {
+    "prodOnly": [],
+    "testOnly": [
+      "email_otp_lock_seconds"
+    ],
+    "changed": [
+      {
+        "key": "issue_email_otp",
+        "prod": "CREATE OR REPLACE FUNCTION public.issue_email_otp(p_session uuid, p_user uuid, p_hash text)\n RETURNS boolean\n LANGUAGE plpgsql\nAS $function$\r\nBEGIN\r\n    INSERT INTO public.login_email_otp (\r\n        session_id, auth_user_id, code_hash,\r\n        expires_at\r\n    )\r\n    VALUES (\r\n        p_session, p_user, p_hash,\r\n        NOW() + INTERVAL '5 minutes'\r\n    )\r\n    ON CONFLICT (session_id) DO UPDATE SET\r\n        code_hash = EXCLUDED.code_hash,\r\n        expires_at = EXCLUDED.expires_at,\r\n        attempts = 0,\r\n        sent_at = NOW(),\r\n        sends = login_email_otp.sends + 1\r\n    WHERE login_email_otp.auth_user_id = p_user\r\n      AND login_email_otp.verified_at IS NULL\r\n      AND login_email_otp.sends < 5\r\n      AND login_email_otp.sent_at\r\n          <= NOW() - INTERVAL '60 seconds';\r\n\r\n    RETURN FOUND;\r\nEND;\r\n$function$\n",
+        "test": "CREATE OR REPLACE FUNCTION public.issue_email_otp(p_session uuid, p_user uuid, p_hash text)\n RETURNS boolean\n LANGUAGE plpgsql\nAS $function$\nBEGIN\n    -- No new code while the user is locked out (the cooldown must not be bypassed by requesting more e-mails)\n    IF EXISTS (SELECT 1 FROM public.login_email_otp_lockout\n               WHERE auth_user_id = p_user AND locked_until > NOW()) THEN\n        RETURN FALSE;\n    END IF;\n\n    INSERT INTO public.login_email_otp (\n        session_id, auth_user_id, code_hash,\n        expires_at\n    )\n    VALUES (\n        p_session, p_user, p_hash,\n        NOW() + INTERVAL '5 minutes'\n    )\n    ON CONFLICT (session_id) DO UPDATE SET\n        code_hash = EXCLUDED.code_hash,\n        expires_at = EXCLUDED.expires_at,\n        attempts = 0,\n        sent_at = NOW(),\n        sends = login_email_otp.sends + 1\n    WHERE login_email_otp.auth_user_id = p_user\n      AND login_email_otp.verified_at IS NULL\n      AND login_email_otp.sends < 5\n      AND login_email_otp.sent_at\n          <= NOW() - INTERVAL '60 seconds';\n\n    RETURN FOUND;\nEND;\n$function$\n"
+      },
+      {
+        "key": "verify_email_otp",
+        "prod": "CREATE OR REPLACE FUNCTION public.verify_email_otp(p_session uuid, p_user uuid, p_hash text)\n RETURNS boolean\n LANGUAGE plpgsql\nAS $function$\r\nDECLARE\r\n    success BOOLEAN;\r\nBEGIN\r\n    UPDATE public.login_email_otp\r\n    SET attempts = attempts + 1,\r\n        verified_at = CASE\r\n            WHEN code_hash = p_hash THEN NOW()\r\n            ELSE NULL\r\n        END\r\n    WHERE session_id = p_session\r\n      AND auth_user_id = p_user\r\n      AND verified_at IS NULL\r\n      AND expires_at > NOW()\r\n      AND attempts < 5\r\n    RETURNING verified_at IS NOT NULL INTO success;\r\n\r\n    RETURN COALESCE(success, FALSE);\r\nEND;\r\n$function$\n",
+        "test": "CREATE OR REPLACE FUNCTION public.verify_email_otp(p_session uuid, p_user uuid, p_hash text)\n RETURNS boolean\n LANGUAGE plpgsql\nAS $function$\nDECLARE\n    success BOOLEAN;\n    v_locked_until timestamptz;\n    v_window timestamptz;\nBEGIN\n    INSERT INTO public.login_email_otp_lockout (auth_user_id)\n    VALUES (p_user)\n    ON CONFLICT (auth_user_id) DO NOTHING;\n\n    -- Row lock: concurrent verifications for one user are serialised, so the limit cannot be exceeded by racing requests\n    SELECT locked_until, window_started_at INTO v_locked_until, v_window\n    FROM public.login_email_otp_lockout\n    WHERE auth_user_id = p_user\n    FOR UPDATE;\n\n    IF v_locked_until IS NOT NULL AND v_locked_until > NOW() THEN\n        RETURN FALSE;\n    END IF;\n\n    IF v_locked_until IS NOT NULL OR v_window < NOW() - INTERVAL '15 minutes' THEN\n        UPDATE public.login_email_otp_lockout\n        SET failed_attempts = 0, window_started_at = NOW(), locked_until = NULL\n        WHERE auth_user_id = p_user;\n    END IF;\n\n    UPDATE public.login_email_otp\n    SET attempts = attempts + 1,\n        verified_at = CASE\n            WHEN code_hash = p_hash THEN NOW()\n            ELSE NULL\n        END\n    WHERE session_id = p_session\n      AND auth_user_id = p_user\n      AND verified_at IS NULL\n      AND expires_at > NOW()\n      AND attempts < 5\n    RETURNING verified_at IS NOT NULL INTO success;\n\n    IF success IS TRUE THEN\n        UPDATE public.login_email_otp_lockout\n        SET failed_attempts = 0, window_started_at = NOW(), locked_until = NULL\n        WHERE auth_user_id = p_user;\n    ELSIF success IS FALSE THEN\n        -- only a real mismatch counts (no row / expired / already used are not guesses)\n        UPDATE public.login_email_otp_lockout\n        SET window_started_at = CASE WHEN failed_attempts = 0 THEN NOW() ELSE window_started_at END,\n            failed_attempts = failed_attempts + 1,\n            locked_until = CASE WHEN failed_attempts + 1 >= 5 THEN NOW() + INTERVAL '15 minutes' ELSE NULL END\n        WHERE auth_user_id = p_user;\n    END IF;\n\n    RETURN COALESCE(success, FALSE);\nEND;\n$function$\n"
+      }
+    ]
+  },
+  "triggers": {
+    "prodOnly": [],
+    "testOnly": [],
+    "changed": []
+  },
+  "views": {
+    "prodOnly": [],
+    "testOnly": [],
+    "changed": []
+  },
+  "relations": {
+    "prodOnly": [],
+    "testOnly": [
+      "public.login_email_otp_lockout",
+      "public.schema_migrations"
+    ],
+    "changed": []
+  },
+  "policies": {
+    "prodOnly": [],
+    "testOnly": [],
+    "changed": []
+  }
+}

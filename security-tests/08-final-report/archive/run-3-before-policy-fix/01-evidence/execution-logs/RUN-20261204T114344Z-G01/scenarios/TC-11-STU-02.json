@@ -1,0 +1,32 @@
+{
+  "http_status": "protected:428 change:200",
+  "request": {
+    "sequence": "admin sets temporary password + must_change_password=true -> sign in -> GET protected route -> GET /api/auth/me -> POST /api/auth/password {currentPassword:temp,newPassword:new} -> sign in with new -> GET protected route"
+  },
+  "response": {
+    "claimBefore": true,
+    "protectedRouteWhileFlagged": {
+      "status": 428,
+      "message": "Change your password to continue."
+    },
+    "meWhileFlagged": {
+      "status": 200,
+      "mustChangePassword": true
+    },
+    "change": {
+      "status": 200,
+      "message": "Password changed."
+    },
+    "claimAfter": false,
+    "protectedRouteAfter": 404,
+    "temporaryPasswordRejectedAfter": true
+  },
+  "checks": [
+    "flagged account: protected route 428, /me and /password allowed",
+    "change with temporary password returns 200",
+    "flag cleared in the new token",
+    "protected route no longer 428",
+    "temporary password stops working"
+  ],
+  "environment_note": "Require current password when updating = ON in the test project; the backend uses the admin API so the native check does not apply."
+}

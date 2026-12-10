@@ -1,0 +1,19 @@
+{
+  "http_status": 200,
+  "request": {
+    "action": "submit sign-in form",
+    "email": "admin@campuscore.test",
+    "password": "[REDACTED], synthetic)"
+  },
+  "response": {
+    "authTokenEndpointStatus": 200,
+    "sessionStored": true,
+    "storedEmail": "admin@campuscore.test",
+    "pageTextAfterLogin": "CampusCore Administrator Portal Sign in Use your university account. Unable to validate session. Email Password Forgot password? Sign in"
+  },
+  "checks": [
+    "Auth returned 200",
+    "portal stored a Supabase session for the synthetic user"
+  ],
+  "observations": "Credentials are accepted by the real login form. What the app shows afterwards depends on /api/auth/me, which is 503 until check_session_activity exists (see pageTextAfterLogin)."
+}

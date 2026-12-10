@@ -1,0 +1,19 @@
+{
+  "http_status": 401,
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "authorization": "[REDACTED] token, exp = now+3600s>"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Session expired. Please log in again."
+    }
+  },
+  "checks": [
+    "non-expired sibling is NOT rejected with the invalid-JWT 401"
+  ],
+  "observations": "Downstream HTTP 401 \"Session expired. Please log in again.\"."
+}

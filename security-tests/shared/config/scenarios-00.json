@@ -1,0 +1,13 @@
+{
+  "_note": "Group 00 infrastructure scenarios. These validate tooling, NOT CampusCore security controls.",
+  "scenarios": {
+    "SETUP-01": { "title": "Node/npm and test dependencies load", "method": "N/A", "endpoint": "N/A", "environment": "local-tooling", "source": "security-tests/package.json" },
+    "SETUP-02": { "title": "Vitest executes a trivial assertion", "method": "N/A", "endpoint": "N/A", "environment": "local-tooling", "source": "00-setup/tests/infra.test.mjs" },
+    "SETUP-03": { "title": "Supertest talks to the synthetic HTTP fixture", "method": "GET/POST", "endpoint": "/api/health, /api/echo", "environment": "synthetic-fixture-loopback", "source": "shared/helpers/fixture-server.mjs" },
+    "SETUP-04": { "title": "Safety guard rejects production/unknown/invalid targets without contacting them", "method": "N/A", "endpoint": "N/A", "environment": "local-tooling", "source": "shared/config/guard.mjs" },
+    "SETUP-05": { "title": "Database client connects to a verified isolated database", "method": "SQL SELECT 1", "endpoint": "TEST_DATABASE_URL", "environment": "isolated-database", "source": "00-setup/tests/db.test.mjs" },
+    "SETUP-06": { "title": "Playwright launches a browser and asserts a synthetic page", "method": "GET", "endpoint": "/page", "environment": "synthetic-fixture-loopback", "source": "00-setup/tests/browser.pw.spec.mjs" },
+    "SETUP-07": { "title": "Report pipeline preserves FAIL, BLOCKED and missing statuses", "method": "N/A", "endpoint": "N/A", "environment": "local-tooling", "source": "shared/reporting/normalize.mjs" },
+    "SETUP-08": { "title": "Isolated non-production Auth/DB/Storage target verified", "method": "N/A", "endpoint": "N/A", "environment": "configuration-inspection", "source": "shared/config/guard-cli.mjs --inspect" }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "http_status": 400,
+  "request": {
+    "action": "submit sign-in form",
+    "email": "admin@campuscore.test",
+    "password": "[REDACTED], synthetic)"
+  },
+  "response": {
+    "authTokenEndpointStatus": 400,
+    "visibleMessage": "Incorrect email or password.",
+    "storedSessions": 0
+  },
+  "checks": [
+    "Auth returned 400",
+    "UI shows \"Incorrect email or password.\"",
+    "no session stored"
+  ],
+  "preconditions": "Control TC-10-ADM-UI-C1 shows the same form signs in with the correct password."
+}

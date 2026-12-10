@@ -1,0 +1,7 @@
+e0193ed3bd8e052dd988c9641064957ce47fcdb8155e6887e93981945f260652 *./admin-portal/backend/.env.example
+934773545d50a3196ea94b83c5e1829e56ad1038d93fec464bd460c4f5893caf *./admin-portal/backend/package-lock.json
+65d1d6dd86ee9222df2db2e24cf2ff707f83647af4c271d303b7399d41e819d0 *./admin-portal/backend/package.json
+09f616ce59cb77c526046f58ba1c2f97b28565d83c27e93c3dbfc1c039facd73 *./admin-portal/backend/src/config/redis.js
+c6f0623e37f7b14dc110767cebfbbb407eb054679361a7afee91da7ef8ee98ac *./admin-portal/backend/src/config/security.js
+5fee7e263a9da000c5be11d2e436d6d834f473d76275695cb440b256d3ff4057 *./admin-portal/backend/src/modules/auth/auth.service.js
+98a3f5eef2a072bd7d23b6677b646e95d123d92ae9a657f13dd80805bf4229e4 *./admin-portal/backend/src/modules/auth/emailOtp.routes.js

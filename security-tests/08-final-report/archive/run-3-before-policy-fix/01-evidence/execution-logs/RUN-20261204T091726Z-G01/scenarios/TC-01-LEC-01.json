@@ -1,0 +1,19 @@
+{
+  "http_status": 401,
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "authorization": "[REDACTED]"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Authentication required."
+    }
+  },
+  "checks": [
+    "status === 401",
+    "message === \"Authentication required.\""
+  ]
+}

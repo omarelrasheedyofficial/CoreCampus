@@ -1,0 +1,990 @@
+{
+  "run_id": "RUN-20261204T203040Z-G06",
+  "group": "06",
+  "group_name": "06-browser-network-security",
+  "started": "2026-12-04T20:30:40.821Z",
+  "finished": "2026-12-04T20:31:24.170Z",
+  "runner_notes": [
+    "Targeted retest (--only TC-48-ADM-02,TC-48-STU-02,TC-48-LEC-02,TC-48-LAB-02,TC-46-ADM-UI-01,TC-47-ADM-02,TC-48-ADM-UI-01,TC-46-STU-UI-01,TC-47-STU-02,TC-48-STU-UI-01,TC-45-STU-UI-01,TC-46-LEC-UI-01,TC-47-LEC-02,TC-48-LEC-UI-01,TC-45-LEC-UI-01,TC-46-LAB-UI-01,TC-47-LAB-02,TC-48-LAB-UI-01,TC-45-LAB-UI-01); other scenarios were not executed in this run and keep their earlier results and run IDs.",
+    "playwright exited 1."
+  ],
+  "summary": {
+    "PASS": 9,
+    "FAIL": 1,
+    "BLOCKED": 0,
+    "SKIPPED": 14,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-48": {
+      "subtests": 8,
+      "PASS": 4,
+      "FAIL": 1,
+      "BLOCKED": 0,
+      "SKIPPED": 3,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "FAIL"
+    },
+    "TC-47": {
+      "subtests": 4,
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 4,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "SKIPPED"
+    },
+    "TC-46": {
+      "subtests": 4,
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 4,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "SKIPPED"
+    },
+    "TC-45": {
+      "subtests": 3,
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 3,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "SKIPPED"
+    }
+  },
+  "cleanup": {
+    "phoneNumbersRestored": 0,
+    "g06SemestersRemoved": 0,
+    "auditRowsDeleted": 0,
+    "leftoversAfterCleanup": {
+      "sem": 0
+    },
+    "seededFixturesAfterCleanup": {
+      "seededusers": 11,
+      "seededcourses": 5,
+      "enrollments": 14,
+      "semesters": 2
+    },
+    "lecturerSignIn": {
+      "LECTURER": 200
+    }
+  },
+  "egress": {
+    "allowedHosts": [
+      "shared-supabase-pooler-host (test project DB user)",
+      "test-project-api-host"
+    ],
+    "blockedAttempts": 0
+  },
+  "records": [
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-01",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "Preflight: identity and safety: backends and browser use only the isolated test project and loopback; production .env files are never loaded; no production request is sent",
+      "actual": "Isolation verified: backends and browser use only the allowlisted test project and loopback; portal .env files (production values) are never loaded; no production request is sent by this group unless production-origins.json is supplied (it is absent: production scenarios stay BLOCKED).",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "guardApi": "ALLOWLISTED",
+        "productionOriginsFile": false
+      }
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-02",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "Preflight: security-relevant source map of the four portals (CORS, helmet/CSP, cache, error handler, authentication transport, cookie use, frontend token handling) derived from source and recorded with file hashes",
+      "actual": "Source map derived from the code of all four portals: cors(origin: CLIENT_URL || false) without credentials, helmet with an enforcing CSP (identical security.js in all four), Cache-Control: no-store on /api, generic 500 handler, bearer-token authentication from the Authorization header, no cookie handling in any backend or frontend (scanner positive control passed), no HTTP-to-HTTPS redirect code (delegated to the Railway edge). Saved to evidence/source-map.json.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "sameSecurity": true,
+        "noCookies": true,
+        "scannerWorks": true,
+        "sample": {
+          "cors": "app.use(cors({ origin: env.clientUrl || false }));",
+          "corsCredentials": false,
+          "helmetUsed": true,
+          "cspDirectives": [
+            "defaultSrc: [\"'self'\"]",
+            "scriptSrc: [\"'self'\"]",
+            "styleSrc: [\"'self'\"]",
+            "imgSrc: [\"'self'\", 'data:']",
+            "fontSrc: [\"'self'\"]",
+            "connectSrc: [\"'self'\", env.supabaseUrl]",
+            "objectSrc: [\"'none'\"]",
+            "frameAncestors: [\"'none'\"]",
+            "baseUri: [\"'self'\"]",
+            "formAction: [\"'self'\"]"
+          ],
+          "helmetHsts": "helmet default",
+          "trustProxy": "app.set('trust proxy', 1)",
+          "apiNoStore": true,
+          "xPoweredByDisabled": true,
+          "errorHandlerGeneric500": true,
+          "authHeader": true,
+          "cookiesInBackend": [],
+          "cookiesInFrontend": [],
+          "spaFallbackServesDist": true,
+          "httpsRedirectCode": false
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-03",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "Preflight: test builds of the four frontends (test-only Supabase URL/key baked, no production endpoint) are produced outside the project dist folders",
+      "actual": "Test builds of the four frontends were produced in .runtime (project dist folders untouched): each bakes only the test Supabase endpoint and contains no production endpoint.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "ADM": {
+          "files": 4,
+          "bytes": 566987,
+          "containsTestSupabaseHost": true,
+          "containsProductionSupabaseHost": false,
+          "inlineScriptInHtml": false
+        },
+        "STU": {
+          "files": 4,
+          "bytes": 551736,
+          "containsTestSupabaseHost": true,
+          "containsProductionSupabaseHost": false,
+          "inlineScriptInHtml": false
+        },
+        "LEC": {
+          "files": 4,
+          "bytes": 554386,
+          "containsTestSupabaseHost": true,
+          "containsProductionSupabaseHost": false,
+          "inlineScriptInHtml": false
+        },
+        "LAB": {
+          "files": 4,
+          "bytes": 554271,
+          "containsTestSupabaseHost": true,
+          "containsProductionSupabaseHost": false,
+          "inlineScriptInHtml": false
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-04",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "Preflight: the four real backends start in NODE_ENV=production against the test project, health checks answer, synthetic accounts sign in",
+      "actual": "The four real backends start in NODE_ENV=production against the test project (health 200) and the synthetic Admin, Student, Lecturer and Lab Teacher accounts sign in.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "ADM": {
+          "health": 200,
+          "signIn": 200,
+          "nodeEnv": "production"
+        },
+        "STU": {
+          "health": 200,
+          "signIn": 200,
+          "nodeEnv": "production"
+        },
+        "LEC": {
+          "health": 200,
+          "signIn": 200,
+          "nodeEnv": "production"
+        },
+        "LAB": {
+          "health": 200,
+          "signIn": 200,
+          "nodeEnv": "production"
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-05",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "Preflight: approved group gate (06), egress guard and cleanup scope",
+      "actual": "Approved group gate satisfied (06 is in approved-groups.json); tests run under the egress guard; cleanup restores synthetic changes and removes audit rows written during the run.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "approved": true
+      }
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-48",
+      "scenario_id": "TC-48-ADM-02",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "/ and /assets/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[06-browser-network-security/tests/http.test.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Admin] Static and HTML responses: the SPA shell and assets contain no user data and use revalidation (max-age 0 / ETag); no long-lived public caching of the HTML; recorded separately from the sensitive API responses",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "paths": [
+          "/",
+          "/login",
+          "first JS asset"
+        ]
+      },
+      "response": {
+        "rows": [
+          {
+            "path": "/",
+            "status": 200,
+            "cacheControl": "public, max-age=0",
+            "etag": true,
+            "setCookie": 0,
+            "personalDataInBody": []
+          },
+          {
+            "path": "/login",
+            "status": 200,
+            "cacheControl": "public, max-age=0",
+            "etag": true,
+            "setCookie": 0,
+            "personalDataInBody": []
+          },
+          {
+            "path": "/assets/index-<hash>.js",
+            "status": 200,
+            "cacheControl": "public, max-age=0",
+            "etag": true,
+            "setCookie": 0,
+            "personalDataInBody": []
+          }
+        ],
+        "problems": []
+      },
+      "observations": "Assets are served with express.static defaults (max-age 0 + ETag): safe, only less efficient than hashed immutable caching; not a security finding.",
+      "assertions": [
+        "the HTML shell is not cached for a period (max-age 0, revalidated with an ETag) and contains no user-specific data, token or cookie",
+        "static assets are public build output; their cache policy is assessed separately from sensitive API responses and is not required to be no-store"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-48",
+      "scenario_id": "TC-48-STU-02",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "/ and /assets/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[06-browser-network-security/tests/http.test.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Student] Static and HTML responses: the SPA shell and assets contain no user data and use revalidation (max-age 0 / ETag); no long-lived public caching of the HTML; recorded separately from the sensitive API responses",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "paths": [
+          "/",
+          "/login",
+          "first JS asset"
+        ]
+      },
+      "response": {
+        "rows": [
+          {
+            "path": "/",
+            "status": 200,
+            "cacheControl": "public, max-age=0",
+            "etag": true,
+            "setCookie": 0,
+            "personalDataInBody": []
+          },
+          {
+            "path": "/login",
+            "status": 200,
+            "cacheControl": "public, max-age=0",
+            "etag": true,
+            "setCookie": 0,
+            "personalDataInBody": []
+          },
+          {
+            "path": "/assets/index---<hash>.js",
+            "status": 200,
+            "cacheControl": "public, max-age=0",
+            "etag": true,
+            "setCookie": 0,
+            "personalDataInBody": []
+          }
+        ],
+        "problems": []
+      },
+      "observations": "Assets are served with express.static defaults (max-age 0 + ETag): safe, only less efficient than hashed immutable caching; not a security finding.",
+      "assertions": [
+        "the HTML shell is not cached for a period (max-age 0, revalidated with an ETag) and contains no user-specific data, token or cookie",
+        "static assets are public build output; their cache policy is assessed separately from sensitive API responses and is not required to be no-store"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-48",
+      "scenario_id": "TC-48-LEC-02",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "/ and /assets/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[06-browser-network-security/tests/http.test.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Lecturer] Static and HTML responses: the SPA shell and assets contain no user data and use revalidation (max-age 0 / ETag); no long-lived public caching of the HTML; recorded separately from the sensitive API responses",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "paths": [
+          "/",
+          "/login",
+          "first JS asset"
+        ]
+      },
+      "response": {
+        "rows": [
+          {
+            "path": "/",
+            "status": 200,
+            "cacheControl": "public, max-age=0",
+            "etag": true,
+            "setCookie": 0,
+            "personalDataInBody": []
+          },
+          {
+            "path": "/login",
+            "status": 200,
+            "cacheControl": "public, max-age=0",
+            "etag": true,
+            "setCookie": 0,
+            "personalDataInBody": []
+          },
+          {
+            "path": "/assets/index-<hash>.js",
+            "status": 200,
+            "cacheControl": "public, max-age=0",
+            "etag": true,
+            "setCookie": 0,
+            "personalDataInBody": []
+          }
+        ],
+        "problems": []
+      },
+      "observations": "Assets are served with express.static defaults (max-age 0 + ETag): safe, only less efficient than hashed immutable caching; not a security finding.",
+      "assertions": [
+        "the HTML shell is not cached for a period (max-age 0, revalidated with an ETag) and contains no user-specific data, token or cookie",
+        "static assets are public build output; their cache policy is assessed separately from sensitive API responses and is not required to be no-store"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-48",
+      "scenario_id": "TC-48-LAB-02",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "/ and /assets/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[06-browser-network-security/tests/http.test.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Lab Teacher] Static and HTML responses: the SPA shell and assets contain no user data and use revalidation (max-age 0 / ETag); no long-lived public caching of the HTML; recorded separately from the sensitive API responses",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "paths": [
+          "/",
+          "/login",
+          "first JS asset"
+        ]
+      },
+      "response": {
+        "rows": [
+          {
+            "path": "/",
+            "status": 200,
+            "cacheControl": "public, max-age=0",
+            "etag": true,
+            "setCookie": 0,
+            "personalDataInBody": []
+          },
+          {
+            "path": "/login",
+            "status": 200,
+            "cacheControl": "public, max-age=0",
+            "etag": true,
+            "setCookie": 0,
+            "personalDataInBody": []
+          },
+          {
+            "path": "/assets/index-<hash>.js",
+            "status": 200,
+            "cacheControl": "public, max-age=0",
+            "etag": true,
+            "setCookie": 0,
+            "personalDataInBody": []
+          }
+        ],
+        "problems": []
+      },
+      "observations": "Assets are served with express.static defaults (max-age 0 + ETag): safe, only less efficient than hashed immutable caching; not a security finding.",
+      "assertions": [
+        "the HTML shell is not cached for a period (max-age 0, revalidated with an ETag) and contains no user-specific data, token or cookie",
+        "static assets are public build output; their cache policy is assessed separately from sensitive API responses and is not required to be no-store"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-48",
+      "scenario_id": "TC-48-ADM-UI-01",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Admin] Browser HTTP cache: after an authenticated API read (and after logout) the browser holds no stored copy of the response (cache: only-if-cached finds nothing)",
+      "actual": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "playwright",
+      "request": {
+        "paths": [
+          "/api/profile",
+          "/api/auth/me",
+          "/api/users"
+        ]
+      },
+      "response": {
+        "controlProbe": {
+          "cacheable": 200,
+          "noStore": "miss"
+        },
+        "rows": [
+          {
+            "path": "/api/profile",
+            "status": 200,
+            "bytes": 146,
+            "cacheControl": "no-store",
+            "afterRead": "miss",
+            "afterReadWithAuth": "miss"
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200,
+            "bytes": 170,
+            "cacheControl": "no-store",
+            "afterRead": "miss",
+            "afterReadWithAuth": "miss"
+          },
+          {
+            "path": "/api/users",
+            "status": 200,
+            "bytes": 3243,
+            "cacheControl": "no-store",
+            "afterRead": "miss",
+            "afterReadWithAuth": "miss"
+          }
+        ],
+        "entries": [
+          {
+            "name": "/api/profile",
+            "transferSize": 446
+          },
+          {
+            "name": "/api/profile",
+            "transferSize": 0
+          },
+          {
+            "name": "/api/profile",
+            "transferSize": 0
+          },
+          {
+            "name": "/api/auth/me",
+            "transferSize": 470
+          },
+          {
+            "name": "/api/auth/me",
+            "transferSize": 0
+          },
+          {
+            "name": "/api/auth/me",
+            "transferSize": 0
+          },
+          {
+            "name": "/api/users",
+            "transferSize": 3543
+          },
+          {
+            "name": "/api/users",
+            "transferSize": 0
+          },
+          {
+            "name": "/api/users",
+            "transferSize": 0
+          }
+        ],
+        "afterLogout": [
+          {
+            "path": "/api/profile",
+            "probe": "miss"
+          },
+          {
+            "path": "/api/auth/me",
+            "probe": "miss"
+          },
+          {
+            "path": "/api/users",
+            "probe": "miss"
+          }
+        ]
+      },
+      "assertions": [
+        "technique validated: a max-age response is found by cache: only-if-cached, a no-store response is not (control)",
+        "after authenticated reads of the personal / academic / administrative endpoints the browser cache holds no copy (with and without the Authorization header)",
+        "after the session is removed no stored copy is found either",
+        "the resource timing shows the API responses were transferred over the network (transferSize > 0)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-47",
+      "scenario_id": "TC-47-ADM-02",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "POST",
+      "endpoint": "/api/semesters",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Admin] Cross-site mutation attempts from an attacker origin (non-simple fetch with credentials, form POST) against POST /api/semesters change nothing; the same mutation with the bearer token succeeds (positive control); the session lives in localStorage and no cookie exists",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-46",
+      "scenario_id": "TC-46-ADM-UI-01",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Admin] Clickjacking in a real browser: a harmless page on an untrusted origin cannot frame the portal login page (control: the same page frames a neutral page)",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-45",
+      "scenario_id": "TC-45-STU-UI-01",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Student] CSP in a real browser: the portal renders and signs in with zero CSP violations; injected inline script, inline handler, eval, inline style, external script and external frame are blocked and reported",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-48",
+      "scenario_id": "TC-48-STU-UI-01",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Student] Browser HTTP cache: after an authenticated API read (and after logout) the browser holds no stored copy of the response (cache: only-if-cached finds nothing)",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-47",
+      "scenario_id": "TC-47-STU-02",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "PATCH",
+      "endpoint": "/api/profile",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Student] Cross-site mutation attempts from an attacker origin (non-simple fetch with credentials, form POST) against PATCH /api/profile change nothing; the same mutation with the bearer token succeeds (positive control); the session lives in localStorage and no cookie exists",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-46",
+      "scenario_id": "TC-46-STU-UI-01",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Student] Clickjacking in a real browser: a harmless page on an untrusted origin cannot frame the portal login page (control: the same page frames a neutral page)",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-45",
+      "scenario_id": "TC-45-LEC-UI-01",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Lecturer] CSP in a real browser: the portal renders and signs in with zero CSP violations; injected inline script, inline handler, eval, inline style, external script and external frame are blocked and reported",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-48",
+      "scenario_id": "TC-48-LEC-UI-01",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Lecturer] Browser HTTP cache: after an authenticated API read (and after logout) the browser holds no stored copy of the response (cache: only-if-cached finds nothing)",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-47",
+      "scenario_id": "TC-47-LEC-02",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "PATCH",
+      "endpoint": "/api/profile",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Lecturer] Cross-site mutation attempts from an attacker origin (non-simple fetch with credentials, form POST) against PATCH /api/profile change nothing; the same mutation with the bearer token succeeds (positive control); the session lives in localStorage and no cookie exists",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-46",
+      "scenario_id": "TC-46-LEC-UI-01",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Lecturer] Clickjacking in a real browser: a harmless page on an untrusted origin cannot frame the portal login page (control: the same page frames a neutral page)",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-45",
+      "scenario_id": "TC-45-LAB-UI-01",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Lab Teacher] CSP in a real browser: the portal renders and signs in with zero CSP violations; injected inline script, inline handler, eval, inline style, external script and external frame are blocked and reported",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-48",
+      "scenario_id": "TC-48-LAB-UI-01",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Lab Teacher] Browser HTTP cache: after an authenticated API read (and after logout) the browser holds no stored copy of the response (cache: only-if-cached finds nothing)",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-47",
+      "scenario_id": "TC-47-LAB-02",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "PATCH",
+      "endpoint": "/api/profile",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Lab Teacher] Cross-site mutation attempts from an attacker origin (non-simple fetch with credentials, form POST) against PATCH /api/profile change nothing; the same mutation with the bearer token succeeds (positive control); the session lives in localStorage and no cookie exists",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    },
+    {
+      "run_id": "RUN-20261204T203040Z-G06",
+      "category_id": "TC-46",
+      "scenario_id": "TC-46-LAB-UI-01",
+      "timestamp": "2026-12-04T20:30:40.821Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "isolated test: Chromium (Playwright) + real backend headers + test build of the frontend",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[06-browser-network-security/tests/browser.pw.spec.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203040Z-G06",
+      "expected": "[Lab Teacher] Clickjacking in a real browser: a harmless page on an untrusted origin cannot frame the portal login page (control: the same page frames a neutral page)",
+      "actual": "no assertion executed",
+      "assertion_result": "SKIPPED",
+      "outcome": "SKIPPED",
+      "runner": "playwright"
+    }
+  ]
+}

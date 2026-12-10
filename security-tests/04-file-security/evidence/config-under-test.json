@@ -1,0 +1,46 @@
+{
+  "recordedAt": "2026-12-06T03:51:19.764Z",
+  "node": "v22.19.0",
+  "uploadRoutes": {
+    "ADM": {
+      "routes": [],
+      "hasMulter": false,
+      "middlewareSha": null,
+      "storageHelperSha": "0fa756266e7781bc"
+    },
+    "LEC": {
+      "routes": [
+        "POST /lecture-sections/:sectionId/materials"
+      ],
+      "hasMulter": true,
+      "middlewareSha": "57669e61277503d2",
+      "storageHelperSha": "0fa756266e7781bc"
+    },
+    "LAB": {
+      "routes": [
+        "POST /lab-sections/:sectionId/materials"
+      ],
+      "hasMulter": true,
+      "middlewareSha": "57669e61277503d2",
+      "storageHelperSha": "0fa756266e7781bc"
+    },
+    "STU": {
+      "routes": [
+        "PUT /assignments/:assignmentId/submission"
+      ],
+      "hasMulter": true,
+      "middlewareSha": "57669e61277503d2",
+      "storageHelperSha": "0fa756266e7781bc"
+    }
+  },
+  "derived": {
+    "validation": "extension .pdf (case-insensitive, on the cleaned basename) AND declared MIME exactly application/pdf AND first 5 bytes %PDF- (signature only; no PDF structure parsing); empty file refused",
+    "applicationLimit": "maxUploadBytes: (Number(process.env.MAX_UPLOAD_MB) || 10) * 1024 * 1024,",
+    "multerLimits": "limits: { fileSize: env.maxUploadBytes, files: 1, fields: 5, fieldSize: 10 * 1024 },",
+    "uploadLimiter": "uploadLimiter = limiter('upload', 40, 'Too many uploads. Please wait a few minutes and try again.', { closed: true });",
+    "limiterWindowMs": "WINDOW_MS = 15 * 60 * 1000;",
+    "storageKeys": "materials: lecture-sections|lab-sections/<sectionId>/<uuid>.pdf; submissions: assignment-<id>/student-<id>/<uuid>.pdf (server-generated; the client filename is stored only as original_filename after cleanFilename)",
+    "upsert": "upload(..., { upsert: false })",
+    "downloadDelivery": "backend streams bytes after the application authorization check; Content-Disposition attachment, nosniff, no-store; no signed URLs"
+  }
+}

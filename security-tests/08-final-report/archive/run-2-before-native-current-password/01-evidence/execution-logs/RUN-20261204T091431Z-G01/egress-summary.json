@@ -1,0 +1,7 @@
+{
+  "allowedHosts": [
+    "aws-0-eu-west-1.pooler.supabase.com",
+    "test-project-api-host"
+  ],
+  "blockedAttempts": 0
+}

@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "N/A (function call)",
+    "target": "student-portal/src/api/password.api.js passwordProblem()"
+  },
+  "response": {
+    "parityDiffs": [],
+    "formInputsWithMaxLength72": 3,
+    "sourceMentionsPolicyText": true
+  },
+  "checks": [
+    "frontend and backend agree on every non-type case",
+    "new/confirm password inputs capped at 72"
+  ],
+  "observations": "Frontend function evaluated from source text (module imports Vite-only APIs). Rendered-form behaviour is BLOCKED (TC-09-*-04)."
+}

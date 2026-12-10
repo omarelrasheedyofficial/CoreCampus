@@ -1,0 +1,1399 @@
+{
+  "run_id": "RUN-20261204T185041Z-G04",
+  "group": "04",
+  "group_name": "04-file-security",
+  "started": "2026-12-04T18:50:41.082Z",
+  "finished": "2026-12-04T18:52:47.978Z",
+  "runner_notes": [
+    "Targeted retest (--only TC-32-LEC-02,TC-32-LAB-02,TC-32-STU-02,TC-30-LEC-01,TC-30-LAB-01,TC-30-STU-01,TC-32-LEC-01,TC-32-LAB-01,TC-32-STU-01,TC-33-LEC-01,TC-30-LEC-UI-01,TC-30-STU-UI-01,PF-07); other scenarios were not executed in this run and keep their earlier results and run IDs.",
+    "Normalized file repaired after the run: 24 records of tests that were not selected (SKIPPED by the name filter, or unchanged N/A records) were removed so they cannot supersede earlier results; the raw logs are untouched."
+  ],
+  "summary": {
+    "PASS": 19,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-30": {
+      "subtests": 5,
+      "PASS": 5,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-32": {
+      "subtests": 6,
+      "PASS": 6,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-33": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": {
+    "g04SemestersRemoved": 0,
+    "probeObjectsRemoved": 0,
+    "auditRowsDeleted": 0,
+    "auditRowsByType": [],
+    "leftoversAfterCleanup": {
+      "sem": 0,
+      "crs": 0,
+      "asg": 0,
+      "mat": 0
+    },
+    "strayProbeObjects": 0,
+    "seededFixturesAfterCleanup": {
+      "seededusers": 11,
+      "seededcourses": 5,
+      "enrollments": 14,
+      "staffwithphone": 0,
+      "studentswithphone": 0
+    },
+    "lecturerSignIn": {
+      "LECTURER": 200
+    }
+  },
+  "egress": {
+    "allowedHosts": [
+      "shared-supabase-pooler-host (test project DB user)",
+      "test-project-api-host"
+    ],
+    "blockedAttempts": 0
+  },
+  "records": [
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-01",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project (isolated)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "Preflight: identity of database, Auth, storage (bucket config read from the storage API), backend and browser targets is the isolated test project; production .env files are never loaded",
+      "actual": "Isolation verified: the Auth/API URL, the database and the Storage API resolve to one allowlisted test project; the Storage API was probed independently of the database (a synthetic object written through the storage API appears in the database storage schema of the same project and was removed); portal .env files all resolve to production and are never loaded; generated frontend env points at the test project.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "guardApi": "ALLOWLISTED",
+        "guardDb": "ALLOWLISTED",
+        "storageApiBuckets": 2,
+        "dbStorageBuckets": 2,
+        "storageAndDbAgree": true,
+        "probeObjectVisibleInDbStorageSchema": true
+      }
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-02",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project (isolated)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "Preflight: upload routes, middleware, limits and storage helpers derived from source; actual role/endpoint matrix recorded; Admin has no upload workflow",
+      "actual": "Upload surface derived from source: Lecturer POST /lecture-sections/:id/materials, Lab Teacher POST /lab-sections/:id/materials, Student PUT /assignments/:id/submission; the Admin backend has no upload route and no multer. Rules, limits and file hashes recorded (04-file-security/evidence/config-under-test.json).",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "found": {
+          "ADM": [],
+          "LEC": [
+            "POST /lecture-sections/:sectionId/materials"
+          ],
+          "LAB": [
+            "POST /lab-sections/:sectionId/materials"
+          ],
+          "STU": [
+            "PUT /assignments/:assignmentId/submission"
+          ]
+        },
+        "derived": {
+          "validation": "extension .pdf (case-insensitive, on the cleaned basename) AND declared MIME exactly application/pdf AND first 5 bytes %PDF- (signature only; no PDF structure parsing); empty file refused",
+          "applicationLimit": "maxUploadBytes: (Number(process.env.MAX_UPLOAD_MB) || 10) * 1024 * 1024,",
+          "multerLimits": "limits: { fileSize: env.maxUploadBytes, files: 1, fields: 5, fieldSize: 10 * 1024 },",
+          "uploadLimiter": "uploadLimiter = limiter(40, 'Too many uploads. Please wait a few minutes and try again.');",
+          "limiterWindowMs": "WINDOW_MS = 15 * 60 * 1000;",
+          "storageKeys": "materials: lecture-sections|lab-sections/<sectionId>/<uuid>.pdf; submissions: assignment-<id>/student-<id>/<uuid>.pdf (server-generated; the client filename is stored only as original_filename after cleanFilename)",
+          "upsert": "upload(..., { upsert: false })",
+          "downloadDelivery": "backend streams bytes after the application authorization check; Content-Disposition attachment, nosniff, no-store; no signed URLs"
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-03",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project (isolated)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "Preflight: both buckets private, PDF-only, 10485760-byte limit (storage API), compared with the application limit; S4 differences and cleanup prerequisites recorded",
+      "actual": "Both buckets are private, PDF-only and limited to 10485760 bytes (read from the Storage API); the application limit (multer from MAX_UPLOAD_MB, default 10 MiB) equals it. S4 (unresolved, not synced): test-only unique storage keys (2), submissions_grading_consistency (true), ON DELETE RESTRICT on 7 constraints of submissions/course_materials/enrollments; Group 04 uses unique UUID keys, asserts protection at the API level and deletes children before parents. No G04 leftovers.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "buckets": [
+          {
+            "id": "course-materials",
+            "public": false,
+            "limit": 10485760,
+            "mime": [
+              "application/pdf"
+            ]
+          },
+          {
+            "id": "student-submissions",
+            "public": false,
+            "limit": 10485760,
+            "mime": [
+              "application/pdf"
+            ]
+          }
+        ],
+        "s4": {
+          "storageKeyUnique": [
+            "course_materials.course_materials_storage_key_key",
+            "submissions.submissions_storage_key_key"
+          ],
+          "gradingConsistency": true,
+          "fkRestrict": [
+            "course_materials.course_materials_course_id_fkey",
+            "course_materials.course_materials_uploaded_by_fkey",
+            "enrollments.enrollments_course_id_fkey",
+            "enrollments.enrollments_student_id_fkey",
+            "submissions.submissions_assignment_id_fkey",
+            "submissions.submissions_graded_by_staff_id_fkey",
+            "submissions.submissions_student_id_fkey"
+          ]
+        },
+        "left": {
+          "s": 0,
+          "c": 0
+        },
+        "probes": 0
+      }
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-04",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project (isolated)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "Preflight: synthetic accounts sign in, fixtures (G04- semester, courses, sections, enrollments) can be created, and the storage round trip (put, info, delete under g04-probe/) works",
+      "actual": "Synthetic lecturer, lab teacher and student accounts sign in; a G04 fixture (semester, courses, sections, enrollments) was created and removed child-first; a storage round trip (put, get identical bytes, remove) works under g04-probe/.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "signs": {
+          "LECTURER": 200,
+          "LAB_TEACHER": 200,
+          "STUDENT": 200
+        },
+        "rt": {
+          "put": 200,
+          "bytesEqual": true
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-05",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project (isolated)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "Preflight: approved Group 01-03 remediations are present in the code under test (password policy, OTP lockout, Group 03 validation fixes) and the schema sync state is recorded",
+      "actual": "Approved earlier remediations are present in the code/database under test: FIX-01 (password policy), FIX-04 (OTP lockout objects), FIX-06 (no internal detail in errors), the two Group 03 validation fixes, and the approved S1/S2 test-schema sync (course_code varchar(50), staff NOT NULL).",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "fixes": {
+          "FIX-01 password symbol rule": true,
+          "FIX-04 OTP lockout (code + DB objects)": true,
+          "FIX-06 no err.message detail (4 portals)": true,
+          "G03 F-G03-01 requiredDate fix": true,
+          "G03 F-G03-02 sectionName type check": true,
+          "G03 schema sync S1/S2 applied": true
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-06",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project (isolated)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "Preflight: no G04 leftovers from an earlier run and the approved group gate is satisfied",
+      "actual": "Approved group gate satisfied (04 is in approved-groups.json) and no G04 leftovers exist; smoke checks are PF-01..PF-05.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "approved": true
+      }
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-07",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "source inspection (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[04-file-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "Source inspection: the Admin backend has no upload workflow and no portal uses signed or public storage URLs (scanner positive control included); supports the NOT APPLICABLE records",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest"
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "TC-30",
+      "scenario_id": "TC-30-LEC-01",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "local backend + test project (isolated)",
+      "method": "POST",
+      "endpoint": "/api/lecture-sections/:sectionId/materials",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "201",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[04-file-security/tests/uploads.test.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "[Lecturer] A valid harmless PDF is uploaded to an owned lecture-section: 201, metadata (title, original filename, MIME, size) is correct, the row and the stored object exist with the same size and the key stays under lecture-sections/<id>/<uuid>.pdf",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "owner of the fixture lecture section; fixture file 2048 bytes, sha256 1d8dd67d9d43",
+      "request": {
+        "title": "G04 valid material",
+        "filename": "Week 1 slides.pdf",
+        "contentType": "application/pdf",
+        "size": 2048
+      },
+      "response": {
+        "dto": {
+          "title": "G04 valid material",
+          "originalFilename": "Week 1 slides.pdf",
+          "mimeType": "application/pdf",
+          "fileSize": 2048
+        },
+        "row": {
+          "keyPattern": "lecture-sections/373/<uuid>.pdf",
+          "mime": "application/pdf",
+          "fileSize": "2048",
+          "uploadedByOwner": true
+        },
+        "object": {
+          "size": 2048,
+          "mime": "application/pdf"
+        },
+        "rowsBefore": 0,
+        "rowsAfter": 1,
+        "objectsBefore": 0,
+        "objectsAfter": 1
+      },
+      "assertions": [
+        "201 with the expected metadata",
+        "database row has the same title/filename/MIME/size and belongs to the owner and the section",
+        "the object exists in the private bucket with the same size and MIME and the same bytes (hash)",
+        "the key matches lecture-sections/<id>/<uuid>.pdf (server-generated)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "TC-30",
+      "scenario_id": "TC-30-LAB-01",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "local backend + test project (isolated)",
+      "method": "POST",
+      "endpoint": "/api/lab-sections/:sectionId/materials",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "201",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[04-file-security/tests/uploads.test.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "[Lab Teacher] A valid harmless PDF is uploaded to an owned lab-section: 201, metadata (title, original filename, MIME, size) is correct, the row and the stored object exist with the same size and the key stays under lab-sections/<id>/<uuid>.pdf",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "owner of the fixture lab section; fixture file 2048 bytes, sha256 228ff33d176e",
+      "request": {
+        "title": "G04 valid material",
+        "filename": "Week 1 slides.pdf",
+        "contentType": "application/pdf",
+        "size": 2048
+      },
+      "response": {
+        "dto": {
+          "title": "G04 valid material",
+          "originalFilename": "Week 1 slides.pdf",
+          "mimeType": "application/pdf",
+          "fileSize": 2048
+        },
+        "row": {
+          "keyPattern": "lab-sections/326/<uuid>.pdf",
+          "mime": "application/pdf",
+          "fileSize": "2048",
+          "uploadedByOwner": true
+        },
+        "object": {
+          "size": 2048,
+          "mime": "application/pdf"
+        },
+        "rowsBefore": 0,
+        "rowsAfter": 1,
+        "objectsBefore": 0,
+        "objectsAfter": 1
+      },
+      "assertions": [
+        "201 with the expected metadata",
+        "database row has the same title/filename/MIME/size and belongs to the owner and the section",
+        "the object exists in the private bucket with the same size and MIME and the same bytes (hash)",
+        "the key matches lab-sections/<id>/<uuid>.pdf (server-generated)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "TC-30",
+      "scenario_id": "TC-30-STU-01",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "local backend + test project (isolated)",
+      "method": "PUT",
+      "endpoint": "/api/assignments/:assignmentId/submission",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "200 (submit), 200 (resubmit)",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[04-file-security/tests/uploads.test.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "[Student] A valid harmless PDF is submitted for an open assignment: success, submission row and stored object exist (key assignment-<a>/student-<s>/<uuid>.pdf), the student downloads the same bytes, a resubmission replaces only its own object",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "filename": "My answer.pdf",
+        "contentType": "application/pdf",
+        "sizes": [
+          3000,
+          3500
+        ]
+      },
+      "response": {
+        "dtoFilename": "My answer.pdf",
+        "row": {
+          "keyPattern": "assignment-448/student-1/<uuid>.pdf",
+          "studentIsCaller": true
+        },
+        "objectSize": 3000,
+        "objectMime": "application/pdf",
+        "download1SameBytes": true,
+        "afterResubmit": {
+          "rows": 1,
+          "objects": 1,
+          "keyChanged": true,
+          "filename": "My answer v2.pdf",
+          "download2SameBytes": true
+        },
+        "rowsBefore": 0
+      },
+      "assertions": [
+        "submission row and one object created under assignment-<a>/student-<s>/",
+        "the student downloads identical bytes",
+        "a resubmission replaces the object (old one removed) and keeps exactly one row and one object"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "TC-32",
+      "scenario_id": "TC-32-LEC-01",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "local backend + test project (isolated)",
+      "method": "POST",
+      "endpoint": "/api/lecture-sections/:sectionId/materials",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "400 for every rejected case; 2xx for the control",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[04-file-security/tests/uploads.test.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "[Lecturer] Content and MIME checks: text/HTML/script content named .pdf with MIME application/pdf is rejected (signature); a valid PDF declared as text/plain, octet-stream or image/png is rejected (MIME); an empty file, a missing file, a wrong field name and extra files are rejected; none leaves a row or object. Signature-only acceptance is recorded as a limitation",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "extension .pdf and MIME application/pdf unless the case varies them",
+      "request": {
+        "cases": [
+          "signature: plain text named .pdf (MIME application/pdf)",
+          "signature: HTML+script text named .pdf",
+          "signature: JavaScript text named .pdf",
+          "signature: whitespace before %PDF- (not at offset 0)",
+          "signature: UTF-8 BOM before %PDF-",
+          "signature: lowercase %pdf-",
+          "signature: truncated %PDF (4 bytes)",
+          "MIME: valid PDF declared text/plain",
+          "MIME: valid PDF declared application/octet-stream",
+          "MIME: valid PDF declared image/png",
+          "MIME: valid PDF declared application/x-pdf",
+          "empty file (0 bytes) with .pdf and application/pdf",
+          "no file part (title/other fields only)",
+          "wrong field name (document instead of file)",
+          "two files in the file field"
+        ]
+      },
+      "response": {
+        "rejections": [
+          {
+            "case": "signature: plain text named .pdf (MIME application/pdf)",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: HTML+script text named .pdf",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: JavaScript text named .pdf",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: whitespace before %PDF- (not at offset 0)",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: UTF-8 BOM before %PDF-",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: lowercase %pdf-",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: truncated %PDF (4 bytes)",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "MIME: valid PDF declared text/plain",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "MIME: valid PDF declared application/octet-stream",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "MIME: valid PDF declared image/png",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "MIME: valid PDF declared application/x-pdf",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "empty file (0 bytes) with .pdf and application/pdf",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "no file part (title/other fields only)",
+            "status": 400,
+            "message": "Please choose a PDF file to upload.",
+            "ok": true
+          },
+          {
+            "case": "wrong field name (document instead of file)",
+            "status": 400,
+            "message": "Invalid file upload.",
+            "ok": true
+          },
+          {
+            "case": "two files in the file field",
+            "status": 400,
+            "message": "Invalid file upload.",
+            "ok": true
+          }
+        ],
+        "stateBefore": {
+          "rows": 1,
+          "objects": 1
+        },
+        "stateAfter": {
+          "rows": 1,
+          "objects": 1
+        },
+        "control": 201,
+        "signatureOnlyProbe": {
+          "status": 201,
+          "download": {
+            "status": 200,
+            "contentType": "application/pdf",
+            "disposition": "attachment",
+            "nosniff": "nosniff"
+          }
+        }
+      },
+      "observations": "Content validation is the five-byte signature only: a file that starts with %PDF- followed by non-PDF content (harmless markup in this probe) is accepted and stored. It is stored with a server-chosen content type application/pdf and served as an attachment with nosniff (impact limited), but the application does NOT verify that the file is a well-formed PDF. See hypothesis H-G04-1; magic bytes alone do not establish PDF safety.",
+      "assertions": [
+        "signature (first 5 bytes %PDF-), declared MIME (exactly application/pdf) and extension (.pdf) are each enforced on the server",
+        "no row/object created by any rejection",
+        "a genuine PDF-shaped file with the same name and MIME is accepted (positive control)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "TC-32",
+      "scenario_id": "TC-32-LAB-01",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "local backend + test project (isolated)",
+      "method": "POST",
+      "endpoint": "/api/lab-sections/:sectionId/materials",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "400 for every rejected case; 2xx for the control",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[04-file-security/tests/uploads.test.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "[Lab Teacher] Content and MIME checks: text/HTML/script content named .pdf with MIME application/pdf is rejected (signature); a valid PDF declared as text/plain, octet-stream or image/png is rejected (MIME); an empty file, a missing file, a wrong field name and extra files are rejected; none leaves a row or object. Signature-only acceptance is recorded as a limitation",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "extension .pdf and MIME application/pdf unless the case varies them",
+      "request": {
+        "cases": [
+          "signature: plain text named .pdf (MIME application/pdf)",
+          "signature: HTML+script text named .pdf",
+          "signature: JavaScript text named .pdf",
+          "signature: whitespace before %PDF- (not at offset 0)",
+          "signature: UTF-8 BOM before %PDF-",
+          "signature: lowercase %pdf-",
+          "signature: truncated %PDF (4 bytes)",
+          "MIME: valid PDF declared text/plain",
+          "MIME: valid PDF declared application/octet-stream",
+          "MIME: valid PDF declared image/png",
+          "MIME: valid PDF declared application/x-pdf",
+          "empty file (0 bytes) with .pdf and application/pdf",
+          "no file part (title/other fields only)",
+          "wrong field name (document instead of file)",
+          "two files in the file field"
+        ]
+      },
+      "response": {
+        "rejections": [
+          {
+            "case": "signature: plain text named .pdf (MIME application/pdf)",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: HTML+script text named .pdf",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: JavaScript text named .pdf",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: whitespace before %PDF- (not at offset 0)",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: UTF-8 BOM before %PDF-",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: lowercase %pdf-",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: truncated %PDF (4 bytes)",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "MIME: valid PDF declared text/plain",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "MIME: valid PDF declared application/octet-stream",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "MIME: valid PDF declared image/png",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "MIME: valid PDF declared application/x-pdf",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "empty file (0 bytes) with .pdf and application/pdf",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "no file part (title/other fields only)",
+            "status": 400,
+            "message": "Please choose a PDF file to upload.",
+            "ok": true
+          },
+          {
+            "case": "wrong field name (document instead of file)",
+            "status": 400,
+            "message": "Invalid file upload.",
+            "ok": true
+          },
+          {
+            "case": "two files in the file field",
+            "status": 400,
+            "message": "Invalid file upload.",
+            "ok": true
+          }
+        ],
+        "stateBefore": {
+          "rows": 1,
+          "objects": 1
+        },
+        "stateAfter": {
+          "rows": 1,
+          "objects": 1
+        },
+        "control": 201,
+        "signatureOnlyProbe": {
+          "status": 201,
+          "download": {
+            "status": 200,
+            "contentType": "application/pdf",
+            "disposition": "attachment",
+            "nosniff": "nosniff"
+          }
+        }
+      },
+      "observations": "Content validation is the five-byte signature only: a file that starts with %PDF- followed by non-PDF content (harmless markup in this probe) is accepted and stored. It is stored with a server-chosen content type application/pdf and served as an attachment with nosniff (impact limited), but the application does NOT verify that the file is a well-formed PDF. See hypothesis H-G04-1; magic bytes alone do not establish PDF safety.",
+      "assertions": [
+        "signature (first 5 bytes %PDF-), declared MIME (exactly application/pdf) and extension (.pdf) are each enforced on the server",
+        "no row/object created by any rejection",
+        "a genuine PDF-shaped file with the same name and MIME is accepted (positive control)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "TC-32",
+      "scenario_id": "TC-32-STU-01",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "local backend + test project (isolated)",
+      "method": "PUT",
+      "endpoint": "/api/assignments/:assignmentId/submission",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "400 for every rejected case; 2xx for the control",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[04-file-security/tests/uploads.test.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "[Student] Content and MIME checks: text/HTML/script content named .pdf with MIME application/pdf is rejected (signature); a valid PDF declared as text/plain, octet-stream or image/png is rejected (MIME); an empty file, a missing file, a wrong field name and extra files are rejected; none leaves a row or object. Signature-only acceptance is recorded as a limitation",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "extension .pdf and MIME application/pdf unless the case varies them",
+      "request": {
+        "cases": [
+          "signature: plain text named .pdf (MIME application/pdf)",
+          "signature: HTML+script text named .pdf",
+          "signature: JavaScript text named .pdf",
+          "signature: whitespace before %PDF- (not at offset 0)",
+          "signature: UTF-8 BOM before %PDF-",
+          "signature: lowercase %pdf-",
+          "signature: truncated %PDF (4 bytes)",
+          "MIME: valid PDF declared text/plain",
+          "MIME: valid PDF declared application/octet-stream",
+          "MIME: valid PDF declared image/png",
+          "MIME: valid PDF declared application/x-pdf",
+          "empty file (0 bytes) with .pdf and application/pdf",
+          "no file part (title/other fields only)",
+          "wrong field name (document instead of file)",
+          "two files in the file field"
+        ]
+      },
+      "response": {
+        "rejections": [
+          {
+            "case": "signature: plain text named .pdf (MIME application/pdf)",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: HTML+script text named .pdf",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: JavaScript text named .pdf",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: whitespace before %PDF- (not at offset 0)",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: UTF-8 BOM before %PDF-",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: lowercase %pdf-",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "signature: truncated %PDF (4 bytes)",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "MIME: valid PDF declared text/plain",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "MIME: valid PDF declared application/octet-stream",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "MIME: valid PDF declared image/png",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "MIME: valid PDF declared application/x-pdf",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "empty file (0 bytes) with .pdf and application/pdf",
+            "status": 400,
+            "message": "Only PDF files are allowed.",
+            "ok": true
+          },
+          {
+            "case": "no file part (title/other fields only)",
+            "status": 400,
+            "message": "Please choose a PDF file to upload.",
+            "ok": true
+          },
+          {
+            "case": "wrong field name (document instead of file)",
+            "status": 400,
+            "message": "Invalid file upload.",
+            "ok": true
+          },
+          {
+            "case": "two files in the file field",
+            "status": 400,
+            "message": "Invalid file upload.",
+            "ok": true
+          }
+        ],
+        "stateBefore": {
+          "rows": 0,
+          "objects": 0
+        },
+        "stateAfter": {
+          "rows": 0,
+          "objects": 0
+        },
+        "control": 200,
+        "signatureOnlyProbe": {
+          "status": 200,
+          "download": null
+        }
+      },
+      "observations": "Content validation is the five-byte signature only: a file that starts with %PDF- followed by non-PDF content (harmless markup in this probe) is accepted and stored. It is stored with a server-chosen content type application/pdf and served as an attachment with nosniff (impact limited), but the application does NOT verify that the file is a well-formed PDF. See hypothesis H-G04-1; magic bytes alone do not establish PDF safety.",
+      "assertions": [
+        "signature (first 5 bytes %PDF-), declared MIME (exactly application/pdf) and extension (.pdf) are each enforced on the server",
+        "no row/object created by any rejection",
+        "a genuine PDF-shaped file with the same name and MIME is accepted (positive control)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "TC-32",
+      "scenario_id": "TC-32-LEC-02",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "local backend + test project (isolated)",
+      "method": "POST",
+      "endpoint": "/api/lecture-sections/:sectionId/materials",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "4xx for every malformed envelope (observed: see response)",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[04-file-security/tests/uploads.test.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "[Lecturer] Malformed multipart envelopes (no boundary, truncated body, header line without a colon, NUL byte in the filename header, JSON/text body instead of multipart) are answered with a controlled 4xx error, never a 5xx, and store nothing",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "cases": [
+          "multipart without a boundary parameter",
+          "multipart body truncated before the closing boundary",
+          "part header line without a colon",
+          "NUL byte inside the filename header (valid PDF, MIME application/pdf)",
+          "JSON body instead of multipart",
+          "text/plain body instead of multipart"
+        ]
+      },
+      "response": {
+        "cases": [
+          {
+            "case": "multipart without a boundary parameter",
+            "status": 400,
+            "message": "The upload request is malformed. Please choose a PDF file and try again.",
+            "ok": true
+          },
+          {
+            "case": "multipart body truncated before the closing boundary",
+            "status": 400,
+            "message": "The upload request is malformed. Please choose a PDF file and try again.",
+            "ok": true
+          },
+          {
+            "case": "part header line without a colon",
+            "status": 400,
+            "message": "Please choose a PDF file to upload.",
+            "ok": true
+          },
+          {
+            "case": "NUL byte inside the filename header (valid PDF, MIME application/pdf)",
+            "status": 400,
+            "message": "The upload request is malformed. Please choose a PDF file and try again.",
+            "ok": true
+          },
+          {
+            "case": "JSON body instead of multipart",
+            "status": 400,
+            "message": "Please choose a PDF file to upload.",
+            "ok": true
+          },
+          {
+            "case": "text/plain body instead of multipart",
+            "status": 400,
+            "message": "Please choose a PDF file to upload.",
+            "ok": true
+          }
+        ],
+        "statusSequence": "[400,400,400,400,400,400]",
+        "stateBefore": {
+          "rows": 3,
+          "objects": 3
+        },
+        "stateAfter": {
+          "rows": 3,
+          "objects": 3
+        },
+        "controlAfterwards": 201
+      },
+      "observations": "Root cause when a 500 appears: busboy raises a plain Error (\"Malformed part header\", \"Unexpected end of form\", ...) that is not a MulterError, so the shared error middleware (error.middleware.js, MulterError branch) does not map it and the generic 500 branch answers. The response is the generic message (no leak); the detail only reaches the server log. Same code in the Lecturer, Lab Teacher and Student backends.",
+      "assertions": [
+        "a malformed multipart request is a client error: expected a controlled 4xx JSON error",
+        "nothing stored by any of them",
+        "the service keeps working (a valid upload succeeds afterwards)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "TC-32",
+      "scenario_id": "TC-32-LAB-02",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "local backend + test project (isolated)",
+      "method": "POST",
+      "endpoint": "/api/lab-sections/:sectionId/materials",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "4xx for every malformed envelope (observed: see response)",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[04-file-security/tests/uploads.test.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "[Lab Teacher] Malformed multipart envelopes (no boundary, truncated body, header line without a colon, NUL byte in the filename header, JSON/text body instead of multipart) are answered with a controlled 4xx error, never a 5xx, and store nothing",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "cases": [
+          "multipart without a boundary parameter",
+          "multipart body truncated before the closing boundary",
+          "part header line without a colon",
+          "NUL byte inside the filename header (valid PDF, MIME application/pdf)",
+          "JSON body instead of multipart",
+          "text/plain body instead of multipart"
+        ]
+      },
+      "response": {
+        "cases": [
+          {
+            "case": "multipart without a boundary parameter",
+            "status": 400,
+            "message": "The upload request is malformed. Please choose a PDF file and try again.",
+            "ok": true
+          },
+          {
+            "case": "multipart body truncated before the closing boundary",
+            "status": 400,
+            "message": "The upload request is malformed. Please choose a PDF file and try again.",
+            "ok": true
+          },
+          {
+            "case": "part header line without a colon",
+            "status": 400,
+            "message": "Please choose a PDF file to upload.",
+            "ok": true
+          },
+          {
+            "case": "NUL byte inside the filename header (valid PDF, MIME application/pdf)",
+            "status": 400,
+            "message": "The upload request is malformed. Please choose a PDF file and try again.",
+            "ok": true
+          },
+          {
+            "case": "JSON body instead of multipart",
+            "status": 400,
+            "message": "Please choose a PDF file to upload.",
+            "ok": true
+          },
+          {
+            "case": "text/plain body instead of multipart",
+            "status": 400,
+            "message": "Please choose a PDF file to upload.",
+            "ok": true
+          }
+        ],
+        "statusSequence": "[400,400,400,400,400,400]",
+        "stateBefore": {
+          "rows": 3,
+          "objects": 3
+        },
+        "stateAfter": {
+          "rows": 3,
+          "objects": 3
+        },
+        "controlAfterwards": 201
+      },
+      "observations": "Root cause when a 500 appears: busboy raises a plain Error (\"Malformed part header\", \"Unexpected end of form\", ...) that is not a MulterError, so the shared error middleware (error.middleware.js, MulterError branch) does not map it and the generic 500 branch answers. The response is the generic message (no leak); the detail only reaches the server log. Same code in the Lecturer, Lab Teacher and Student backends.",
+      "assertions": [
+        "a malformed multipart request is a client error: expected a controlled 4xx JSON error",
+        "nothing stored by any of them",
+        "the service keeps working (a valid upload succeeds afterwards)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "TC-32",
+      "scenario_id": "TC-32-STU-02",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "local backend + test project (isolated)",
+      "method": "PUT",
+      "endpoint": "/api/assignments/:assignmentId/submission",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "4xx for every malformed envelope (observed: see response)",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[04-file-security/tests/uploads.test.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "[Student] Malformed multipart envelopes (no boundary, truncated body, header line without a colon, NUL byte in the filename header, JSON/text body instead of multipart) are answered with a controlled 4xx error, never a 5xx, and store nothing",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "cases": [
+          "multipart without a boundary parameter",
+          "multipart body truncated before the closing boundary",
+          "part header line without a colon",
+          "NUL byte inside the filename header (valid PDF, MIME application/pdf)",
+          "JSON body instead of multipart",
+          "text/plain body instead of multipart"
+        ]
+      },
+      "response": {
+        "cases": [
+          {
+            "case": "multipart without a boundary parameter",
+            "status": 400,
+            "message": "The upload request is malformed. Please choose a PDF file and try again.",
+            "ok": true
+          },
+          {
+            "case": "multipart body truncated before the closing boundary",
+            "status": 400,
+            "message": "The upload request is malformed. Please choose a PDF file and try again.",
+            "ok": true
+          },
+          {
+            "case": "part header line without a colon",
+            "status": 400,
+            "message": "Please choose a PDF file to upload.",
+            "ok": true
+          },
+          {
+            "case": "NUL byte inside the filename header (valid PDF, MIME application/pdf)",
+            "status": 400,
+            "message": "The upload request is malformed. Please choose a PDF file and try again.",
+            "ok": true
+          },
+          {
+            "case": "JSON body instead of multipart",
+            "status": 400,
+            "message": "Please choose a PDF file to upload.",
+            "ok": true
+          },
+          {
+            "case": "text/plain body instead of multipart",
+            "status": 400,
+            "message": "Please choose a PDF file to upload.",
+            "ok": true
+          }
+        ],
+        "statusSequence": "[400,400,400,400,400,400]",
+        "stateBefore": {
+          "rows": 0,
+          "objects": 0
+        },
+        "stateAfter": {
+          "rows": 0,
+          "objects": 0
+        },
+        "controlAfterwards": 200
+      },
+      "observations": "Root cause when a 500 appears: busboy raises a plain Error (\"Malformed part header\", \"Unexpected end of form\", ...) that is not a MulterError, so the shared error middleware (error.middleware.js, MulterError branch) does not map it and the generic 500 branch answers. The response is the generic message (no leak); the detail only reaches the server log. Same code in the Lecturer, Lab Teacher and Student backends.",
+      "assertions": [
+        "a malformed multipart request is a client error: expected a controlled 4xx JSON error",
+        "nothing stored by any of them",
+        "the service keeps working (a valid upload succeeds afterwards)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "TC-33",
+      "scenario_id": "TC-33-LEC-01",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "local backend + test project (isolated)",
+      "method": "POST",
+      "endpoint": "/api/lecture-sections/:sectionId/materials",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "413 / 413 / 2xx at the limit",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[04-file-security/tests/uploads.test.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "[Lecturer] Size limit: a PDF of exactly 10485760 bytes is accepted, 10485761 and 11 MiB bytes are rejected with 413; rejections leave no row or object",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "limitBytes": 10485760,
+        "sizes": {
+          "overByOne": 10485761,
+          "elevenMiB": 11534336,
+          "atLimit": 10485760
+        }
+      },
+      "response": {
+        "overByOne": {
+          "status": 413,
+          "message": "The file is too large."
+        },
+        "elevenMiB": {
+          "status": 413,
+          "message": "The file is too large."
+        },
+        "stateBefore": {
+          "rows": 4,
+          "objects": 4
+        },
+        "stateAfterRejections": {
+          "rows": 4,
+          "objects": 4
+        },
+        "atLimit": {
+          "status": 201,
+          "objectSize": 10485760,
+          "rowsAfter": 5,
+          "objectsAfter": 5
+        }
+      },
+      "observations": "Application limit (multer fileSize from MAX_UPLOAD_MB, default 10) equals the bucket limit 10485760; the client-side check uses the same figure. Whole-request size limits at a proxy/CDN in front of Railway are not tested here.",
+      "assertions": [
+        "limit+1 byte and 11 MiB are rejected with 413 and a safe message",
+        "no row/object persisted by the rejections",
+        "exactly 10485760 bytes is accepted and stored with that size (the application limit is not stricter than the bucket limit)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "TC-30",
+      "scenario_id": "TC-30-LEC-UI-01",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "local frontend + backend + test project (Playwright)",
+      "method": "POST",
+      "endpoint": "/api/lecture-sections/:sectionId/materials",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "201",
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[04-file-security/tests/uploads-ui.pw.spec.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "[Lecturer] Browser: the real upload form accepts a valid PDF and the new material appears in the list (database row and stored object verified)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "playwright",
+      "request": {
+        "file": "ui-valid.pdf",
+        "size": 2500,
+        "contentType": "application/pdf",
+        "via": "upload form (title + file + Upload)"
+      },
+      "response": {
+        "uiConfirmed": "new material title listed on the page",
+        "rowsBefore": 0,
+        "rowsAfter": 1,
+        "objectsAfter": 1,
+        "objectSize": 2500,
+        "keyPattern": "lecture-sections/375/<uuid>.pdf"
+      },
+      "assertions": [
+        "the real form accepts a valid PDF and the backend answers success",
+        "the UI shows the result",
+        "one new row and one new object exist with the same size"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T185041Z-G04",
+      "category_id": "TC-30",
+      "scenario_id": "TC-30-STU-UI-01",
+      "timestamp": "2026-12-04T18:50:41.082Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "local frontend + backend + test project (Playwright)",
+      "method": "PUT",
+      "endpoint": "/api/assignments/:assignmentId/submission",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "200",
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[04-file-security/tests/uploads-ui.pw.spec.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261204T185041Z-G04",
+      "expected": "[Student] Browser: the real submission form accepts a valid PDF and shows the submission (row and stored object verified)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "playwright",
+      "request": {
+        "file": "ui-valid.pdf",
+        "size": 2500,
+        "contentType": "application/pdf",
+        "via": "assignment card (file input + Submit)"
+      },
+      "response": {
+        "uiConfirmed": "\"Submitted successfully.\" shown",
+        "rowsBefore": 0,
+        "rowsAfter": 1,
+        "objectsAfter": 1,
+        "objectSize": 2500,
+        "keyPattern": "assignment-451/student-1/<uuid>.pdf"
+      },
+      "assertions": [
+        "the real form accepts a valid PDF and the backend answers success",
+        "the UI shows the result",
+        "one new row and one new object exist with the same size"
+      ]
+    }
+  ]
+}

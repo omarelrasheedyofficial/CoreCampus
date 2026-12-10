@@ -1,0 +1,727 @@
+{
+  "run_id": "RUN-20261205T140651Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T14:06:51.675Z",
+  "finished": "2026-12-05T14:06:51.792Z",
+  "runner_notes": [
+    "Targeted Redis retest: 12 scenarios BLOCKED pending approval of a safe restart / second-instance procedure. Original FAIL records preserved."
+  ],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 12,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 8,
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED": 8,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "BLOCKED"
+    },
+    "TC-54": {
+      "subtests": 4,
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED": 4,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "BLOCKED"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T140651Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-ADM-03",
+      "timestamp": "2026-12-05T14:06:51.675Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "PRODUCTION (Railway Redis), not executed",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "PRODUCTION Redis; no request sent; read-only repository checks",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-redis-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T140651Z-G07",
+      "expected": "[Admin] Persistence: an exhausted API limit must survive a process restart (in-memory store resets it)",
+      "actual": "BLOCKED, not run. Needs: exhaust the production API limit (600), restart the production service, then see 429. Exhausting a production limit would throttle real users and a restart needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "redis-retest",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis); nothing sent",
+        "portal": "admin",
+        "intendedCommit": "19343f0ba4bcb8ed940c97448880f45c2d772104 (admin-redis-rate-limiting)",
+        "deployedCommitConfirmedByRailway": false,
+        "replicaCount": "not supplied"
+      },
+      "response": {
+        "redisConnectionEvidence": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+        "preChecks": {
+          "checkedReadOnly": [
+            "all four backends use createRateLimitStore() for the API, upload and auth limiters (config/security.js identical)",
+            "Admin OTP limiter uses createRateLimitStore(\"otp\")",
+            "key prefix cc:rl:<portal>:<limiter>: derived from package.json name; four distinct portals",
+            "start-up guard RATE_LIMIT_REQUIRE_REDIS present",
+            "GitHub: origin/admin-redis-rate-limiting = 19343f0, origin/redis-rate-limiting-all-portals = ddc3c9d"
+          ],
+          "ownerReported": {
+            "variables": "REDIS_URL=${{Redis.REDIS_URL}} and RATE_LIMIT_REQUIRE_REDIS=true on all four services",
+            "adminLog": "Redis connected + PONG (earlier)",
+            "branches": "Admin on admin-redis-rate-limiting, other three on redis-rate-limiting-all-portals"
+          },
+          "productionEvidenceAlready": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+          "notSupplied": [
+            "Railway deployed commit SHA per service",
+            "Railway \"Redis connected\" log lines for Student/Lecturer/Lab Teacher",
+            "replica count per service"
+          ]
+        }
+      },
+      "observations": "BLOCKED, not run. Needs: exhaust the production API limit (600), restart the production service, then see 429. Exhausting a production limit would throttle real users and a restart needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertions": [
+        "original assertions unchanged (exhausted limit survives restart / applies on second instance)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T140651Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-ADM-04",
+      "timestamp": "2026-12-05T14:06:51.675Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "PRODUCTION (Railway Redis), not executed",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "PRODUCTION Redis; no request sent; read-only repository checks",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-redis-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T140651Z-G07",
+      "expected": "[Admin] Shared state: an API limit exhausted on one instance must also apply to a second instance of the same portal (two real processes)",
+      "actual": "BLOCKED, not run. Needs: exhaust the production limit on one replica and see 429 on another. The replica count was not supplied (probably 1) and adding a replica needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "redis-retest",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis); nothing sent",
+        "portal": "admin",
+        "intendedCommit": "19343f0ba4bcb8ed940c97448880f45c2d772104 (admin-redis-rate-limiting)",
+        "deployedCommitConfirmedByRailway": false,
+        "replicaCount": "not supplied"
+      },
+      "response": {
+        "redisConnectionEvidence": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+        "preChecks": {
+          "checkedReadOnly": [
+            "all four backends use createRateLimitStore() for the API, upload and auth limiters (config/security.js identical)",
+            "Admin OTP limiter uses createRateLimitStore(\"otp\")",
+            "key prefix cc:rl:<portal>:<limiter>: derived from package.json name; four distinct portals",
+            "start-up guard RATE_LIMIT_REQUIRE_REDIS present",
+            "GitHub: origin/admin-redis-rate-limiting = 19343f0, origin/redis-rate-limiting-all-portals = ddc3c9d"
+          ],
+          "ownerReported": {
+            "variables": "REDIS_URL=${{Redis.REDIS_URL}} and RATE_LIMIT_REQUIRE_REDIS=true on all four services",
+            "adminLog": "Redis connected + PONG (earlier)",
+            "branches": "Admin on admin-redis-rate-limiting, other three on redis-rate-limiting-all-portals"
+          },
+          "productionEvidenceAlready": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+          "notSupplied": [
+            "Railway deployed commit SHA per service",
+            "Railway \"Redis connected\" log lines for Student/Lecturer/Lab Teacher",
+            "replica count per service"
+          ]
+        }
+      },
+      "observations": "BLOCKED, not run. Needs: exhaust the production limit on one replica and see 429 on another. The replica count was not supplied (probably 1) and adding a replica needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertions": [
+        "original assertions unchanged (exhausted limit survives restart / applies on second instance)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T140651Z-G07",
+      "category_id": "TC-54",
+      "scenario_id": "TC-54-ADM-03",
+      "timestamp": "2026-12-05T14:06:51.675Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "PRODUCTION (Railway Redis), not executed",
+      "method": "POST",
+      "endpoint": "/api/auth/login-failed",
+      "test_conditions": "PRODUCTION Redis; no request sent; read-only repository checks",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-redis-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T140651Z-G07",
+      "expected": "[Admin] Persistence and shared state of the authentication limiter: an exhausted limit must survive a restart and apply to a second instance (in-memory store)",
+      "actual": "BLOCKED, not run. Needs: 10 failed-login reports (each writes an audit row and exhausts the production authentication limit for the shared client key, and the key is probably a shared infrastructure address, F-G07-03), then a restart and a second replica. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "redis-retest",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis); nothing sent",
+        "portal": "admin",
+        "intendedCommit": "19343f0ba4bcb8ed940c97448880f45c2d772104 (admin-redis-rate-limiting)",
+        "deployedCommitConfirmedByRailway": false,
+        "replicaCount": "not supplied"
+      },
+      "response": {
+        "redisConnectionEvidence": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+        "preChecks": {
+          "checkedReadOnly": [
+            "all four backends use createRateLimitStore() for the API, upload and auth limiters (config/security.js identical)",
+            "Admin OTP limiter uses createRateLimitStore(\"otp\")",
+            "key prefix cc:rl:<portal>:<limiter>: derived from package.json name; four distinct portals",
+            "start-up guard RATE_LIMIT_REQUIRE_REDIS present",
+            "GitHub: origin/admin-redis-rate-limiting = 19343f0, origin/redis-rate-limiting-all-portals = ddc3c9d"
+          ],
+          "ownerReported": {
+            "variables": "REDIS_URL=${{Redis.REDIS_URL}} and RATE_LIMIT_REQUIRE_REDIS=true on all four services",
+            "adminLog": "Redis connected + PONG (earlier)",
+            "branches": "Admin on admin-redis-rate-limiting, other three on redis-rate-limiting-all-portals"
+          },
+          "productionEvidenceAlready": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+          "notSupplied": [
+            "Railway deployed commit SHA per service",
+            "Railway \"Redis connected\" log lines for Student/Lecturer/Lab Teacher",
+            "replica count per service"
+          ]
+        }
+      },
+      "observations": "BLOCKED, not run. Needs: 10 failed-login reports (each writes an audit row and exhausts the production authentication limit for the shared client key, and the key is probably a shared infrastructure address, F-G07-03), then a restart and a second replica. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertions": [
+        "original assertions unchanged (exhausted limit survives restart / applies on second instance)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T140651Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-STU-03",
+      "timestamp": "2026-12-05T14:06:51.675Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "PRODUCTION (Railway Redis), not executed",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "PRODUCTION Redis; no request sent; read-only repository checks",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-redis-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T140651Z-G07",
+      "expected": "[Student] Persistence: an exhausted API limit must survive a process restart (in-memory store resets it)",
+      "actual": "BLOCKED, not run. Needs: exhaust the production API limit (600), restart the production service, then see 429. Exhausting a production limit would throttle real users and a restart needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "redis-retest",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis); nothing sent",
+        "portal": "student",
+        "intendedCommit": "ddc3c9df7019a0b3f98444411387f252cf80dd60 (redis-rate-limiting-all-portals)",
+        "deployedCommitConfirmedByRailway": false,
+        "replicaCount": "not supplied"
+      },
+      "response": {
+        "redisConnectionEvidence": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+        "preChecks": {
+          "checkedReadOnly": [
+            "all four backends use createRateLimitStore() for the API, upload and auth limiters (config/security.js identical)",
+            "Admin OTP limiter uses createRateLimitStore(\"otp\")",
+            "key prefix cc:rl:<portal>:<limiter>: derived from package.json name; four distinct portals",
+            "start-up guard RATE_LIMIT_REQUIRE_REDIS present",
+            "GitHub: origin/admin-redis-rate-limiting = 19343f0, origin/redis-rate-limiting-all-portals = ddc3c9d"
+          ],
+          "ownerReported": {
+            "variables": "REDIS_URL=${{Redis.REDIS_URL}} and RATE_LIMIT_REQUIRE_REDIS=true on all four services",
+            "adminLog": "Redis connected + PONG (earlier)",
+            "branches": "Admin on admin-redis-rate-limiting, other three on redis-rate-limiting-all-portals"
+          },
+          "productionEvidenceAlready": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+          "notSupplied": [
+            "Railway deployed commit SHA per service",
+            "Railway \"Redis connected\" log lines for Student/Lecturer/Lab Teacher",
+            "replica count per service"
+          ]
+        }
+      },
+      "observations": "BLOCKED, not run. Needs: exhaust the production API limit (600), restart the production service, then see 429. Exhausting a production limit would throttle real users and a restart needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertions": [
+        "original assertions unchanged (exhausted limit survives restart / applies on second instance)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T140651Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-STU-04",
+      "timestamp": "2026-12-05T14:06:51.675Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "PRODUCTION (Railway Redis), not executed",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "PRODUCTION Redis; no request sent; read-only repository checks",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-redis-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T140651Z-G07",
+      "expected": "[Student] Shared state: an API limit exhausted on one instance must also apply to a second instance of the same portal (two real processes)",
+      "actual": "BLOCKED, not run. Needs: exhaust the production limit on one replica and see 429 on another. The replica count was not supplied (probably 1) and adding a replica needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "redis-retest",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis); nothing sent",
+        "portal": "student",
+        "intendedCommit": "ddc3c9df7019a0b3f98444411387f252cf80dd60 (redis-rate-limiting-all-portals)",
+        "deployedCommitConfirmedByRailway": false,
+        "replicaCount": "not supplied"
+      },
+      "response": {
+        "redisConnectionEvidence": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+        "preChecks": {
+          "checkedReadOnly": [
+            "all four backends use createRateLimitStore() for the API, upload and auth limiters (config/security.js identical)",
+            "Admin OTP limiter uses createRateLimitStore(\"otp\")",
+            "key prefix cc:rl:<portal>:<limiter>: derived from package.json name; four distinct portals",
+            "start-up guard RATE_LIMIT_REQUIRE_REDIS present",
+            "GitHub: origin/admin-redis-rate-limiting = 19343f0, origin/redis-rate-limiting-all-portals = ddc3c9d"
+          ],
+          "ownerReported": {
+            "variables": "REDIS_URL=${{Redis.REDIS_URL}} and RATE_LIMIT_REQUIRE_REDIS=true on all four services",
+            "adminLog": "Redis connected + PONG (earlier)",
+            "branches": "Admin on admin-redis-rate-limiting, other three on redis-rate-limiting-all-portals"
+          },
+          "productionEvidenceAlready": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+          "notSupplied": [
+            "Railway deployed commit SHA per service",
+            "Railway \"Redis connected\" log lines for Student/Lecturer/Lab Teacher",
+            "replica count per service"
+          ]
+        }
+      },
+      "observations": "BLOCKED, not run. Needs: exhaust the production limit on one replica and see 429 on another. The replica count was not supplied (probably 1) and adding a replica needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertions": [
+        "original assertions unchanged (exhausted limit survives restart / applies on second instance)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T140651Z-G07",
+      "category_id": "TC-54",
+      "scenario_id": "TC-54-STU-03",
+      "timestamp": "2026-12-05T14:06:51.675Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "PRODUCTION (Railway Redis), not executed",
+      "method": "POST",
+      "endpoint": "/api/auth/login-failed",
+      "test_conditions": "PRODUCTION Redis; no request sent; read-only repository checks",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-redis-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T140651Z-G07",
+      "expected": "[Student] Persistence and shared state of the authentication limiter: an exhausted limit must survive a restart and apply to a second instance (in-memory store)",
+      "actual": "BLOCKED, not run. Needs: 10 failed-login reports (each writes an audit row and exhausts the production authentication limit for the shared client key, and the key is probably a shared infrastructure address, F-G07-03), then a restart and a second replica. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "redis-retest",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis); nothing sent",
+        "portal": "student",
+        "intendedCommit": "ddc3c9df7019a0b3f98444411387f252cf80dd60 (redis-rate-limiting-all-portals)",
+        "deployedCommitConfirmedByRailway": false,
+        "replicaCount": "not supplied"
+      },
+      "response": {
+        "redisConnectionEvidence": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+        "preChecks": {
+          "checkedReadOnly": [
+            "all four backends use createRateLimitStore() for the API, upload and auth limiters (config/security.js identical)",
+            "Admin OTP limiter uses createRateLimitStore(\"otp\")",
+            "key prefix cc:rl:<portal>:<limiter>: derived from package.json name; four distinct portals",
+            "start-up guard RATE_LIMIT_REQUIRE_REDIS present",
+            "GitHub: origin/admin-redis-rate-limiting = 19343f0, origin/redis-rate-limiting-all-portals = ddc3c9d"
+          ],
+          "ownerReported": {
+            "variables": "REDIS_URL=${{Redis.REDIS_URL}} and RATE_LIMIT_REQUIRE_REDIS=true on all four services",
+            "adminLog": "Redis connected + PONG (earlier)",
+            "branches": "Admin on admin-redis-rate-limiting, other three on redis-rate-limiting-all-portals"
+          },
+          "productionEvidenceAlready": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+          "notSupplied": [
+            "Railway deployed commit SHA per service",
+            "Railway \"Redis connected\" log lines for Student/Lecturer/Lab Teacher",
+            "replica count per service"
+          ]
+        }
+      },
+      "observations": "BLOCKED, not run. Needs: 10 failed-login reports (each writes an audit row and exhausts the production authentication limit for the shared client key, and the key is probably a shared infrastructure address, F-G07-03), then a restart and a second replica. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertions": [
+        "original assertions unchanged (exhausted limit survives restart / applies on second instance)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T140651Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-LEC-03",
+      "timestamp": "2026-12-05T14:06:51.675Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "PRODUCTION (Railway Redis), not executed",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "PRODUCTION Redis; no request sent; read-only repository checks",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-redis-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T140651Z-G07",
+      "expected": "[Lecturer] Persistence: an exhausted API limit must survive a process restart (in-memory store resets it)",
+      "actual": "BLOCKED, not run. Needs: exhaust the production API limit (600), restart the production service, then see 429. Exhausting a production limit would throttle real users and a restart needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "redis-retest",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis); nothing sent",
+        "portal": "lecturer",
+        "intendedCommit": "ddc3c9df7019a0b3f98444411387f252cf80dd60",
+        "deployedCommitConfirmedByRailway": false,
+        "replicaCount": "not supplied"
+      },
+      "response": {
+        "redisConnectionEvidence": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+        "preChecks": {
+          "checkedReadOnly": [
+            "all four backends use createRateLimitStore() for the API, upload and auth limiters (config/security.js identical)",
+            "Admin OTP limiter uses createRateLimitStore(\"otp\")",
+            "key prefix cc:rl:<portal>:<limiter>: derived from package.json name; four distinct portals",
+            "start-up guard RATE_LIMIT_REQUIRE_REDIS present",
+            "GitHub: origin/admin-redis-rate-limiting = 19343f0, origin/redis-rate-limiting-all-portals = ddc3c9d"
+          ],
+          "ownerReported": {
+            "variables": "REDIS_URL=${{Redis.REDIS_URL}} and RATE_LIMIT_REQUIRE_REDIS=true on all four services",
+            "adminLog": "Redis connected + PONG (earlier)",
+            "branches": "Admin on admin-redis-rate-limiting, other three on redis-rate-limiting-all-portals"
+          },
+          "productionEvidenceAlready": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+          "notSupplied": [
+            "Railway deployed commit SHA per service",
+            "Railway \"Redis connected\" log lines for Student/Lecturer/Lab Teacher",
+            "replica count per service"
+          ]
+        }
+      },
+      "observations": "BLOCKED, not run. Needs: exhaust the production API limit (600), restart the production service, then see 429. Exhausting a production limit would throttle real users and a restart needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertions": [
+        "original assertions unchanged (exhausted limit survives restart / applies on second instance)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T140651Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-LEC-04",
+      "timestamp": "2026-12-05T14:06:51.675Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "PRODUCTION (Railway Redis), not executed",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "PRODUCTION Redis; no request sent; read-only repository checks",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-redis-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T140651Z-G07",
+      "expected": "[Lecturer] Shared state: an API limit exhausted on one instance must also apply to a second instance of the same portal (two real processes)",
+      "actual": "BLOCKED, not run. Needs: exhaust the production limit on one replica and see 429 on another. The replica count was not supplied (probably 1) and adding a replica needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "redis-retest",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis); nothing sent",
+        "portal": "lecturer",
+        "intendedCommit": "ddc3c9df7019a0b3f98444411387f252cf80dd60",
+        "deployedCommitConfirmedByRailway": false,
+        "replicaCount": "not supplied"
+      },
+      "response": {
+        "redisConnectionEvidence": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+        "preChecks": {
+          "checkedReadOnly": [
+            "all four backends use createRateLimitStore() for the API, upload and auth limiters (config/security.js identical)",
+            "Admin OTP limiter uses createRateLimitStore(\"otp\")",
+            "key prefix cc:rl:<portal>:<limiter>: derived from package.json name; four distinct portals",
+            "start-up guard RATE_LIMIT_REQUIRE_REDIS present",
+            "GitHub: origin/admin-redis-rate-limiting = 19343f0, origin/redis-rate-limiting-all-portals = ddc3c9d"
+          ],
+          "ownerReported": {
+            "variables": "REDIS_URL=${{Redis.REDIS_URL}} and RATE_LIMIT_REQUIRE_REDIS=true on all four services",
+            "adminLog": "Redis connected + PONG (earlier)",
+            "branches": "Admin on admin-redis-rate-limiting, other three on redis-rate-limiting-all-portals"
+          },
+          "productionEvidenceAlready": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+          "notSupplied": [
+            "Railway deployed commit SHA per service",
+            "Railway \"Redis connected\" log lines for Student/Lecturer/Lab Teacher",
+            "replica count per service"
+          ]
+        }
+      },
+      "observations": "BLOCKED, not run. Needs: exhaust the production limit on one replica and see 429 on another. The replica count was not supplied (probably 1) and adding a replica needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertions": [
+        "original assertions unchanged (exhausted limit survives restart / applies on second instance)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T140651Z-G07",
+      "category_id": "TC-54",
+      "scenario_id": "TC-54-LEC-03",
+      "timestamp": "2026-12-05T14:06:51.675Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "PRODUCTION (Railway Redis), not executed",
+      "method": "POST",
+      "endpoint": "/api/auth/login-failed",
+      "test_conditions": "PRODUCTION Redis; no request sent; read-only repository checks",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-redis-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T140651Z-G07",
+      "expected": "[Lecturer] Persistence and shared state of the authentication limiter: an exhausted limit must survive a restart and apply to a second instance (in-memory store)",
+      "actual": "BLOCKED, not run. Needs: 10 failed-login reports (each writes an audit row and exhausts the production authentication limit for the shared client key, and the key is probably a shared infrastructure address, F-G07-03), then a restart and a second replica. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "redis-retest",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis); nothing sent",
+        "portal": "lecturer",
+        "intendedCommit": "ddc3c9df7019a0b3f98444411387f252cf80dd60",
+        "deployedCommitConfirmedByRailway": false,
+        "replicaCount": "not supplied"
+      },
+      "response": {
+        "redisConnectionEvidence": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+        "preChecks": {
+          "checkedReadOnly": [
+            "all four backends use createRateLimitStore() for the API, upload and auth limiters (config/security.js identical)",
+            "Admin OTP limiter uses createRateLimitStore(\"otp\")",
+            "key prefix cc:rl:<portal>:<limiter>: derived from package.json name; four distinct portals",
+            "start-up guard RATE_LIMIT_REQUIRE_REDIS present",
+            "GitHub: origin/admin-redis-rate-limiting = 19343f0, origin/redis-rate-limiting-all-portals = ddc3c9d"
+          ],
+          "ownerReported": {
+            "variables": "REDIS_URL=${{Redis.REDIS_URL}} and RATE_LIMIT_REQUIRE_REDIS=true on all four services",
+            "adminLog": "Redis connected + PONG (earlier)",
+            "branches": "Admin on admin-redis-rate-limiting, other three on redis-rate-limiting-all-portals"
+          },
+          "productionEvidenceAlready": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+          "notSupplied": [
+            "Railway deployed commit SHA per service",
+            "Railway \"Redis connected\" log lines for Student/Lecturer/Lab Teacher",
+            "replica count per service"
+          ]
+        }
+      },
+      "observations": "BLOCKED, not run. Needs: 10 failed-login reports (each writes an audit row and exhausts the production authentication limit for the shared client key, and the key is probably a shared infrastructure address, F-G07-03), then a restart and a second replica. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertions": [
+        "original assertions unchanged (exhausted limit survives restart / applies on second instance)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T140651Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-LAB-03",
+      "timestamp": "2026-12-05T14:06:51.675Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "PRODUCTION (Railway Redis), not executed",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "PRODUCTION Redis; no request sent; read-only repository checks",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-redis-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T140651Z-G07",
+      "expected": "[Lab Teacher] Persistence: an exhausted API limit must survive a process restart (in-memory store resets it)",
+      "actual": "BLOCKED, not run. Needs: exhaust the production API limit (600), restart the production service, then see 429. Exhausting a production limit would throttle real users and a restart needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "redis-retest",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis); nothing sent",
+        "portal": "lab-teacher",
+        "intendedCommit": "ddc3c9df7019a0b3f98444411387f252cf80dd60",
+        "deployedCommitConfirmedByRailway": false,
+        "replicaCount": "not supplied"
+      },
+      "response": {
+        "redisConnectionEvidence": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+        "preChecks": {
+          "checkedReadOnly": [
+            "all four backends use createRateLimitStore() for the API, upload and auth limiters (config/security.js identical)",
+            "Admin OTP limiter uses createRateLimitStore(\"otp\")",
+            "key prefix cc:rl:<portal>:<limiter>: derived from package.json name; four distinct portals",
+            "start-up guard RATE_LIMIT_REQUIRE_REDIS present",
+            "GitHub: origin/admin-redis-rate-limiting = 19343f0, origin/redis-rate-limiting-all-portals = ddc3c9d"
+          ],
+          "ownerReported": {
+            "variables": "REDIS_URL=${{Redis.REDIS_URL}} and RATE_LIMIT_REQUIRE_REDIS=true on all four services",
+            "adminLog": "Redis connected + PONG (earlier)",
+            "branches": "Admin on admin-redis-rate-limiting, other three on redis-rate-limiting-all-portals"
+          },
+          "productionEvidenceAlready": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+          "notSupplied": [
+            "Railway deployed commit SHA per service",
+            "Railway \"Redis connected\" log lines for Student/Lecturer/Lab Teacher",
+            "replica count per service"
+          ]
+        }
+      },
+      "observations": "BLOCKED, not run. Needs: exhaust the production API limit (600), restart the production service, then see 429. Exhausting a production limit would throttle real users and a restart needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertions": [
+        "original assertions unchanged (exhausted limit survives restart / applies on second instance)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T140651Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-LAB-04",
+      "timestamp": "2026-12-05T14:06:51.675Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "PRODUCTION (Railway Redis), not executed",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "PRODUCTION Redis; no request sent; read-only repository checks",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-redis-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T140651Z-G07",
+      "expected": "[Lab Teacher] Shared state: an API limit exhausted on one instance must also apply to a second instance of the same portal (two real processes)",
+      "actual": "BLOCKED, not run. Needs: exhaust the production limit on one replica and see 429 on another. The replica count was not supplied (probably 1) and adding a replica needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "redis-retest",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis); nothing sent",
+        "portal": "lab-teacher",
+        "intendedCommit": "ddc3c9df7019a0b3f98444411387f252cf80dd60",
+        "deployedCommitConfirmedByRailway": false,
+        "replicaCount": "not supplied"
+      },
+      "response": {
+        "redisConnectionEvidence": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+        "preChecks": {
+          "checkedReadOnly": [
+            "all four backends use createRateLimitStore() for the API, upload and auth limiters (config/security.js identical)",
+            "Admin OTP limiter uses createRateLimitStore(\"otp\")",
+            "key prefix cc:rl:<portal>:<limiter>: derived from package.json name; four distinct portals",
+            "start-up guard RATE_LIMIT_REQUIRE_REDIS present",
+            "GitHub: origin/admin-redis-rate-limiting = 19343f0, origin/redis-rate-limiting-all-portals = ddc3c9d"
+          ],
+          "ownerReported": {
+            "variables": "REDIS_URL=${{Redis.REDIS_URL}} and RATE_LIMIT_REQUIRE_REDIS=true on all four services",
+            "adminLog": "Redis connected + PONG (earlier)",
+            "branches": "Admin on admin-redis-rate-limiting, other three on redis-rate-limiting-all-portals"
+          },
+          "productionEvidenceAlready": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+          "notSupplied": [
+            "Railway deployed commit SHA per service",
+            "Railway \"Redis connected\" log lines for Student/Lecturer/Lab Teacher",
+            "replica count per service"
+          ]
+        }
+      },
+      "observations": "BLOCKED, not run. Needs: exhaust the production limit on one replica and see 429 on another. The replica count was not supplied (probably 1) and adding a replica needs approval. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertions": [
+        "original assertions unchanged (exhausted limit survives restart / applies on second instance)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T140651Z-G07",
+      "category_id": "TC-54",
+      "scenario_id": "TC-54-LAB-03",
+      "timestamp": "2026-12-05T14:06:51.675Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "PRODUCTION (Railway Redis), not executed",
+      "method": "POST",
+      "endpoint": "/api/auth/login-failed",
+      "test_conditions": "PRODUCTION Redis; no request sent; read-only repository checks",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-redis-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T140651Z-G07",
+      "expected": "[Lab Teacher] Persistence and shared state of the authentication limiter: an exhausted limit must survive a restart and apply to a second instance (in-memory store)",
+      "actual": "BLOCKED, not run. Needs: 10 failed-login reports (each writes an audit row and exhausts the production authentication limit for the shared client key, and the key is probably a shared infrastructure address, F-G07-03), then a restart and a second replica. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "redis-retest",
+      "request": {
+        "environment": "PRODUCTION (existing Railway Redis); nothing sent",
+        "portal": "lab-teacher",
+        "intendedCommit": "ddc3c9df7019a0b3f98444411387f252cf80dd60",
+        "deployedCommitConfirmedByRailway": false,
+        "replicaCount": "not supplied"
+      },
+      "response": {
+        "redisConnectionEvidence": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+        "preChecks": {
+          "checkedReadOnly": [
+            "all four backends use createRateLimitStore() for the API, upload and auth limiters (config/security.js identical)",
+            "Admin OTP limiter uses createRateLimitStore(\"otp\")",
+            "key prefix cc:rl:<portal>:<limiter>: derived from package.json name; four distinct portals",
+            "start-up guard RATE_LIMIT_REQUIRE_REDIS present",
+            "GitHub: origin/admin-redis-rate-limiting = 19343f0, origin/redis-rate-limiting-all-portals = ddc3c9d"
+          ],
+          "ownerReported": {
+            "variables": "REDIS_URL=${{Redis.REDIS_URL}} and RATE_LIMIT_REQUIRE_REDIS=true on all four services",
+            "adminLog": "Redis connected + PONG (earlier)",
+            "branches": "Admin on admin-redis-rate-limiting, other three on redis-rate-limiting-all-portals"
+          },
+          "productionEvidenceAlready": "TC-53-PROD-{ADM,STU,LEC,LAB}-03/04/05 PASS: key per portal prefix, value 3, TTL 530-550 s (owner-supplied console output)",
+          "notSupplied": [
+            "Railway deployed commit SHA per service",
+            "Railway \"Redis connected\" log lines for Student/Lecturer/Lab Teacher",
+            "replica count per service"
+          ]
+        }
+      },
+      "observations": "BLOCKED, not run. Needs: 10 failed-login reports (each writes an audit row and exhausts the production authentication limit for the shared client key, and the key is probably a shared infrastructure address, F-G07-03), then a restart and a second replica. Original FAIL (RUN-20261204T211301Z-G07, in-memory store) kept. Safe variant proposed in F-G07-01 retest plan; needs owner approval.",
+      "assertions": [
+        "original assertions unchanged (exhausted limit survives restart / applies on second instance)"
+      ]
+    }
+  ]
+}

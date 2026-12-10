@@ -1,0 +1,62 @@
+{
+  "run_id": "RUN-20261205T181053Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T18:10:53.662Z",
+  "finished": "2026-12-05T18:10:53.759Z",
+  "runner_notes": [
+    "F-G07-03 production diagnostic, Admin only, probes P1 and P3."
+  ],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 1,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 1,
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED": 1,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "BLOCKED"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T181053Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-DIAG-P3",
+      "timestamp": "2026-12-05T18:10:53.662Z",
+      "portal": "Admin (production, diagnostic build)",
+      "role": "N/A",
+      "environment": "PRODUCTION (Admin, diagnostic build f3b9e4f)",
+      "method": "GET",
+      "endpoint": "/api/health + Railway deploy log (header X-Forwarded-For: 192.0.2.10 sent by the caller)",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T181053Z-G07",
+      "expected": "[Admin, production] F-G07-03 probe P3, forged X-Forwarded-For: the forged value 192.0.2.10 does not appear in the X-Forwarded-For chain or X-Real-IP seen by the application (the edge overwrites caller-supplied forwarding headers)",
+      "actual": "No result produced.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "none",
+      "note": "missing result is never inferred as PASS"
+    }
+  ]
+}

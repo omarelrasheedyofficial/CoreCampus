@@ -1,0 +1,19 @@
+{
+  "phase": "after",
+  "url": "https://campuscore-admin-production.up.railway.app/api/health",
+  "rows": [
+    {
+      "n": 1,
+      "at": "2026-12-05T16:27:44.277Z",
+      "status": 200,
+      "headers": {
+        "ratelimit": "limit=600, remaining=599, reset=900",
+        "ratelimit-policy": "600;w=900",
+        "date": "Sat, 05 Dec 2026 16:27:44 GMT",
+        "x-railway-request-id": "9_ASeBciQ-KTz7ypaP71AA",
+        "x-railway-edge": "cdg1"
+      },
+      "bodyHead": "{\"success\":true,\"message\":\"CampusCore Administrator Portal API is running.\"}"
+    }
+  ]
+}

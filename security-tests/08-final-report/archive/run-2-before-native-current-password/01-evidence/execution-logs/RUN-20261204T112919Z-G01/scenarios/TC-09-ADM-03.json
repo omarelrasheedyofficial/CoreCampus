@@ -1,0 +1,41 @@
+{
+  "http_status": 400,
+  "request": {
+    "method": "POST",
+    "path": "/api/auth/password",
+    "body": "{currentPassword:[REDACTED], synthetic), newPassword:<weak candidate>}",
+    "candidates": 5
+  },
+  "response": [
+    {
+      "case": "too short (7)",
+      "status": 400,
+      "message": "Password must be 10–72 characters long."
+    },
+    {
+      "case": "no upper-case",
+      "status": 400,
+      "message": "Password must include an upper-case letter, a lower-case letter and a digit."
+    },
+    {
+      "case": "no digit",
+      "status": 400,
+      "message": "Password must include an upper-case letter, a lower-case letter and a digit."
+    },
+    {
+      "case": "too long (73)",
+      "status": 400,
+      "message": "Password must be 10–72 characters long."
+    },
+    {
+      "case": "meets portal policy, no symbol (Auth rule)",
+      "status": 400,
+      "message": "Password should contain at least one character of each: abcdefghijklmnopqrstuvwxyz, ABCDEFGHIJKLMNOPQRSTUVWXYZ, 0123456789, !@#$%^&*()_+-=[]{};'\\:\"|<>?,./`~."
+    }
+  ],
+  "checks": [
+    "every weak candidate returns 400",
+    "password unchanged afterwards (original credentials still sign in)"
+  ],
+  "observations": "The portal text and backend policy do not require a symbol, while production Auth settings do; a password meeting only the portal policy is refused by Auth. See the last row for the exact message users receive."
+}

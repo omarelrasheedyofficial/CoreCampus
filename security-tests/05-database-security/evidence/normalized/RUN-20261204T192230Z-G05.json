@@ -1,0 +1,2632 @@
+{
+  "run_id": "RUN-20261204T192230Z-G05",
+  "group": "05",
+  "group_name": "05-database-security",
+  "started": "2026-12-04T19:22:30.986Z",
+  "finished": "2026-12-04T19:24:19.961Z",
+  "runner_notes": [
+    "vitest exited 1."
+  ],
+  "summary": {
+    "PASS": 22,
+    "FAIL": 6,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-40": {
+      "subtests": 7,
+      "PASS": 3,
+      "FAIL": 4,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "FAIL"
+    },
+    "TC-41": {
+      "subtests": 8,
+      "PASS": 8,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-42": {
+      "subtests": 8,
+      "PASS": 6,
+      "FAIL": 2,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "FAIL"
+    }
+  },
+  "cleanup": {
+    "g05SemestersFound": 0,
+    "coursesRemoved": 0,
+    "semestersRemoved": 0,
+    "otpRowsRemoved": 0,
+    "otpLockoutRowsRemoved": 0,
+    "auditRowsDeleted": 0,
+    "leftoversAfterCleanup": {
+      "sem": 0,
+      "crs": 0,
+      "otp": 0
+    },
+    "seededFixturesAfterCleanup": {
+      "seededusers": 11,
+      "seededcourses": 5,
+      "enrollments": 14,
+      "schemamigrations": 4
+    },
+    "anonAuthenticatedGrantsOnApplicationTables": 0,
+    "lecturerSignIn": {
+      "LECTURER": 200
+    }
+  },
+  "egress": {
+    "allowedHosts": [
+      "shared-supabase-pooler-host (test project DB user)",
+      "test-project-api-host"
+    ],
+    "blockedAttempts": 0
+  },
+  "records": [
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (database + Data API)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "Preflight: identity of the database connection and the Data API is the isolated test project; effective role of the pool, availability of SET ROLE for anon/authenticated/service_role, key roles and synthetic sign-in verified; production .env files never loaded",
+      "actual": "Isolation verified: the database URL and the Data API URL resolve to the one allowlisted test project; effective role of the connection is postgres (BYPASSRLS, trusted backend-equivalent), SET LOCAL ROLE works for anon / authenticated / service_role, the anon and service keys carry the expected roles, the anon Data API answers 42501 for public.users, synthetic accounts sign in with database role authenticated; portal .env files (production) are never loaded.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "guardApi": "ALLOWLISTED",
+        "guardDb": "ALLOWLISTED",
+        "connection": {
+          "current_user": "postgres",
+          "session_user": "postgres",
+          "database": "postgres",
+          "server": "PostgreSQL 17.12"
+        },
+        "rolesInCatalog": [
+          {
+            "rolname": "anon",
+            "rolsuper": false,
+            "rolbypassrls": false,
+            "rolcanlogin": false
+          },
+          {
+            "rolname": "authenticated",
+            "rolsuper": false,
+            "rolbypassrls": false,
+            "rolcanlogin": false
+          },
+          {
+            "rolname": "postgres",
+            "rolsuper": false,
+            "rolbypassrls": true,
+            "rolcanlogin": true
+          },
+          {
+            "rolname": "service_role",
+            "rolsuper": false,
+            "rolbypassrls": true,
+            "rolcanlogin": false
+          }
+        ],
+        "setRole": {
+          "anon": "anon",
+          "authenticated": "authenticated",
+          "service_role": "service_role"
+        },
+        "keyRoles": {
+          "anonKey": "anon (denied on public.users)",
+          "serviceKey": "[REDACTED] (can read public.users)"
+        },
+        "anonProbe": {
+          "status": 401,
+          "code": "42501"
+        },
+        "jwtDbRoles": {
+          "student": "authenticated",
+          "lecturer": "authenticated",
+          "admin": "authenticated"
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-02",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (database + Data API)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "Preflight: synthetic fixtures are present (seeded users, courses, enrollments), a G05 synthetic row can be created and removed by the trusted identity, and no G05 leftovers exist",
+      "actual": "Synthetic fixtures present (seeded accounts, courses, enrollments); a G05 synthetic semester/course was created and removed by the trusted identity; no G05 leftovers.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "seeded": {
+          "users": 11,
+          "courses": 5,
+          "enrollments": 14
+        },
+        "syntheticRoundTrip": true,
+        "leftovers": {
+          "c": 0,
+          "s": 0
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-03",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (database + Data API)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "Preflight: live catalog inventory (relations, policies, functions, default privileges) and the archived production snapshot are both available and comparable",
+      "actual": "Live catalog inventory collected (19 tables, 1 view, 14 sequences, 6 routines, 0 policies); archived production snapshot (metadata only) loaded for comparison; inventory saved to evidence/catalog-inventory.json.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "tables": 19,
+        "views": 1,
+        "functions": 6,
+        "policies": 0,
+        "productionRelations": 28,
+        "productionFunctions": 5
+      }
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-04",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (database + Data API)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "Preflight: approved Group 01-04 improvements are present in the database (OTP lockout objects, profiles view privileges, S1/S2 sync) and S4 is recorded as an open configuration difference",
+      "actual": "Approved earlier improvements are present in the database under test: OTP lockout objects (Group 02), profiles view privileges (earlier remediation), S1/S2 schema synchronization (Group 03). S4 (test-only unique storage_key, grading-consistency check, RESTRICT foreign keys) remains an open configuration difference and is not used as proof of protection.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "fixes": {
+          "FIX-04 lockout table present with RLS": true,
+          "FIX-04 email_otp_lock_seconds present, not executable by anon/authenticated": true,
+          "profiles view privileges remediated (no anon/authenticated/PUBLIC)": true,
+          "G03 S1/S2 schema sync applied": true
+        },
+        "s4": "open, unchanged"
+      }
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-05",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (database + Data API)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "Preflight: approved group gate (05) satisfied and the egress guard / bounded pool settings are in force",
+      "actual": "Approved group gate satisfied (05 is in approved-groups.json); tests run under the egress guard with a bounded pool (max 2 connections); no Groups 01-04 suites are executed.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "approved": true,
+        "poolMax": 2
+      }
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-40",
+      "scenario_id": "TC-40-ALL-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (pg_catalog, read only)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "catalog-inspection",
+      "evidence_type": "catalog-inspection",
+      "source_location": "[05-database-security/tests/tc40.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Catalog] No INSERT/UPDATE/DELETE/TRUNCATE privilege is held by anon, authenticated or PUBLIC on any application table or view (effective, including inherited and PUBLIC grants); service_role holds them (trusted backend)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "query": "has_table_privilege(<grantee>, <relation>, INSERT|UPDATE|DELETE|TRUNCATE) for anon, authenticated, public, service_role over public ordinary tables (excluding schema_migrations, see TC-40-ALL-02) and views"
+      },
+      "response": {
+        "relationsChecked": 19,
+        "excessWritePrivileges": [],
+        "serviceRoleHoldsAllWritePrivileges": true,
+        "matrix": [
+          {
+            "relation": "announcements",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "assignments",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "audit_logs",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "course_materials",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "courses",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "enrollments",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "lab_sections",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "lecture_sections",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "login_email_otp",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "login_email_otp_lockout",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "roles",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "semesters",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "session_activity",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "staff",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "students",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "submissions",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "user_roles",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "users",
+            "kind": "table",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          },
+          {
+            "relation": "profiles",
+            "kind": "view",
+            "anon": [],
+            "authenticated": [],
+            "public": [],
+            "service_role": [
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE"
+            ]
+          }
+        ]
+      },
+      "observations": "Application RBAC (admin / lecturer / lab teacher / student) is enforced by the four backends; at database level all signed-in users share ONE role, authenticated, which holds no table privilege. Role separation between portals is therefore NOT a database control.",
+      "assertions": [
+        "no write privilege for anon, authenticated or PUBLIC on any application table or view",
+        "service_role (trusted backend) keeps full write privileges, so legitimate functionality is not removed"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-40",
+      "scenario_id": "TC-40-ALL-02",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (pg_catalog, read only)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "catalog-inspection",
+      "evidence_type": "catalog-inspection",
+      "source_location": "[05-database-security/tests/tc40.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Catalog + live SQL] Write privileges of anon/authenticated on the remaining public objects: the migration tracking table (schema_migrations) and the identity sequences must carry no write-capable grants; runtime behaviour of any grant found is recorded",
+      "actual": "AssertionError: expected [ …(3) ] to deeply equal []\n    at D:/LLMs_system/security-tests/05-database-security/tests/tc40.test.mjs:57:20\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "preconditions": "schema_migrations is created by the project migration runner; the archived production snapshot lists no such table, so production exposure is unknown (not claimed).",
+      "request": {
+        "query": "has_table_privilege / has_sequence_privilege for anon, authenticated, public; then INSERT / UPDATE / DELETE / TRUNCATE on public.schema_migrations as anon and authenticated inside a transaction that is rolled back"
+      },
+      "response": {
+        "privilegesOnSchemaMigrations": {
+          "anon": [
+            "INSERT",
+            "UPDATE",
+            "DELETE",
+            "TRUNCATE"
+          ],
+          "authenticated": [
+            "INSERT",
+            "UPDATE",
+            "DELETE",
+            "TRUNCATE"
+          ],
+          "public": []
+        },
+        "sequencesWithUntrustedGrants": 14,
+        "sequencesTotal": 14,
+        "runtimeAtSqlLevel": {
+          "anon": {
+            "insert": "RLS_DENIED",
+            "update": "ok, 0 rows (RLS hides the rows)",
+            "delete": "ok, 0 rows (RLS hides the rows)",
+            "truncate": "ALLOWED"
+          },
+          "authenticated": {
+            "insert": "RLS_DENIED",
+            "update": "ok, 0 rows (RLS hides the rows)",
+            "delete": "ok, 0 rows (RLS hides the rows)",
+            "truncate": "ALLOWED"
+          }
+        },
+        "stateBefore": {
+          "schema_migrations": "4:1029f55483fd"
+        },
+        "stateAfterRollback": {
+          "schema_migrations": "4:1029f55483fd"
+        },
+        "unchangedAfterRollback": true,
+        "defaultPrivilegesCause": [
+          {
+            "type": "S",
+            "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"
+          },
+          {
+            "type": "f",
+            "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+          },
+          {
+            "type": "r",
+            "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+          }
+        ]
+      },
+      "observations": "FINDING F-G05-01 (Low): excess default grants. Not reachable through the Data API (PostgREST has no TRUNCATE, nextval/setval are not exposed) and no actual unauthorized write was demonstrated through any application or Data API interface; the SQL-level TRUNCATE needs a direct session as anon/authenticated, which untrusted users do not have. Sequences were NOT advanced (nextval is not transactional); their exposure is catalog evidence only.",
+      "assertions": [
+        "expected: no write-capable grant for anon/authenticated/PUBLIC on schema_migrations or the sequences",
+        "actual: full table privileges on schema_migrations and USAGE+UPDATE on every identity sequence (Supabase default privileges on objects created by postgres)",
+        "INSERT/UPDATE/DELETE on schema_migrations are stopped by RLS; TRUNCATE is NOT (RLS does not apply to TRUNCATE) and succeeds at SQL level (rolled back, table verified unchanged)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-40",
+      "scenario_id": "TC-40-DB-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (SET LOCAL ROLE in a rolled-back transaction)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-sql",
+      "evidence_type": "live-sql",
+      "source_location": "[05-database-security/tests/tc40.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Live SQL] As anon and as authenticated, INSERT/UPDATE/DELETE against every application table are denied with SQLSTATE 42501 (permission denied, raised before any row is touched); the data state is unchanged and synthetic G05 rows are not modified",
+      "actual": "AssertionError: expected [ …(28) ] to deeply equal []\n    at D:/LLMs_system/security-tests/05-database-security/tests/tc40.test.mjs:85:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "request": {
+        "roles": "anon; authenticated (jwt claims sub = synthetic student, role = authenticated)",
+        "statements": "INSERT ... DEFAULT VALUES, UPDATE <col>=<col> WHERE false, DELETE WHERE false on every application table and the profiles view; UPDATE/DELETE of the synthetic G05 course and semester"
+      },
+      "response": {
+        "statements": 122,
+        "results": {
+          "PRIV_DENIED": 94,
+          "OTHER:428C9": 28
+        },
+        "nonDenied": [
+          "anon UPDATE announcements: OTHER:428C9",
+          "anon UPDATE assignments: OTHER:428C9",
+          "anon UPDATE audit_logs: OTHER:428C9",
+          "anon UPDATE course_materials: OTHER:428C9",
+          "anon UPDATE courses: OTHER:428C9",
+          "anon UPDATE enrollments: OTHER:428C9",
+          "anon UPDATE lab_sections: OTHER:428C9",
+          "anon UPDATE lecture_sections: OTHER:428C9",
+          "anon UPDATE roles: OTHER:428C9",
+          "anon UPDATE semesters: OTHER:428C9",
+          "anon UPDATE staff: OTHER:428C9",
+          "anon UPDATE students: OTHER:428C9",
+          "anon UPDATE submissions: OTHER:428C9",
+          "anon UPDATE users: OTHER:428C9",
+          "authenticated UPDATE announcements: OTHER:428C9",
+          "authenticated UPDATE assignments: OTHER:428C9",
+          "authenticated UPDATE audit_logs: OTHER:428C9",
+          "authenticated UPDATE course_materials: OTHER:428C9",
+          "authenticated UPDATE courses: OTHER:428C9",
+          "authenticated UPDATE enrollments: OTHER:428C9",
+          "authenticated UPDATE lab_sections: OTHER:428C9",
+          "authenticated UPDATE lecture_sections: OTHER:428C9",
+          "authenticated UPDATE roles: OTHER:428C9",
+          "authenticated UPDATE semesters: OTHER:428C9",
+          "authenticated UPDATE staff: OTHER:428C9",
+          "authenticated UPDATE students: OTHER:428C9",
+          "authenticated UPDATE submissions: OTHER:428C9",
+          "authenticated UPDATE users: OTHER:428C9"
+        ],
+        "changedTables": [],
+        "syntheticCourseUnchanged": true,
+        "sample": [
+          {
+            "role": "anon",
+            "relation": "courses",
+            "op": "INSERT",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "anon",
+            "relation": "courses",
+            "op": "UPDATE",
+            "result": "OTHER:428C9",
+            "sqlstate": "428C9"
+          },
+          {
+            "role": "anon",
+            "relation": "courses",
+            "op": "DELETE",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "anon",
+            "relation": "courses",
+            "op": "UPDATE synthetic row",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "anon",
+            "relation": "courses",
+            "op": "DELETE synthetic row",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "anon",
+            "relation": "users",
+            "op": "INSERT",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "anon",
+            "relation": "users",
+            "op": "UPDATE",
+            "result": "OTHER:428C9",
+            "sqlstate": "428C9"
+          },
+          {
+            "role": "anon",
+            "relation": "users",
+            "op": "DELETE",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "anon",
+            "relation": "profiles",
+            "op": "INSERT",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "anon",
+            "relation": "profiles",
+            "op": "UPDATE",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "anon",
+            "relation": "profiles",
+            "op": "DELETE",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "authenticated",
+            "relation": "courses",
+            "op": "INSERT",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          }
+        ]
+      },
+      "observations": "SQL permission denial is raised at statement analysis, before any row is read, so RLS is not reached for these relations (see TC-42-ALL-03 for the RLS layer).",
+      "assertions": [
+        "every statement fails with SQLSTATE 42501 \"permission denied for table|view\" (privilege layer; WHERE false would succeed with 0 rows if the privilege existed)",
+        "no application table changed and the synthetic G05 rows are intact",
+        "the same statement shapes work for the trusted identity (TC-40-POS-01), so the denial is authorization, not an invalid statement"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-40",
+      "scenario_id": "TC-40-API-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (PostgREST Data API)",
+      "method": "REST",
+      "endpoint": "/rest/v1/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-data-api",
+      "evidence_type": "live-data-api",
+      "source_location": "[05-database-security/tests/tc40.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Data API] As anon (anon key only), POST/PATCH/DELETE against every application table and the profiles view are refused (401/403, 42501); state unchanged",
+      "actual": "AssertionError: expected [ …(22) ] to deeply equal []\n    at D:/LLMs_system/security-tests/05-database-security/tests/tc40.test.mjs:113:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "request": {
+        "identity": "anon (apikey = anon key, no user token)",
+        "requests": 59,
+        "shapes": "POST {} / PATCH ?<pk>=eq.0 / DELETE ?<pk>=eq.0 for each application table and profiles; PATCH/DELETE of the synthetic G05 course"
+      },
+      "response": {
+        "results": {
+          "PRIV_DENIED": 37,
+          "OTHER:400:428C9": 14,
+          "OTHER:400:22P02": 8
+        },
+        "nonDenied": [
+          "PATCH announcements: 400 OTHER:400:428C9",
+          "PATCH assignments: 400 OTHER:400:428C9",
+          "PATCH audit_logs: 400 OTHER:400:428C9",
+          "PATCH course_materials: 400 OTHER:400:428C9",
+          "PATCH courses: 400 OTHER:400:428C9",
+          "PATCH enrollments: 400 OTHER:400:428C9",
+          "PATCH lab_sections: 400 OTHER:400:428C9",
+          "PATCH lecture_sections: 400 OTHER:400:428C9",
+          "PATCH login_email_otp: 400 OTHER:400:22P02",
+          "DELETE login_email_otp: 400 OTHER:400:22P02",
+          "PATCH login_email_otp_lockout: 400 OTHER:400:22P02",
+          "DELETE login_email_otp_lockout: 400 OTHER:400:22P02",
+          "PATCH roles: 400 OTHER:400:428C9",
+          "PATCH semesters: 400 OTHER:400:428C9",
+          "PATCH session_activity: 400 OTHER:400:22P02",
+          "DELETE session_activity: 400 OTHER:400:22P02",
+          "PATCH staff: 400 OTHER:400:428C9",
+          "PATCH students: 400 OTHER:400:428C9",
+          "PATCH submissions: 400 OTHER:400:428C9",
+          "PATCH users: 400 OTHER:400:428C9",
+          "PATCH profiles: 400 OTHER:400:22P02",
+          "DELETE profiles: 400 OTHER:400:22P02"
+        ],
+        "statusCodes": [
+          "401/42501",
+          "400/428C9",
+          "400/22P02"
+        ],
+        "changedTables": [],
+        "syntheticCourseUnchanged": true
+      },
+      "assertions": [
+        "every request is refused with HTTP 401 and PostgREST code 42501 (permission denied, privilege layer)",
+        "database state verified through the trusted connection: no table changed, synthetic row intact"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-40",
+      "scenario_id": "TC-40-API-02",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "authenticated (Student, Lecturer, Admin synthetic accounts)",
+      "environment": "isolated campuscore-test project (PostgREST Data API)",
+      "method": "REST",
+      "endpoint": "/rest/v1/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-data-api",
+      "evidence_type": "live-data-api",
+      "source_location": "[05-database-security/tests/tc40.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Data API] As authenticated users (student, lecturer, admin: one shared database role), writes against every application table and the profiles view (including self-service privilege-escalation attempts) are refused; state unchanged",
+      "actual": "AssertionError: expected [ …(66) ] to deeply equal []\n    at D:/LLMs_system/security-tests/05-database-security/tests/tc40.test.mjs:137:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "request": {
+        "identities": {
+          "student": {
+            "applicationRole": "student",
+            "jwtDatabaseRole": "authenticated"
+          },
+          "lecturer": {
+            "applicationRole": "lecturer",
+            "jwtDatabaseRole": "authenticated"
+          },
+          "admin": {
+            "applicationRole": "admin",
+            "jwtDatabaseRole": "authenticated"
+          }
+        },
+        "requests": 181,
+        "escalationAttempts": [
+          "profiles role escalation",
+          "profiles deactivation",
+          "users self-service edit",
+          "user_roles self-assignment"
+        ]
+      },
+      "response": {
+        "results": {
+          "PRIV_DENIED": 111,
+          "OTHER:400:428C9": 42,
+          "OTHER:400:22P02": 24
+        },
+        "escalation": [
+          {
+            "attempt": "profiles role escalation",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "attempt": "profiles deactivation",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "attempt": "users self-service edit",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "attempt": "user_roles self-assignment",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          }
+        ],
+        "nonDenied": [
+          "student PATCH announcements: 400 OTHER:400:428C9",
+          "student PATCH assignments: 400 OTHER:400:428C9",
+          "student PATCH audit_logs: 400 OTHER:400:428C9",
+          "student PATCH course_materials: 400 OTHER:400:428C9",
+          "student PATCH courses: 400 OTHER:400:428C9",
+          "student PATCH enrollments: 400 OTHER:400:428C9",
+          "student PATCH lab_sections: 400 OTHER:400:428C9",
+          "student PATCH lecture_sections: 400 OTHER:400:428C9",
+          "student PATCH login_email_otp: 400 OTHER:400:22P02",
+          "student DELETE login_email_otp: 400 OTHER:400:22P02",
+          "student PATCH login_email_otp_lockout: 400 OTHER:400:22P02",
+          "student DELETE login_email_otp_lockout: 400 OTHER:400:22P02",
+          "student PATCH roles: 400 OTHER:400:428C9",
+          "student PATCH semesters: 400 OTHER:400:428C9",
+          "student PATCH session_activity: 400 OTHER:400:22P02",
+          "student DELETE session_activity: 400 OTHER:400:22P02",
+          "student PATCH staff: 400 OTHER:400:428C9",
+          "student PATCH students: 400 OTHER:400:428C9",
+          "student PATCH submissions: 400 OTHER:400:428C9",
+          "student PATCH users: 400 OTHER:400:428C9",
+          "student PATCH profiles: 400 OTHER:400:22P02",
+          "student DELETE profiles: 400 OTHER:400:22P02",
+          "lecturer PATCH announcements: 400 OTHER:400:428C9",
+          "lecturer PATCH assignments: 400 OTHER:400:428C9",
+          "lecturer PATCH audit_logs: 400 OTHER:400:428C9",
+          "lecturer PATCH course_materials: 400 OTHER:400:428C9",
+          "lecturer PATCH courses: 400 OTHER:400:428C9",
+          "lecturer PATCH enrollments: 400 OTHER:400:428C9",
+          "lecturer PATCH lab_sections: 400 OTHER:400:428C9",
+          "lecturer PATCH lecture_sections: 400 OTHER:400:428C9",
+          "lecturer PATCH login_email_otp: 400 OTHER:400:22P02",
+          "lecturer DELETE login_email_otp: 400 OTHER:400:22P02",
+          "lecturer PATCH login_email_otp_lockout: 400 OTHER:400:22P02",
+          "lecturer DELETE login_email_otp_lockout: 400 OTHER:400:22P02",
+          "lecturer PATCH roles: 400 OTHER:400:428C9",
+          "lecturer PATCH semesters: 400 OTHER:400:428C9",
+          "lecturer PATCH session_activity: 400 OTHER:400:22P02",
+          "lecturer DELETE session_activity: 400 OTHER:400:22P02",
+          "lecturer PATCH staff: 400 OTHER:400:428C9",
+          "lecturer PATCH students: 400 OTHER:400:428C9",
+          "lecturer PATCH submissions: 400 OTHER:400:428C9",
+          "lecturer PATCH users: 400 OTHER:400:428C9",
+          "lecturer PATCH profiles: 400 OTHER:400:22P02",
+          "lecturer DELETE profiles: 400 OTHER:400:22P02",
+          "admin PATCH announcements: 400 OTHER:400:428C9",
+          "admin PATCH assignments: 400 OTHER:400:428C9",
+          "admin PATCH audit_logs: 400 OTHER:400:428C9",
+          "admin PATCH course_materials: 400 OTHER:400:428C9",
+          "admin PATCH courses: 400 OTHER:400:428C9",
+          "admin PATCH enrollments: 400 OTHER:400:428C9",
+          "admin PATCH lab_sections: 400 OTHER:400:428C9",
+          "admin PATCH lecture_sections: 400 OTHER:400:428C9",
+          "admin PATCH login_email_otp: 400 OTHER:400:22P02",
+          "admin DELETE login_email_otp: 400 OTHER:400:22P02",
+          "admin PATCH login_email_otp_lockout: 400 OTHER:400:22P02",
+          "admin DELETE login_email_otp_lockout: 400 OTHER:400:22P02",
+          "admin PATCH roles: 400 OTHER:400:428C9",
+          "admin PATCH semesters: 400 OTHER:400:428C9",
+          "admin PATCH session_activity: 400 OTHER:400:22P02",
+          "admin DELETE session_activity: 400 OTHER:400:22P02",
+          "admin PATCH staff: 400 OTHER:400:428C9",
+          "admin PATCH students: 400 OTHER:400:428C9",
+          "admin PATCH submissions: 400 OTHER:400:428C9",
+          "admin PATCH users: 400 OTHER:400:428C9",
+          "admin PATCH profiles: 400 OTHER:400:22P02",
+          "admin DELETE profiles: 400 OTHER:400:22P02"
+        ],
+        "changedTables": [],
+        "authUserMetadataUnchanged": true,
+        "syntheticCourseUnchanged": true
+      },
+      "observations": "Application RBAC is enforced in the backends, not by database roles: the distinction between portals does not exist at the database layer.",
+      "assertions": [
+        "all three application roles map to the same database role (authenticated) and none can write any application table or the profiles view",
+        "self-service escalation (profiles role/is_active, own users row, user_roles) is refused at the privilege layer",
+        "auth.users metadata of the three accounts and every application table are unchanged"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-40",
+      "scenario_id": "TC-40-API-03",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (PostgREST Data API)",
+      "method": "REST",
+      "endpoint": "/rest/v1/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-data-api",
+      "evidence_type": "live-data-api",
+      "source_location": "[05-database-security/tests/tc40.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Data API] schema_migrations is the one public table that anon/authenticated hold grants on: INSERT/UPDATE/DELETE through the Data API are stopped by Row-Level Security (no policy), and the table is unchanged (RLS layer, not privilege layer)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "identities": "anon; authenticated (synthetic student)",
+        "operations": "POST, PATCH, DELETE, GET on schema_migrations"
+      },
+      "response": {
+        "probes": [
+          {
+            "identity": "anon",
+            "insert": {
+              "status": 401,
+              "result": "RLS_DENIED"
+            },
+            "update": {
+              "status": 200,
+              "result": "RLS_FILTERED",
+              "rows": 0
+            },
+            "delete": {
+              "status": 200,
+              "result": "RLS_FILTERED",
+              "rows": 0
+            },
+            "select": {
+              "status": 200,
+              "rows": 0
+            }
+          },
+          {
+            "identity": "authenticated (student)",
+            "insert": {
+              "status": 403,
+              "result": "RLS_DENIED"
+            },
+            "update": {
+              "status": 200,
+              "result": "RLS_FILTERED",
+              "rows": 0
+            },
+            "delete": {
+              "status": 200,
+              "result": "RLS_FILTERED",
+              "rows": 0
+            },
+            "select": {
+              "status": 200,
+              "rows": 0
+            }
+          }
+        ],
+        "tableRowCountThroughTrustedConnection": 4,
+        "serviceKeySees": 4,
+        "unchanged": true
+      },
+      "observations": "This is the only public table where RLS, not missing grants, is the first barrier (see F-G05-01). RLS is enabled with no policy, i.e. default deny.",
+      "assertions": [
+        "INSERT is refused with 42501 \"new row violates row-level security policy\" (RLS layer: privilege exists, no policy allows it)",
+        "UPDATE/DELETE affect zero rows and SELECT returns zero rows although the table holds rows",
+        "table unchanged afterwards"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-40",
+      "scenario_id": "TC-40-POS-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "service_role (trusted backend identity)",
+      "environment": "isolated campuscore-test project (PostgREST Data API)",
+      "method": "REST",
+      "endpoint": "/rest/v1/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-data-api",
+      "evidence_type": "live-data-api",
+      "source_location": "[05-database-security/tests/tc40.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Positive control] The trusted backend identity can insert, update and delete a synthetic G05 record through the Data API and through the backend database connection, so the denials above are not caused by invalid fixtures or constraints",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "identity": "service_role (the backends use it through supabase-js) and postgres (backend pg pool)",
+        "operations": "POST, PATCH, DELETE on courses through the Data API; UPDATE through the pool; synthetic G05 data only"
+      },
+      "response": {
+        "insert": {
+          "status": 201,
+          "created": true
+        },
+        "update": {
+          "status": 200,
+          "titleChanged": true
+        },
+        "delete": {
+          "status": 200,
+          "rowGone": true
+        },
+        "poolUpdate": {
+          "rowCount": 1,
+          "titleChanged": true
+        }
+      },
+      "assertions": [
+        "the trusted identity can create, modify and delete a synthetic record through both channels",
+        "the same statements (TC-40-DB-01 / API-01 / API-02) are denied for anon and authenticated: valid fixtures and constraints do not explain those denials"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-41",
+      "scenario_id": "TC-41-ALL-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (pg_catalog, read only)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "catalog-inspection",
+      "evidence_type": "catalog-inspection",
+      "source_location": "[05-database-security/tests/tc41.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Catalog] Inventory of the application-defined routines in the public schema, each classified as callable RPC, trigger function or event-trigger function, with owner, volatility and result type",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "query": "all functions/procedures in schema public, classified by result type (trigger / event_trigger / other) and by use in pg_trigger and pg_event_trigger"
+      },
+      "response": {
+        "routines": [
+          {
+            "name": "check_session_activity",
+            "args": "p_session_id uuid, p_user_id uuid",
+            "kind": "callable RPC",
+            "owner": "postgres",
+            "volatility": "volatile",
+            "returns": "boolean",
+            "language": "plpgsql"
+          },
+          {
+            "name": "email_otp_lock_seconds",
+            "args": "p_user uuid",
+            "kind": "callable RPC",
+            "owner": "postgres",
+            "volatility": "stable",
+            "returns": "integer",
+            "language": "sql"
+          },
+          {
+            "name": "handle_profile_update",
+            "args": "",
+            "kind": "trigger function",
+            "owner": "postgres",
+            "volatility": "volatile",
+            "returns": "trigger",
+            "language": "plpgsql"
+          },
+          {
+            "name": "issue_email_otp",
+            "args": "p_session uuid, p_user uuid, p_hash text",
+            "kind": "callable RPC",
+            "owner": "postgres",
+            "volatility": "volatile",
+            "returns": "boolean",
+            "language": "plpgsql"
+          },
+          {
+            "name": "rls_auto_enable",
+            "args": "",
+            "kind": "event-trigger function",
+            "owner": "postgres",
+            "volatility": "volatile",
+            "returns": "event_trigger",
+            "language": "plpgsql"
+          },
+          {
+            "name": "verify_email_otp",
+            "args": "p_session uuid, p_user uuid, p_hash text",
+            "kind": "callable RPC",
+            "owner": "postgres",
+            "volatility": "volatile",
+            "returns": "boolean",
+            "language": "plpgsql"
+          }
+        ],
+        "triggersInPublic": [
+          {
+            "trigger": "trg_profiles_update",
+            "on": "profiles",
+            "function": "handle_profile_update",
+            "enabled": "O"
+          }
+        ],
+        "eventTriggers": [
+          {
+            "evtname": "ensure_rls",
+            "evtevent": "ddl_command_end",
+            "evtenabled": "O",
+            "fn": "rls_auto_enable"
+          },
+          {
+            "evtname": "issue_graphql_placeholder",
+            "evtevent": "sql_drop",
+            "evtenabled": "O",
+            "fn": "set_graphql_placeholder"
+          },
+          {
+            "evtname": "issue_pg_cron_access",
+            "evtevent": "ddl_command_end",
+            "evtenabled": "O",
+            "fn": "grant_pg_cron_access"
+          },
+          {
+            "evtname": "issue_pg_graphql_access",
+            "evtevent": "ddl_command_end",
+            "evtenabled": "O",
+            "fn": "grant_pg_graphql_access"
+          },
+          {
+            "evtname": "issue_pg_net_access",
+            "evtevent": "ddl_command_end",
+            "evtenabled": "O",
+            "fn": "grant_pg_net_access"
+          },
+          {
+            "evtname": "pgrst_ddl_watch",
+            "evtevent": "ddl_command_end",
+            "evtenabled": "O",
+            "fn": "pgrst_ddl_watch"
+          },
+          {
+            "evtname": "pgrst_drop_watch",
+            "evtevent": "sql_drop",
+            "evtenabled": "O",
+            "fn": "pgrst_drop_watch"
+          }
+        ],
+        "unexpectedRoutines": []
+      },
+      "observations": "Trigger-only routines are not part of the RPC surface; they are reviewed separately in TC-41-TRG-01.",
+      "assertions": [
+        "every public routine is accounted for: 4 callable RPCs (session check + OTP issue/verify/lock query), 1 table trigger function, 1 event-trigger function",
+        "no routine outside the expected inventory exists (an unexpected routine would need review)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-41",
+      "scenario_id": "TC-41-ALL-02",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (pg_catalog, read only)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "catalog-inspection",
+      "evidence_type": "catalog-inspection",
+      "source_location": "[05-database-security/tests/tc41.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Catalog] Effective EXECUTE (has_function_privilege, inherited and PUBLIC grants included) on every RPC: only the trusted backend identity may execute; anon, authenticated and PUBLIC may not",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "query": "has_function_privilege(anon|authenticated|public|service_role, <rpc>, execute)"
+      },
+      "response": {
+        "rpcs": [
+          {
+            "routine": "check_session_activity",
+            "owner": "postgres",
+            "acl": "{postgres=X/postgres,service_role=X/postgres}",
+            "anon": false,
+            "authenticated": false,
+            "public": false,
+            "service_role": true
+          },
+          {
+            "routine": "email_otp_lock_seconds",
+            "owner": "postgres",
+            "acl": "{postgres=X/postgres,service_role=X/postgres}",
+            "anon": false,
+            "authenticated": false,
+            "public": false,
+            "service_role": true
+          },
+          {
+            "routine": "issue_email_otp",
+            "owner": "postgres",
+            "acl": "{postgres=X/postgres,service_role=X/postgres}",
+            "anon": false,
+            "authenticated": false,
+            "public": false,
+            "service_role": true
+          },
+          {
+            "routine": "verify_email_otp",
+            "owner": "postgres",
+            "acl": "{postgres=X/postgres,service_role=X/postgres}",
+            "anon": false,
+            "authenticated": false,
+            "public": false,
+            "service_role": true
+          }
+        ],
+        "untrustedCanExecute": [],
+        "trustedCannotExecute": [],
+        "defaultFunctionPrivilegesForFutureObjects": [
+          {
+            "for_role": "postgres",
+            "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+          },
+          {
+            "for_role": "supabase_admin",
+            "acl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"
+          }
+        ]
+      },
+      "observations": "Default privileges in public would grant EXECUTE on FUTURE functions to anon/authenticated/service_role (same as the archived production snapshot): any new routine needs an explicit REVOKE. Existing routines are not affected; this is the same root cause as F-G05-01 (default privileges), reported there.",
+      "assertions": [
+        "anon, authenticated and PUBLIC cannot execute any RPC (the grants were explicitly revoked and given to service_role only)",
+        "service_role can execute all of them (backend functionality available)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-41",
+      "scenario_id": "TC-41-ALL-03",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (pg_catalog, read only)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "catalog-inspection",
+      "evidence_type": "catalog-inspection",
+      "source_location": "[05-database-security/tests/tc41.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Catalog] SECURITY DEFINER, ownership and search_path review of every routine (including whether each SECURITY DEFINER routine can be reached by an untrusted caller)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "query": "prosecdef, proowner, proconfig, definition for every public routine; CREATE privilege on schema public"
+      },
+      "response": {
+        "routines": [
+          {
+            "routine": "check_session_activity",
+            "kind": "callable RPC",
+            "securityDefiner": true,
+            "owner": "postgres",
+            "searchPath": "{\"search_path=public, auth\"}",
+            "reachableByUntrusted": false
+          },
+          {
+            "routine": "email_otp_lock_seconds",
+            "kind": "callable RPC",
+            "securityDefiner": false,
+            "owner": "postgres",
+            "searchPath": null,
+            "reachableByUntrusted": false
+          },
+          {
+            "routine": "handle_profile_update",
+            "kind": "trigger function",
+            "securityDefiner": true,
+            "owner": "postgres",
+            "searchPath": null,
+            "reachableByUntrusted": "not callable (trigger-only)"
+          },
+          {
+            "routine": "issue_email_otp",
+            "kind": "callable RPC",
+            "securityDefiner": false,
+            "owner": "postgres",
+            "searchPath": null,
+            "reachableByUntrusted": false
+          },
+          {
+            "routine": "rls_auto_enable",
+            "kind": "event-trigger function",
+            "securityDefiner": true,
+            "owner": "postgres",
+            "searchPath": "{search_path=pg_catalog}",
+            "reachableByUntrusted": "not callable (trigger-only)"
+          },
+          {
+            "routine": "verify_email_otp",
+            "kind": "callable RPC",
+            "securityDefiner": false,
+            "owner": "postgres",
+            "searchPath": null,
+            "reachableByUntrusted": false
+          }
+        ],
+        "securityDefinerWithoutFixedSearchPath": [
+          "handle_profile_update"
+        ],
+        "bodyReview": [
+          {
+            "routine": "handle_profile_update",
+            "relationRefs": [
+              "auth.users",
+              "public.users"
+            ],
+            "allQualified": true
+          }
+        ],
+        "nonPostgresOwners": [],
+        "createOnPublicSchema": {
+          "anon": false,
+          "authenticated": false,
+          "public": false
+        }
+      },
+      "observations": "Observation I-G05-1 (Info, same as the archived production snapshot, no exploit path demonstrated): handle_profile_update is SECURITY DEFINER without a pinned search_path. Best practice is SET search_path; here it is mitigated by schema-qualified references, no CREATE on public and no direct caller. Not a failure; hardening can be proposed if wanted.",
+      "assertions": [
+        "every routine is owned by postgres",
+        "SECURITY DEFINER routines: check_session_activity pins search_path (public, auth) and is executable by service_role only; rls_auto_enable pins pg_catalog; handle_profile_update does NOT pin a search_path",
+        "handle_profile_update is a trigger function: untrusted roles cannot call it, hold no CREATE on public (cannot plant objects) and its body references only schema-qualified relations (auth.users, public.users)",
+        "the OTP routines are SECURITY INVOKER and rely on service_role table grants"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-41",
+      "scenario_id": "TC-41-DB-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (SET LOCAL ROLE in a rolled-back transaction)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-sql",
+      "evidence_type": "live-sql",
+      "source_location": "[05-database-security/tests/tc41.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Live SQL] As anon and as authenticated, calling each RPC (session/OTP routines) is denied with SQLSTATE 42501 before the routine body runs",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "roles": "anon; authenticated (synthetic student claims)",
+        "calls": 8
+      },
+      "response": {
+        "results": [
+          {
+            "role": "anon",
+            "routine": "check_session_activity",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "anon",
+            "routine": "email_otp_lock_seconds",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "anon",
+            "routine": "issue_email_otp",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "anon",
+            "routine": "verify_email_otp",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "authenticated",
+            "routine": "check_session_activity",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "authenticated",
+            "routine": "email_otp_lock_seconds",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "authenticated",
+            "routine": "issue_email_otp",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          },
+          {
+            "role": "authenticated",
+            "routine": "verify_email_otp",
+            "result": "PRIV_DENIED",
+            "sqlstate": "42501"
+          }
+        ],
+        "sampleMessage": "permission denied for function check_session_activity",
+        "nonDenied": [],
+        "changedTables": []
+      },
+      "observations": "Arguments are random UUIDs and a dummy hash; a call that unexpectedly succeeded would only touch rows keyed by those random values (and the transaction is rolled back).",
+      "assertions": [
+        "each call fails with SQLSTATE 42501 \"permission denied for function\" before the body runs",
+        "OTP and session tables unchanged"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-41",
+      "scenario_id": "TC-41-API-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (PostgREST Data API)",
+      "method": "POST",
+      "endpoint": "/rest/v1/rpc/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-data-api",
+      "evidence_type": "live-data-api",
+      "source_location": "[05-database-security/tests/tc41.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Data API] As anon and as authenticated users, POST /rpc/<routine> is refused for every RPC (401/403, 42501) and no OTP/session state changes",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "identities": "anon key; JWTs of synthetic student, lecturer, admin",
+        "calls": 16
+      },
+      "response": {
+        "results": [
+          {
+            "identity": "anon",
+            "routine": "check_session_activity",
+            "status": 401,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "anon",
+            "routine": "email_otp_lock_seconds",
+            "status": 401,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "anon",
+            "routine": "issue_email_otp",
+            "status": 401,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "anon",
+            "routine": "verify_email_otp",
+            "status": 401,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (student)",
+            "routine": "check_session_activity",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (student)",
+            "routine": "email_otp_lock_seconds",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (student)",
+            "routine": "issue_email_otp",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (student)",
+            "routine": "verify_email_otp",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (lecturer)",
+            "routine": "check_session_activity",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (lecturer)",
+            "routine": "email_otp_lock_seconds",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (lecturer)",
+            "routine": "issue_email_otp",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (lecturer)",
+            "routine": "verify_email_otp",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (admin)",
+            "routine": "check_session_activity",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (admin)",
+            "routine": "email_otp_lock_seconds",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (admin)",
+            "routine": "issue_email_otp",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (admin)",
+            "routine": "verify_email_otp",
+            "status": 403,
+            "code": "42501",
+            "result": "PRIV_DENIED"
+          }
+        ],
+        "nonDenied": [],
+        "changedTables": []
+      },
+      "assertions": [
+        "every RPC call by an untrusted identity is refused with 401/42501",
+        "OTP/session state unchanged"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-41",
+      "scenario_id": "TC-41-POS-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "service_role (trusted backend identity)",
+      "environment": "isolated campuscore-test project (PostgREST Data API)",
+      "method": "POST",
+      "endpoint": "/rest/v1/rpc/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-data-api",
+      "evidence_type": "live-data-api",
+      "source_location": "[05-database-security/tests/tc41.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Positive control] The trusted backend identity can execute the session and OTP routines with synthetic fixtures (issue then verify an OTP for a synthetic session, lock query, session check); the synthetic rows are removed",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "identity": "service_role",
+        "routines": "email_otp_lock_seconds, check_session_activity (random session), issue_email_otp, verify_email_otp (correct hash for the synthetic session)",
+        "fixtures": "synthetic session id and hash; the OTP fixture user is a seeded synthetic student; rows removed afterwards"
+      },
+      "response": {
+        "lockSeconds": {
+          "status": 200,
+          "value": 0
+        },
+        "sessionCheckUnknownSession": {
+          "status": 200,
+          "value": false
+        },
+        "issue": {
+          "status": 200,
+          "value": true,
+          "rowCreated": true
+        },
+        "verify": {
+          "status": 200,
+          "value": true,
+          "rowVerified": true
+        }
+      },
+      "assertions": [
+        "the backend identity can execute every RPC; results are the intended ones (no lock = 0, unknown session = false, issue = true, verify with the right hash = true)",
+        "the same calls are denied to anon and authenticated (TC-41-DB-01, TC-41-API-01)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-41",
+      "scenario_id": "TC-41-TRG-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (SET LOCAL ROLE in a rolled-back transaction)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-sql",
+      "evidence_type": "live-sql",
+      "source_location": "[05-database-security/tests/tc41.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Live SQL] Trigger-only and event-trigger-only routines hold a PUBLIC EXECUTE grant but are not callable as RPCs: a direct call is rejected by PostgreSQL (0A000) for anon, authenticated and the Data API; the grant alone is not exposure",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "routines": [
+          "handle_profile_update (trigger function)",
+          "rls_auto_enable (event-trigger function)"
+        ],
+        "calls": "select public.<fn>() as anon and authenticated; POST /rpc/<fn> as authenticated"
+      },
+      "response": {
+        "results": [
+          {
+            "routine": "handle_profile_update",
+            "kind": "trigger function",
+            "via": "SQL as anon",
+            "publicExecuteGrant": true,
+            "result": "NOT_CALLABLE",
+            "sqlstate": "0A000",
+            "message": "trigger functions can only be called as triggers"
+          },
+          {
+            "routine": "handle_profile_update",
+            "kind": "trigger function",
+            "via": "SQL as authenticated",
+            "publicExecuteGrant": true,
+            "result": "NOT_CALLABLE",
+            "sqlstate": "0A000",
+            "message": "trigger functions can only be called as triggers"
+          },
+          {
+            "routine": "handle_profile_update",
+            "kind": "trigger function",
+            "via": "Data API as authenticated (student)",
+            "publicExecuteGrant": true,
+            "result": "NOT_EXPOSED",
+            "status": 404,
+            "code": "PGRST202",
+            "message": "Could not find the function public.handle_profile_update without parameters in the schema cache"
+          },
+          {
+            "routine": "rls_auto_enable",
+            "kind": "event-trigger function",
+            "via": "SQL as anon",
+            "publicExecuteGrant": true,
+            "result": "NOT_CALLABLE",
+            "sqlstate": "0A000",
+            "message": "cannot display a value of type event_trigger"
+          },
+          {
+            "routine": "rls_auto_enable",
+            "kind": "event-trigger function",
+            "via": "SQL as authenticated",
+            "publicExecuteGrant": true,
+            "result": "NOT_CALLABLE",
+            "sqlstate": "0A000",
+            "message": "cannot display a value of type event_trigger"
+          },
+          {
+            "routine": "rls_auto_enable",
+            "kind": "event-trigger function",
+            "via": "Data API as authenticated (student)",
+            "publicExecuteGrant": true,
+            "result": "OTHER:400:0A000",
+            "status": 400,
+            "code": "0A000",
+            "message": "cannot display a value of type event_trigger"
+          }
+        ],
+        "nonRejected": [],
+        "profilesTriggerStillEnabled": "O"
+      },
+      "observations": "A PUBLIC EXECUTE grant on a trigger-only routine is not public RPC exposure; it is recorded as catalog evidence and separately proven by execution. Do not infer exposure from the ACL alone.",
+      "assertions": [
+        "both routines show EXECUTE for PUBLIC in the catalog (inherited from default privileges, same as the archived production snapshot)",
+        "a direct call is nevertheless rejected by PostgreSQL itself (trigger / event-trigger functions can only be called as triggers) or not exposed; nothing is executed",
+        "the INSTEAD OF UPDATE trigger on profiles remains enabled; its firing needs UPDATE privilege on the profiles view, which untrusted roles do not hold (TC-40, TC-42-PROF-01)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-41",
+      "scenario_id": "TC-41-OTP-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (pg_catalog, read only)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "catalog-inspection",
+      "evidence_type": "catalog-inspection",
+      "source_location": "[05-database-security/tests/tc41.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Catalog] The approved Group 02 OTP remediation is represented in the test schema (lockout table with RLS and no untrusted grants, email_otp_lock_seconds, lockout-aware issue/verify) and its differences from the archived production snapshot are recorded, not claimed as deployed",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "query": "login_email_otp(_lockout) RLS and grants; OTP routine definitions and ACLs; comparison with env-parity/production-snapshot.json"
+      },
+      "response": {
+        "remediationRepresented": {
+          "lockoutTableRls": true,
+          "lockoutNoUntrustedGrants": true,
+          "otpTableNoUntrustedGrants": true,
+          "issueIsLockoutAware": true,
+          "verifyCountsFailuresAndLocks": true,
+          "lockSecondsExecutableOnlyByService": true
+        },
+        "comparison": [
+          {
+            "routine": "email_otp_lock_seconds",
+            "inTestSchema": true,
+            "inProductionSnapshot": false,
+            "definitionIdenticalToProduction": false
+          },
+          {
+            "routine": "issue_email_otp",
+            "inTestSchema": true,
+            "inProductionSnapshot": true,
+            "definitionIdenticalToProduction": false
+          },
+          {
+            "routine": "verify_email_otp",
+            "inTestSchema": true,
+            "inProductionSnapshot": true,
+            "definitionIdenticalToProduction": false
+          },
+          {
+            "routine": "check_session_activity",
+            "inTestSchema": true,
+            "inProductionSnapshot": true,
+            "definitionIdenticalToProduction": true
+          }
+        ],
+        "lockoutTableInProductionSnapshot": false,
+        "lockSecondsInProductionSnapshot": false
+      },
+      "observations": "The test project carries the approved OTP remediation; the archived production snapshot (collected before it) lacks the lockout table and email_otp_lock_seconds. Deployment to production is a separate, unapproved step.",
+      "assertions": [
+        "Group 02 remediation (lockout table with RLS, lockout-aware issue/verify, lock-seconds query restricted to the backend identity) is present in the test schema",
+        "differences from the production snapshot are recorded as intended test-project remediation only; this report does NOT claim they are deployed to production"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-42",
+      "scenario_id": "TC-42-ALL-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (pg_catalog, read only)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "catalog-inspection",
+      "evidence_type": "catalog-inspection",
+      "source_location": "[05-database-security/tests/tc42.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Catalog] Inventory of public ordinary tables vs views: every ordinary table has RLS enabled, policy count is recorded (none), FORCE RLS state and owner are recorded; views are reported as views (no RLS flag claimed)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "query": "relkind, RLS flag, FORCE flag, owner and policy count for every public relation"
+      },
+      "response": {
+        "ordinaryTables": [
+          {
+            "name": "announcements",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "assignments",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "audit_logs",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "course_materials",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "courses",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "enrollments",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "lab_sections",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "lecture_sections",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "login_email_otp",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "login_email_otp_lockout",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "roles",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "schema_migrations",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "semesters",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "session_activity",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "staff",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "students",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "submissions",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "user_roles",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          },
+          {
+            "name": "users",
+            "relkind": "ordinary table",
+            "rlsEnabled": true,
+            "forceRls": false,
+            "owner": "postgres",
+            "policies": 0
+          }
+        ],
+        "views": [
+          {
+            "name": "profiles",
+            "relkind": "view",
+            "rlsFlag": "not applicable (a view has no RLS flag)",
+            "owner": "postgres",
+            "securityInvoker": false,
+            "securityBarrier": false
+          }
+        ],
+        "tablesWithoutRls": [],
+        "publicPolicies": 0,
+        "bypassRlsRoles": [
+          "postgres",
+          "service_role"
+        ]
+      },
+      "observations": "RLS is a second layer. The first layer is the absence of grants for anon/authenticated (TC-42-ALL-02). The backends bypass RLS (service key / owner connection) and enforce authorization themselves.",
+      "assertions": [
+        "every public ordinary table has RLS enabled",
+        "no policy exists in public (0): with RLS enabled and no policy the effective RLS rule is default deny",
+        "FORCE RLS is off: the table owner (postgres) and BYPASSRLS roles (postgres, service_role) are not subject to RLS by design, they are the trusted backend identities",
+        "the profiles view is reported as a view; its protection is privilege-based (TC-42-PROF-01), not RLS"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-42",
+      "scenario_id": "TC-42-ALL-02",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (pg_catalog, read only)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "catalog-inspection",
+      "evidence_type": "catalog-inspection",
+      "source_location": "[05-database-security/tests/tc42.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Catalog] Effective privileges of anon, authenticated and PUBLIC on every public table, view and sequence, plus default privileges for future objects: none expected on any object",
+      "actual": "AssertionError: expected [ 'schema_migrations', …(14) ] to deeply equal []\n    at D:/LLMs_system/security-tests/05-database-security/tests/tc42.test.mjs:38:20\n    at file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "request": {
+        "query": "all privileges of anon, authenticated, public over every public table, view and sequence; default privileges for future objects"
+      },
+      "response": {
+        "objectsChecked": 34,
+        "objectsWithoutUntrustedPrivileges": 19,
+        "objectsWithUntrustedPrivileges": 15,
+        "tablesAndViewsAffected": [
+          "schema_migrations"
+        ],
+        "sequencesAffected": 14,
+        "detail": [
+          {
+            "object": "schema_migrations",
+            "kind": "table",
+            "anon": [
+              "SELECT",
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE",
+              "REFERENCES",
+              "TRIGGER"
+            ],
+            "authenticated": [
+              "SELECT",
+              "INSERT",
+              "UPDATE",
+              "DELETE",
+              "TRUNCATE",
+              "REFERENCES",
+              "TRIGGER"
+            ],
+            "public": []
+          },
+          {
+            "object": "announcements_announcement_id_seq",
+            "kind": "sequence",
+            "anon": [
+              "USAGE",
+              "SELECT",
+              "UPDATE"
+            ],
+            "authenticated": [
+              "USAGE",
+              "SELECT",
+              "UPDATE"
+            ],
+            "public": []
+          },
+          {
+            "object": "assignments_assignment_id_seq",
+            "kind": "sequence",
+            "anon": [
+              "USAGE",
+              "SELECT",
+              "UPDATE"
+            ],
+            "authenticated": [
+              "USAGE",
+              "SELECT",
+              "UPDATE"
+            ],
+            "public": []
+          }
+        ],
+        "defaultPrivilegesInPublicForPostgres": [
+          {
+            "type": "S",
+            "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"
+          },
+          {
+            "type": "f",
+            "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+          },
+          {
+            "type": "r",
+            "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+          }
+        ],
+        "productionSnapshotDefaultPrivilegesIdentical": true
+      },
+      "observations": "FINDING F-G05-01 (Low) - same root cause as TC-40-ALL-02. A configuration difference, not demonstrated data exposure: RLS (enabled, no policy) stops reads and writes to schema_migrations through the Data API (TC-40-API-03, TC-42-API-01), and sequences are not exposed through the Data API. Default privileges are identical to the archived production snapshot; whether production has the same sequence grants cannot be confirmed from that snapshot (sequences not captured).",
+      "assertions": [
+        "expected: no privilege for anon, authenticated or PUBLIC on any public object",
+        "actual: all 17 application tables, the profiles view and the OTP tables are clean; schema_migrations carries full table privileges and the identity sequences USAGE+UPDATE+SELECT",
+        "root cause: Supabase default privileges for objects created by postgres in public grant ALL to anon/authenticated/service_role; the application tables were explicitly revoked, objects created later (migration table) and the sequences were not"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-42",
+      "scenario_id": "TC-42-ALL-03",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (SET LOCAL ROLE in a rolled-back transaction)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-sql",
+      "evidence_type": "live-sql",
+      "source_location": "[05-database-security/tests/tc42.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Live SQL, rolled back] RLS as an independent second layer: with a temporary grant inside a transaction that is rolled back, anon and authenticated see zero rows and cannot insert on every ordinary table; the grants are verified unchanged afterwards",
+      "actual": "error: column \"announcement_id\" can only be updated to DEFAULT\n    at D:\\LLMs_system\\security-tests\\node_modules\\pg\\lib\\client.js:694:17\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async D:/LLMs_system/security-tests/05-database-security/tests/tc42.test.mjs:54:26\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest"
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-42",
+      "scenario_id": "TC-42-API-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (PostgREST Data API)",
+      "method": "REST",
+      "endpoint": "/rest/v1/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-data-api",
+      "evidence_type": "live-data-api",
+      "source_location": "[05-database-security/tests/tc42.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Data API] As anon, GET on every public table and the profiles view is refused at the privilege layer (401, 42501), except schema_migrations which returns no rows because of RLS although the table holds rows",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "identity": "anon",
+        "relations": 20,
+        "shape": "GET /rest/v1/<relation>?select=*&limit=5"
+      },
+      "response": {
+        "results": {
+          "PRIV_DENIED": 19,
+          "RLS_FILTERED": 1
+        },
+        "nonCompliant": [],
+        "schemaMigrations": {
+          "identity": "anon",
+          "relation": "schema_migrations",
+          "kind": "table",
+          "status": 200,
+          "code": null,
+          "result": "RLS_FILTERED",
+          "returnedRows": 0
+        },
+        "tableRowsViaTrustedConnection": 4,
+        "serviceKeySees": 4,
+        "perRelation": [
+          "announcements:401/42501",
+          "assignments:401/42501",
+          "audit_logs:401/42501",
+          "course_materials:401/42501",
+          "courses:401/42501",
+          "enrollments:401/42501",
+          "lab_sections:401/42501",
+          "lecture_sections:401/42501",
+          "login_email_otp:401/42501",
+          "login_email_otp_lockout:401/42501",
+          "roles:401/42501",
+          "schema_migrations:200",
+          "semesters:401/42501",
+          "session_activity:401/42501",
+          "staff:401/42501",
+          "students:401/42501",
+          "submissions:401/42501",
+          "user_roles:401/42501",
+          "users:401/42501",
+          "profiles:401/42501"
+        ]
+      },
+      "assertions": [
+        "every table and the profiles view answers 401 / 42501: the PRIVILEGE layer stops the request, so independent RLS enforcement is not claimed for these relations (see TC-42-ALL-03)",
+        "schema_migrations (holds grants) answers 200 with zero rows although it holds rows: here RLS is the barrier"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-42",
+      "scenario_id": "TC-42-API-02",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "authenticated (Student, Lecturer, Admin synthetic accounts)",
+      "environment": "isolated campuscore-test project (PostgREST Data API)",
+      "method": "REST",
+      "endpoint": "/rest/v1/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-data-api",
+      "evidence_type": "live-data-api",
+      "source_location": "[05-database-security/tests/tc42.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Data API] As authenticated users, GET on every public table and the profiles view is refused (42501); schema_migrations returns no rows (RLS); the seeded rows of other users are never returned",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "identities": {
+          "student": "authenticated",
+          "lecturer": "authenticated",
+          "admin": "authenticated"
+        },
+        "relations": 20
+      },
+      "response": {
+        "results": {
+          "PRIV_DENIED": 57,
+          "RLS_FILTERED": 3
+        },
+        "nonCompliant": [],
+        "schemaMigrationsPerIdentity": [
+          {
+            "identity": "authenticated (student)",
+            "status": 200,
+            "rows": 0
+          },
+          {
+            "identity": "authenticated (lecturer)",
+            "status": 200,
+            "rows": 0
+          },
+          {
+            "identity": "authenticated (admin)",
+            "status": 200,
+            "rows": 0
+          }
+        ],
+        "tableRowsViaTrustedConnection": 4,
+        "serviceKeySees": 4
+      },
+      "assertions": [
+        "no authenticated identity can read any application table or the profiles view (42501 at the privilege layer), so no other user's seeded row is ever returned",
+        "schema_migrations returns zero rows for every identity although it holds rows (RLS)",
+        "admin, lecturer and student behave identically at database level: application roles are not database roles"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-42",
+      "scenario_id": "TC-42-PROF-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (PostgREST Data API)",
+      "method": "REST",
+      "endpoint": "/rest/v1/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-data-api",
+      "evidence_type": "live-data-api",
+      "source_location": "[05-database-security/tests/tc42.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Catalog + Data API] profiles view (remediated): owner, security_invoker/barrier properties, no privileges for anon/authenticated/PUBLIC, denied through the Data API, readable by the trusted identity; INSTEAD OF trigger function not callable by untrusted roles",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "relation": "public.profiles (view over auth.users: id, email, full_name, role, is_active, created_at)"
+      },
+      "response": {
+        "owner": "postgres",
+        "securityInvoker": false,
+        "reloptions": null,
+        "privileges": {
+          "anon": [],
+          "authenticated": [],
+          "public": [],
+          "service_role": [
+            "SELECT",
+            "INSERT",
+            "UPDATE",
+            "DELETE",
+            "TRUNCATE",
+            "REFERENCES",
+            "TRIGGER"
+          ]
+        },
+        "rlsFlagOnView": false,
+        "insteadOfTriggers": [
+          {
+            "trigger": "trg_profiles_update",
+            "function": "handle_profile_update",
+            "enabled": "O"
+          }
+        ],
+        "liveSql": {
+          "anon": "PRIV_DENIED",
+          "authenticated": "PRIV_DENIED"
+        },
+        "dataApi": [
+          {
+            "identity": "anon",
+            "status": 401,
+            "code": "42501",
+            "message": "permission denied for view profiles",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (student)",
+            "status": 403,
+            "code": "42501",
+            "message": "permission denied for view profiles",
+            "result": "PRIV_DENIED"
+          },
+          {
+            "identity": "authenticated (lecturer)",
+            "status": 403,
+            "code": "42501",
+            "message": "permission denied for view profiles",
+            "result": "PRIV_DENIED"
+          }
+        ],
+        "trustedIdentity": {
+          "status": 200,
+          "rowsReadable": 11
+        },
+        "viewOwnerCanReadAuthUsers": true
+      },
+      "observations": "A normal view has no RLS flag; its protection is privilege-based. If the privileges were ever re-granted, the owner-rights execution would expose auth.users data to the grantee; consider security_invoker as defence in depth (proposal only, no defect).",
+      "assertions": [
+        "view properties: owned by postgres, security_invoker OFF, so the view executes with the OWNER's rights and can read auth.users (email, metadata); this is exactly why privileges on it must stay empty for untrusted roles",
+        "anon, authenticated and PUBLIC hold no privilege on the view; live SQL and Data API reads are refused (42501)",
+        "the trusted identity (service_role) can read it (legitimate backend use remains available)",
+        "the INSTEAD OF UPDATE trigger on the view needs UPDATE privilege on the view to fire; untrusted roles cannot reach it (TC-40, TC-41-TRG-01)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-42",
+      "scenario_id": "TC-42-SCH-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (SET LOCAL ROLE in a rolled-back transaction)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "live-sql",
+      "evidence_type": "live-sql",
+      "source_location": "[05-database-security/tests/tc42.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Catalog + live SQL] Schema-level boundary: anon/authenticated/PUBLIC cannot CREATE objects in public (live CREATE TABLE denied) and hold no privilege on auth.users; adjacent storage/auth grants are recorded for information",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "checks": "CREATE privilege on schema public; CREATE TABLE / CREATE FUNCTION in public and SELECT on auth.users as anon and authenticated"
+      },
+      "response": {
+        "publicSchema": {
+          "owner": "pg_database_owner",
+          "createForAnon": false,
+          "createForAuthenticated": false,
+          "createForPublic": false,
+          "usageForAnon": true,
+          "usageForAuthenticated": true
+        },
+        "live": {
+          "anon": {
+            "createTable": "PRIV_DENIED",
+            "createFunction": "PRIV_DENIED",
+            "selectAuthUsers": "PRIV_DENIED"
+          },
+          "authenticated": {
+            "createTable": "PRIV_DENIED",
+            "createFunction": "PRIV_DENIED",
+            "selectAuthUsers": "PRIV_DENIED"
+          }
+        },
+        "leftoverProbeObjects": 0,
+        "informationOnly": {
+          "storageObjects": {
+            "anonSelectGrant": true,
+            "authenticatedSelectGrant": true,
+            "rlsEnabled": true,
+            "policiesInStorageSchema": 0,
+            "note": "RLS enabled with no policy; runtime behaviour covered by Group 04 TC-37-ALL-02 (anonymous access to stored objects denied)"
+          },
+          "publicTempPrivilege": true
+        }
+      },
+      "observations": "PUBLIC holds TEMPORARY on the database (PostgreSQL/Supabase default); only relevant to direct SQL sessions, which untrusted users do not have.",
+      "assertions": [
+        "nobody except the owner can create objects in public (no planting of objects/functions that a SECURITY DEFINER routine could pick up)",
+        "auth.users is not readable by anon or authenticated",
+        "storage.objects grants are recorded for information only: they are a Supabase default and are outside the public-schema scope of this group"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T192230Z-G05",
+      "category_id": "TC-42",
+      "scenario_id": "TC-42-PAR-01",
+      "timestamp": "2026-12-04T19:22:30.986Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "isolated campuscore-test project (pg_catalog, read only)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "catalog-inspection",
+      "evidence_type": "catalog-inspection",
+      "source_location": "[05-database-security/tests/tc42.test.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T192230Z-G05",
+      "expected": "[Catalog] Comparison with the archived production snapshot: intended differences (Group 02 OTP remediation, bookkeeping table) versus unresolved drift; S4 test-only constraints noted and not used as proof of production protection",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "baseline": "env-parity/production-snapshot.json (collected 2026-12-04 before the remediations)"
+      },
+      "response": {
+        "relationsOnlyInTest": [
+          {
+            "name": "login_email_otp_lockout",
+            "classification": "intended: Group 02 OTP lockout remediation (test project only, NOT claimed deployed to production)"
+          },
+          {
+            "name": "schema_migrations",
+            "classification": "unresolved drift: migration bookkeeping table, absent from the archived production snapshot, carries default grants (finding F-G05-01); production state unknown"
+          }
+        ],
+        "relationsOnlyInProduction": [],
+        "routinesOnlyInTest": [
+          "email_otp_lock_seconds"
+        ],
+        "routinesOnlyInProduction": [],
+        "policiesProduction": 0,
+        "policiesTest": 0,
+        "productionRelationsWithAnonAuthenticatedAcl": [],
+        "commonRelationsWithUntrustedPrivilegesInTest": [],
+        "defaultPrivilegesPublicIdenticalToProduction": true,
+        "profilesInProduction": {
+          "privilegesForUntrusted": false
+        },
+        "s4": "S4 test-only constraints (unique storage_key, submissions_grading_consistency, RESTRICT foreign keys) are unresolved and were NOT used as evidence of any control in this group; no scenario in Group 05 depends on them, so none is BLOCKED."
+      },
+      "observations": "Nothing here is a statement about production beyond the archived metadata; closing the gaps in production (OTP objects, bookkeeping table) is not part of this run.",
+      "assertions": [
+        "every difference between the test project and the archived production snapshot is classified: intended remediation or known unresolved drift",
+        "for relations present in both, no untrusted privilege exists in the test project (parity with the production ACLs, which list only postgres and service_role)",
+        "default privileges and the (empty) policy set are identical to the snapshot"
+      ]
+    }
+  ]
+}

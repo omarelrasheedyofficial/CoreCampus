@@ -1,0 +1,2 @@
+# Final evidence redaction report (Group 08, 2026-12-06)
+Scope: `node 04-file-security/scan-evidence.mjs 07-monitoring-rate-limiting/evidence 08-final-report` over 3,050 files. Result: 0 findings (no credentials, tokens, Redis URLs with credentials, full public IPs, personal emails). Client addresses in screenshots are masked to the last octet; unredacted originals remain only in `07-monitoring-rate-limiting/evidence/persistence/private-unredacted/` and are not for submission. Original historical evidence was not modified.

@@ -1,0 +1,13 @@
+{
+  "_note": "Groups approved for execution by the user. 01 approved 2026-12-04; 02 approved 2026-12-04 (Email OTP security, Admin only) conditional on the Group 02 preflight (PF-01..PF-05: isolation, schema, function parity, egress/mail sink, round trip), which the runner enforces. Edit only after user approval. 03 approved 2026-12-04 (Input validation and business logic) conditional on the Group 03 preflight PF-01..PF-05 (identity, schema drift review, fixtures, OTP harness, preserved remediations); schema sync NOT applied (awaiting user approval), drift-dependent scenarios stay BLOCKED. 04 approved 2026-12-04 (File upload and storage security) conditional on the Group 04 preflight PF-01..PF-05 (identity incl. independent storage check, upload surface from source, bucket config, fixtures/storage round trip, preserved remediations); S4 remains unresolved and is handled at test level. 05 approved 2026-12-04 (Database security: TC-40, TC-41, TC-42) conditional on the Group 05 preflight PF-01..PF-05 (identity and effective roles, fixtures, catalog inventory, preserved remediations, gate). 06 approved 2026-12-04 (Browser and network security: TC-43..TC-49) conditional on the Group 06 preflight PF-01..PF-05 (isolation, source map, test frontend builds, backends in production mode, gate); production scenarios are read-only GET/OPTIONS and stay BLOCKED until the production origins are supplied. 07 approved 2026-12-04 (Monitoring and abuse prevention: TC-52, TC-53, TC-54) conditional on the Group 07 preflight PF-01..PF-05 (isolation, source map, backends, audit_logs catalog, gate); production is not contacted, threshold and lockout tests run only in the isolated test environment.",
+  "approved": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07"
+  ]
+}

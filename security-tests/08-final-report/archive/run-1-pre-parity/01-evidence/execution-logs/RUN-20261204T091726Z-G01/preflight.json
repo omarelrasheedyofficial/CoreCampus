@@ -1,0 +1,109 @@
+[
+  {
+    "id": "PF-01",
+    "outcome": "PASS",
+    "message": "Test DB, Auth and API share one verified non-production project ID; every portal .env resolves to a DIFFERENT (production) project and is never used.",
+    "evidence": {
+      "testProjectRefMatchesAcrossDbAndApi": true,
+      "guardVerdictApi": "ALLOWLISTED",
+      "guardVerdictDb": "ALLOWLISTED",
+      "portalEnvFilesClassifiedProduction": [
+        {
+          "file": "admin-portal\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "admin-portal\\backend\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "student-portal\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "student-portal\\backend\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "lecturer-portal\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "lecturer-portal\\backend\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "lab-teacher-portal\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "lab-teacher-portal\\backend\\.env",
+          "safeToUse": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "PF-02",
+    "outcome": "PASS",
+    "message": "11 DB users match the Auth users of the same project; issued token iss equals the test project.",
+    "evidence": {
+      "dbUsers": 11,
+      "authUsers": 11,
+      "mismatches": 0,
+      "issuerMatchesTestProject": true
+    }
+  },
+  {
+    "id": "PF-05",
+    "outcome": "PASS",
+    "message": "tables 15/15, RLS-enabled tables 16, migrations applied 4/4, roles 4/4",
+    "evidence": {
+      "tables": 15,
+      "rls": 16,
+      "mig": 4,
+      "roles": 4
+    }
+  },
+  {
+    "id": "PF-06",
+    "outcome": "BLOCKED",
+    "message": "public.check_session_activity(p_session_id, p_user_id) is ABSENT (pg_proc rows: 0; PostgREST 404 PGRST202). All four backends call it in authenticate() after JWT verification, so every authenticated success path returns 503. Required: an approved SQL definition applied to the TEST project only (not recreated from guesses).",
+    "evidence": {
+      "pgProcRows": 0,
+      "rpcStatus": 404,
+      "rpcCode": "PGRST202",
+      "otpFunctionsPresent": "0/2 (issue_email_otp, verify_email_otp; relevant to Group 02)"
+    }
+  },
+  {
+    "id": "PF-07",
+    "outcome": "PASS",
+    "message": "Synthetic Admin/Student/Lecturer/Lab Teacher sign-in status: {\"ADMIN\":200,\"STUDENT\":200,\"LECTURER\":200,\"LAB_TEACHER\":200}",
+    "evidence": {
+      "ADMIN": 200,
+      "STUDENT": 200,
+      "LECTURER": 200,
+      "LAB_TEACHER": 200
+    }
+  },
+  {
+    "id": "PF-03",
+    "outcome": "PASS",
+    "message": "Connection to a non-allowlisted host was refused before any socket was opened (EGRESS_BLOCKED).",
+    "evidence": {
+      "childOutput": "ERR:EGRESS_BLOCKED"
+    }
+  },
+  {
+    "id": "PF-04",
+    "outcome": "PASS",
+    "message": "Backend started from an empty working directory with a clean env (no portal .env); its audit write landed in the TEST database.",
+    "evidence": {
+      "cwdHasNoDotEnv": true,
+      "loginFailedStatus": 204,
+      "auditRowsBefore": 16,
+      "auditRowsAfter": 17
+    }
+  }
+]

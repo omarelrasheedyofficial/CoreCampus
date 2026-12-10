@@ -1,0 +1,10 @@
+{
+  "actual": "tables 15/15, RLS-enabled tables 16, migrations applied 4/4, roles 4/4",
+  "observations": {
+    "tables": 15,
+    "rls": 16,
+    "mig": 4,
+    "roles": 4
+  },
+  "checks": []
+}

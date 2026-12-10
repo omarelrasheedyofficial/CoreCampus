@@ -1,0 +1,39 @@
+{
+  "http_status": "first:200 idleExpired:401",
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "note": "genuine tokens for two sessions of one synthetic user; synthetic-issuer tokens for the unknown-session and cross-user cases; inactivity simulated by ageing session_activity in the TEST database"
+  },
+  "response": {
+    "firstCall": 200,
+    "secondCall": 200,
+    "activityRecorded": true,
+    "lastActivityAdvanced": true,
+    "secondSessionBFirst": 200,
+    "sessionAStillValidWhileBActive": 200,
+    "unknownSessionId": {
+      "status": 401,
+      "message": "Session expired. Please log in again."
+    },
+    "sessionOfAnotherUser": {
+      "status": 401,
+      "message": "Session expired. Please log in again."
+    },
+    "afterOneHourInactivity": {
+      "status": 401,
+      "message": "Session expired. Please log in again.",
+      "expiredAtSet": true
+    },
+    "expiryIsSticky": 401,
+    "otherSessionUnaffectedByIdleSession": 200
+  },
+  "checks": [
+    "valid session accepted and activity recorded/advanced",
+    "two sessions of one user are independent",
+    "session id unknown to Supabase is refused (401)",
+    "a user's session id presented under another identity is refused (401)",
+    "session idle >= 1 hour is refused (401) and stays expired",
+    "an idle session does not expire the user's other session"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "ADM": "https://campuscore-admin-production.up.railway.app",
+  "STU": "https://campuscore-student-production.up.railway.app",
+  "LEC": "https://campuscore-lecturer-production.up.railway.app",
+  "LAB": "https://campuscore-lab-teacher-production.up.railway.app"
+}

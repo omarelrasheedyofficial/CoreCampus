@@ -1,0 +1,108 @@
+[
+  {
+    "id": "PF-01",
+    "outcome": "PASS",
+    "message": "Test DB, Auth and API share one verified non-production project ID; every portal .env resolves to a DIFFERENT (production) project and is never used.",
+    "evidence": {
+      "testProjectRefMatchesAcrossDbAndApi": true,
+      "guardVerdictApi": "ALLOWLISTED",
+      "guardVerdictDb": "ALLOWLISTED",
+      "portalEnvFilesClassifiedProduction": [
+        {
+          "file": "admin-portal\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "admin-portal\\backend\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "student-portal\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "student-portal\\backend\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "lecturer-portal\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "lecturer-portal\\backend\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "lab-teacher-portal\\.env",
+          "safeToUse": false
+        },
+        {
+          "file": "lab-teacher-portal\\backend\\.env",
+          "safeToUse": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "PF-02",
+    "outcome": "PASS",
+    "message": "11 DB users match the Auth users of the same project; issued token iss equals the test project.",
+    "evidence": {
+      "dbUsers": 11,
+      "authUsers": 11,
+      "mismatches": 0,
+      "issuerMatchesTestProject": true
+    }
+  },
+  {
+    "id": "PF-05",
+    "outcome": "PASS",
+    "message": "tables 15/15, RLS-enabled tables 18, migrations applied 4/4, roles 4/4",
+    "evidence": {
+      "tables": 15,
+      "rls": 18,
+      "mig": 4,
+      "roles": 4
+    }
+  },
+  {
+    "id": "PF-06",
+    "outcome": "PASS",
+    "message": "check_session_activity present.",
+    "evidence": {
+      "pgProcRows": 1,
+      "rpcStatus": 200,
+      "otpFunctionsPresent": "2/2 (issue_email_otp, verify_email_otp; relevant to Group 02)"
+    }
+  },
+  {
+    "id": "PF-07",
+    "outcome": "PASS",
+    "message": "Synthetic Admin/Student/Lecturer/Lab Teacher sign-in status: {\"ADMIN\":200,\"STUDENT\":200,\"LECTURER\":200,\"LAB_TEACHER\":200}",
+    "evidence": {
+      "ADMIN": 200,
+      "STUDENT": 200,
+      "LECTURER": 200,
+      "LAB_TEACHER": 200
+    }
+  },
+  {
+    "id": "PF-03",
+    "outcome": "PASS",
+    "message": "Connection to a non-allowlisted host was refused before any socket was opened (EGRESS_BLOCKED).",
+    "evidence": {
+      "childOutput": "ERR:EGRESS_BLOCKED"
+    }
+  },
+  {
+    "id": "PF-04",
+    "outcome": "PASS",
+    "message": "Backend started from an empty working directory with a clean env (no portal .env); its audit write landed in the TEST database.",
+    "evidence": {
+      "cwdHasNoDotEnv": true,
+      "loginFailedStatus": 204,
+      "auditRowsBefore": 16,
+      "auditRowsAfter": 17
+    }
+  }
+]

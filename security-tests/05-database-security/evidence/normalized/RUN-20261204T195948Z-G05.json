@@ -1,0 +1,230 @@
+{
+  "run_id": "RUN-20261204T195948Z-G05",
+  "group": "05",
+  "group_name": "05-database-security",
+  "started": "2026-12-04T19:59:48.365Z",
+  "finished": "2026-12-04T20:00:18.841Z",
+  "runner_notes": [
+    "PRODUCTION verification (read-only). The REVOKE was executed manually by the project owner; this run only inspected the result. Not part of the isolated test suite; test-environment results are unchanged."
+  ],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-40": {
+      "subtests": 2,
+      "PASS": 2,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-42": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261204T195948Z-G05",
+      "category_id": "TC-40",
+      "scenario_id": "TC-40-PROD-01",
+      "timestamp": "2026-12-04T19:59:48.365Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "PRODUCTION database (read-only catalog metadata inspection; no changes, no application rows)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "PRODUCTION database; read-only catalog metadata inspection only (BEGIN READ ONLY); no application rows read; no production change made by this verification",
+      "http_status": "n/a",
+      "test_kind": "production-catalog-inspection",
+      "evidence_type": "production-catalog-inspection",
+      "source_location": "[production-verify-remediation.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T195948Z-G05",
+      "expected": "[PRODUCTION, read-only] After the manual REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM anon, authenticated, none of the 14 production identity sequences grants USAGE, SELECT or UPDATE to anon, authenticated or PUBLIC",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "query": "has_sequence_privilege(anon|authenticated|public, <sequence>, USAGE|SELECT|UPDATE) for every sequence in production schema public",
+        "connection": "read-only transaction"
+      },
+      "response": {
+        "sequencesChecked": 14,
+        "sequencesWithUntrustedPrivileges": 0,
+        "exposed": [],
+        "beforeRemediation": {
+          "sequencesWithUntrustedPrivileges": 14,
+          "evidence": "05-database-security/evidence/production-before-remediation.json (2026-12-04 19:49 UTC)"
+        },
+        "aclSample": [
+          {
+            "name": "announcements_announcement_id_seq",
+            "acl": "{postgres=rwU/postgres,service_role=rwU/postgres}"
+          },
+          {
+            "name": "assignments_assignment_id_seq",
+            "acl": "{postgres=rwU/postgres,service_role=rwU/postgres}"
+          }
+        ]
+      },
+      "observations": "Production remediation verified. This is a production metadata verification, not an isolated integration test.",
+      "assertions": [
+        "all 14 production sequences were inspected",
+        "USAGE, SELECT and UPDATE are revoked from anon, authenticated and PUBLIC on every sequence (before: 14 of 14 exposed, now 0)",
+        "the remediation was executed manually by the project owner in the production SQL editor; this script only verified it"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T195948Z-G05",
+      "category_id": "TC-40",
+      "scenario_id": "TC-40-PROD-02",
+      "timestamp": "2026-12-04T19:59:48.365Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "PRODUCTION database (read-only catalog metadata inspection; no changes, no application rows)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "PRODUCTION database; read-only catalog metadata inspection only (BEGIN READ ONLY); no application rows read; no production change made by this verification",
+      "http_status": "n/a",
+      "test_kind": "production-catalog-inspection",
+      "evidence_type": "production-catalog-inspection",
+      "source_location": "[production-verify-remediation.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T195948Z-G05",
+      "expected": "[PRODUCTION, read-only] The trusted identities keep their permissions: postgres and service_role retain USAGE/SELECT/UPDATE on all 14 sequences and full privileges on every table; table, view, function and default-privilege state is otherwise unchanged from the pre-remediation inspection (application operations remain possible, no code change needed)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "query": "has_sequence_privilege / has_table_privilege for postgres and service_role; function ACL/search_path, relation set and default privileges compared with production-before-remediation.json",
+        "identities": "postgres (owner connection used by the backends through DATABASE_URL) and service_role (supabase-js service key used by the backends)"
+      },
+      "response": {
+        "sequences": {
+          "total": 14,
+          "postgresAndServiceRoleKeepUsageSelectUpdate": true
+        },
+        "tables": {
+          "total": 17,
+          "postgresAndServiceRoleKeepSelectInsertUpdateDelete": true
+        },
+        "functionsUnchangedFromBefore": true,
+        "relationSetUnchanged": true,
+        "defaultPrivilegesUnchanged": true,
+        "schemaMigrationsExistsInProduction": false
+      },
+      "observations": "Compatibility is established from permissions (metadata). No production write, record creation or destructive test was performed. The isolated test database has NOT been changed (awaiting approval), so end-to-end write behaviour after the REVOKE was not exercised there either; the trusted identities simply keep the privileges the application uses.",
+      "assertions": [
+        "postgres and service_role still hold USAGE, SELECT and UPDATE on all 14 sequences, so inserts into identity-keyed tables (nextval) keep working for the backends",
+        "postgres and service_role still hold full DML privileges on every table",
+        "function ACLs, search_path settings, relation set and default privileges are unchanged by the REVOKE",
+        "anon and authenticated never used these sequences: the portals reach the database only through the backends (service key / owner connection); the frontends use the anon key for authentication only (verified in Groups 01-04 architecture review)",
+        "no application code change is necessary"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T195948Z-G05",
+      "category_id": "TC-42",
+      "scenario_id": "TC-42-PROD-01",
+      "timestamp": "2026-12-04T19:59:48.365Z",
+      "portal": "N/A (database layer)",
+      "role": "N/A",
+      "environment": "PRODUCTION database (read-only catalog metadata inspection; no changes, no application rows)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "PRODUCTION database; read-only catalog metadata inspection only (BEGIN READ ONLY); no application rows read; no production change made by this verification",
+      "http_status": "n/a",
+      "test_kind": "production-catalog-inspection",
+      "evidence_type": "production-catalog-inspection",
+      "source_location": "[production-verify-remediation.mjs]",
+      "evidence_ref": "05-database-security/evidence/execution-logs/RUN-20261204T195948Z-G05",
+      "expected": "[PRODUCTION, read-only] Production privilege picture: no untrusted privilege on any of the 18 tables/views (RLS on all tables), schema_migrations does not exist, default privileges and handle_profile_update recorded (unchanged, informational)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "query": "privileges of anon/authenticated/public on production tables and views, RLS flags, schema_migrations existence, default privileges, handle_profile_update properties"
+      },
+      "response": {
+        "tablesAndViews": 18,
+        "withUntrustedPrivileges": [],
+        "tablesWithoutRls": [],
+        "schemaMigrationsExists": false,
+        "defaultPrivilegesPublic": [
+          {
+            "for_role": "postgres",
+            "type": "S",
+            "acl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"
+          },
+          {
+            "for_role": "postgres",
+            "type": "f",
+            "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+          },
+          {
+            "for_role": "postgres",
+            "type": "r",
+            "acl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+          },
+          {
+            "for_role": "supabase_admin",
+            "type": "S",
+            "acl": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"
+          },
+          {
+            "for_role": "supabase_admin",
+            "type": "f",
+            "acl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"
+          },
+          {
+            "for_role": "supabase_admin",
+            "type": "r",
+            "acl": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"
+          }
+        ],
+        "handle_profile_update": {
+          "securityDefiner": true,
+          "searchPath": null,
+          "publicExecute": true,
+          "returns": "trigger"
+        }
+      },
+      "observations": "Informational items remain open by decision, not defects demonstrated: default privileges for future objects, and the unpinned search_path of a trigger-only function.",
+      "assertions": [
+        "no untrusted privilege on any production table or view (profiles included); RLS enabled on every table",
+        "schema_migrations does not exist in production: that part of the original test finding is a test-environment artefact",
+        "default privileges for future objects are unchanged (same as the test project); not modified per instruction",
+        "handle_profile_update still has no pinned search_path (informational I-G05-1, trigger-only, unchanged)"
+      ]
+    }
+  ]
+}

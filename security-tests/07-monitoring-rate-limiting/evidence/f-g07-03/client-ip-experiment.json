@@ -1,0 +1,261 @@
+{
+  "generatedAt": "2026-12-05T13:15:02.394Z",
+  "note": "Local experiment with documentation addresses (TEST-NET). Edge models, not Railway observations.",
+  "A": [
+    {
+      "trustProxy": 1,
+      "case": "no forwarded header (direct / healthcheck-like request)",
+      "headers": {},
+      "reqIp": "127.0.0.1",
+      "isRealClient": false
+    },
+    {
+      "trustProxy": 1,
+      "case": "XFF = client  (edge overwrites with one address)",
+      "headers": {
+        "x-forwarded-for": "203.0.113.7"
+      },
+      "reqIp": "203.0.113.7",
+      "isRealClient": true
+    },
+    {
+      "trustProxy": 1,
+      "case": "XFF = client, edge  (one more hop appends its own address)",
+      "headers": {
+        "x-forwarded-for": "203.0.113.7, 198.51.100.82"
+      },
+      "reqIp": "198.51.100.82",
+      "isRealClient": false
+    },
+    {
+      "trustProxy": 1,
+      "case": "XFF = forged, client  (caller forged, edge appended client)",
+      "headers": {
+        "x-forwarded-for": "9.9.9.9, 203.0.113.7"
+      },
+      "reqIp": "203.0.113.7",
+      "isRealClient": true
+    },
+    {
+      "trustProxy": 1,
+      "case": "XFF = forged, client, edge  (caller forged, two appending hops)",
+      "headers": {
+        "x-forwarded-for": "9.9.9.9, 203.0.113.7, 198.51.100.82"
+      },
+      "reqIp": "198.51.100.82",
+      "isRealClient": false
+    }
+  ],
+  "B": [
+    {
+      "strategy": "S1 current: trust proxy 1, key = req.ip",
+      "edgeModel": "edge OVERWRITES (X-Real-IP = client, XFF = client)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 5,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": false
+      }
+    },
+    {
+      "strategy": "S1 current: trust proxy 1, key = req.ip",
+      "edgeModel": "edge adds a second hop (XFF = client, edge; X-Real-IP = client)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 0,
+      "attackerRotatingForgedHeadersServed": 5,
+      "verdict": {
+        "perClientKey": false,
+        "bypassedByForgedHeaders": false
+      }
+    },
+    {
+      "strategy": "S1 current: trust proxy 1, key = req.ip",
+      "edgeModel": "edge only APPENDS (worst case: attacker values kept, X-Real-IP not replaced)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 5,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": false
+      }
+    },
+    {
+      "strategy": "S2 trust proxy = true (all hops)",
+      "edgeModel": "edge OVERWRITES (X-Real-IP = client, XFF = client)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 5,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": false
+      }
+    },
+    {
+      "strategy": "S2 trust proxy = true (all hops)",
+      "edgeModel": "edge adds a second hop (XFF = client, edge; X-Real-IP = client)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 5,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": false
+      }
+    },
+    {
+      "strategy": "S2 trust proxy = true (all hops)",
+      "edgeModel": "edge only APPENDS (worst case: attacker values kept, X-Real-IP not replaced)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 20,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": true
+      }
+    },
+    {
+      "strategy": "S3 trust proxy 2",
+      "edgeModel": "edge OVERWRITES (X-Real-IP = client, XFF = client)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 5,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": false
+      }
+    },
+    {
+      "strategy": "S3 trust proxy 2",
+      "edgeModel": "edge adds a second hop (XFF = client, edge; X-Real-IP = client)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 5,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": false
+      }
+    },
+    {
+      "strategy": "S3 trust proxy 2",
+      "edgeModel": "edge only APPENDS (worst case: attacker values kept, X-Real-IP not replaced)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 20,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": true
+      }
+    },
+    {
+      "strategy": "S4 key = leftmost X-Forwarded-For entry",
+      "edgeModel": "edge OVERWRITES (X-Real-IP = client, XFF = client)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 5,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": false
+      }
+    },
+    {
+      "strategy": "S4 key = leftmost X-Forwarded-For entry",
+      "edgeModel": "edge adds a second hop (XFF = client, edge; X-Real-IP = client)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 5,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": false
+      }
+    },
+    {
+      "strategy": "S4 key = leftmost X-Forwarded-For entry",
+      "edgeModel": "edge only APPENDS (worst case: attacker values kept, X-Real-IP not replaced)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 20,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": true
+      }
+    },
+    {
+      "strategy": "S5 candidate: key = X-Real-IP when it is one valid IP, else req.ip",
+      "edgeModel": "edge OVERWRITES (X-Real-IP = client, XFF = client)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 5,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": false
+      }
+    },
+    {
+      "strategy": "S5 candidate: key = X-Real-IP when it is one valid IP, else req.ip",
+      "edgeModel": "edge adds a second hop (XFF = client, edge; X-Real-IP = client)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 5,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": false
+      }
+    },
+    {
+      "strategy": "S5 candidate: key = X-Real-IP when it is one valid IP, else req.ip",
+      "edgeModel": "edge only APPENDS (worst case: attacker values kept, X-Real-IP not replaced)",
+      "limit": 5,
+      "requests": 20,
+      "honestClientServed": 5,
+      "userA_served": 5,
+      "userB_served_after_A_exhausted": 3,
+      "attackerRotatingForgedHeadersServed": 20,
+      "verdict": {
+        "perClientKey": true,
+        "bypassedByForgedHeaders": true
+      }
+    }
+  ]
+}

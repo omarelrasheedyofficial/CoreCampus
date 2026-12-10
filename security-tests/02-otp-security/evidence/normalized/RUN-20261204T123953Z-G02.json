@@ -1,0 +1,1931 @@
+{
+  "run_id": "RUN-20261204T123953Z-G02",
+  "group": "02",
+  "group_name": "02-otp-security",
+  "started": "2026-12-04T12:39:53.498Z",
+  "finished": "2026-12-04T12:47:36.041Z",
+  "runner_notes": [],
+  "summary": {
+    "PASS": 32,
+    "FAIL": 0,
+    "BLOCKED": 1,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 12
+  },
+  "categories": {
+    "TC-19": {
+      "subtests": 10,
+      "PASS": 7,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 3,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-20": {
+      "subtests": 8,
+      "PASS": 5,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 3,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-21": {
+      "subtests": 7,
+      "PASS": 4,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 3,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-23": {
+      "subtests": 12,
+      "PASS": 9,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 3,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": {
+    "otpRowsDeleted": 0,
+    "otpRowsRemaining": 0,
+    "auditRowsDeleted": 8,
+    "auditRowsByType": [
+      {
+        "event_type": "unauthenticated_access",
+        "n": 1
+      },
+      {
+        "event_type": "unauthorized_access",
+        "n": 7
+      }
+    ],
+    "adminPasswordStillValid": true
+  },
+  "egress": {
+    "allowedHosts": [
+      "shared-supabase-pooler-host (test project DB user)",
+      "test-project-api-host"
+    ],
+    "blockedAttempts": 0
+  },
+  "records": [
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-01",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "Preflight: Group 01 gate: allowlisted test project, DB/Auth identity match, synthetic Admin account signs in",
+      "actual": "Allowlisted test project (DB, Auth and API share one project ID); every portal .env resolves to production and is never loaded; the synthetic Admin account (@campuscore.test) signs in.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "guardVerdictApi": "ALLOWLISTED",
+        "guardVerdictDb": "ALLOWLISTED",
+        "adminSignIn": 200,
+        "adminRecipientIsSyntheticDomain": true
+      }
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-02",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "Preflight: OTP schema present (login_email_otp columns, RLS, issue/verify functions, EXECUTE only for service_role)",
+      "actual": "login_email_otp columns complete, RLS enabled, issue/verify functions executable by service_role only: true; table readable by anon/authenticated: false.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "columns": [
+          {
+            "column_name": "session_id",
+            "data_type": "uuid",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "auth_user_id",
+            "data_type": "uuid",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "code_hash",
+            "data_type": "text",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "expires_at",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "attempts",
+            "data_type": "integer",
+            "is_nullable": "NO",
+            "column_default": "0"
+          },
+          {
+            "column_name": "sends",
+            "data_type": "integer",
+            "is_nullable": "NO",
+            "column_default": "1"
+          },
+          {
+            "column_name": "sent_at",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "NO",
+            "column_default": "now()"
+          },
+          {
+            "column_name": "verified_at",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "YES",
+            "column_default": null
+          }
+        ],
+        "rls": true,
+        "functionPrivileges": [
+          {
+            "proname": "issue_email_otp",
+            "anon_x": false,
+            "auth_x": false,
+            "svc_x": true
+          },
+          {
+            "proname": "verify_email_otp",
+            "anon_x": false,
+            "auth_x": false,
+            "svc_x": true
+          }
+        ],
+        "tablePrivileges": {
+          "anon_s": false,
+          "auth_s": false
+        },
+        "otpRowsAtStart": 0
+      }
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-03",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "Preflight: OTP function definitions and configured limits match the production-equivalent snapshot",
+      "actual": "issue_email_otp / verify_email_otp are byte-for-byte (whitespace-normalised) the production snapshot definitions; limits found in them: expiry 5 min, max 5 sends, 60 s resend gap, max 5 attempts.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "issue_email_otp": {
+          "definitionMatchesProductionSnapshot": true,
+          "sha256_16": "99886d0c567ff6d6",
+          "expiryInterval": true,
+          "maxSends": true,
+          "resendGap": true,
+          "resetsAttemptsOnResend": true
+        },
+        "verify_email_otp": {
+          "definitionMatchesProductionSnapshot": true,
+          "sha256_16": "e6844e67b39c3d21",
+          "maxAttempts": true,
+          "checksExpiry": true,
+          "singleUse": true
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-04",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "Preflight: egress guard active and no OTP mail provider is reachable except the loopback sink",
+      "actual": "With the guard active, Mailjet/Brevo/other hosts are refused (EGRESS_BLOCKED, no socket opened) and the Resend provider call is answered only by the loopback sink.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "results": {
+          "https://api.mailjet.com/v3.1/send": "EGRESS_BLOCKED",
+          "https://api.brevo.com/v3/smtp/email": "EGRESS_BLOCKED",
+          "https://example.org/": "EGRESS_BLOCKED",
+          "resend": "sink:200"
+        },
+        "sinkMessagesForProbe": 1
+      }
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-05",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "Preflight: mail-sink round trip (backend -> sink) with a synthetic recipient; template and limits observed",
+      "actual": "Round trip verified: POST /api/auth/email-otp/send -> 200, exactly one message captured by the loopback sink for the synthetic recipient (subject and template as in the application, six-digit code present, never stored). MOCK delivery: provider API stubbed at the fetch boundary; real e-mail delivery is NOT verified (see PF-07).",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "sendStatus": 200,
+        "captured": [
+          {
+            "subject": "CampusCore Login Verification",
+            "templateOk": true,
+            "hasSixDigitCode": true
+          }
+        ],
+        "recipientsAllSynthetic": true,
+        "rowSends": 1,
+        "delivery": "MOCK (loopback sink)"
+      }
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-06",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "Preflight: configuration under test recorded (code hashes, FIX-01/02/03 present, Auth settings, OTP constants)",
+      "actual": "Configuration under test recorded (application file hashes, FIX-01/02/03 present, package versions, OTP constants).",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "recordedAt": "2026-12-04T12:40:00.313Z",
+        "node": "v22.19.0",
+        "packages": {
+          "vitest": "5.1.2",
+          "supertest": "7.3.2",
+          "@playwright/test": "1.65.2",
+          "pg": "8.23.1"
+        },
+        "applicationFileSha256_16": {
+          "admin-portal/backend/src/modules/auth/emailOtp.routes.js": "e534c63c434d8aab",
+          "admin-portal/backend/src/modules/auth/emailOtp.service.js": "a641c9a0ba74084f",
+          "admin-portal/backend/src/modules/auth/email.service.js": "3582589562ac1158",
+          "admin-portal/backend/src/middleware/emailOtp.middleware.js": "8ac461c91e3db5b4",
+          "admin-portal/backend/src/app.js": "97d3e6d859399e6c",
+          "admin-portal/backend/src/utils/validation.js": "595061d0632399f5",
+          "admin-portal/backend/src/modules/auth/password.service.js": "b4010cfe20b27946",
+          "admin-portal/backend/src/config/identity.js": "2daff82dea6204af",
+          "admin-portal/backend/src/modules/users/users.service.js": "4bdbbf83d2c09250",
+          "admin-portal/src/components/EmailVerification.jsx": "16d7b5161ef3b8a5",
+          "admin-portal/src/context/AuthContext.jsx": "1c6912e9f7648e4e"
+        },
+        "group01Fixes": {
+          "FIX-01 symbol rule (validation.js)": true,
+          "FIX-02 authCode (identity.js)": true,
+          "FIX-03 sanitised Supabase messages (password.service.js)": true
+        },
+        "authSettingsUnderTest": "Require current password ON, Confirm email OFF, min length 10 + lower/upper/digit/symbol (verified in env-parity/auth-probe-3-test-require-current-password-ON.json and PARITY-REPORT.md)",
+        "otpConstants": {
+          "expiryMinutes": 5,
+          "maxAttempts": 5,
+          "maxSends": 5,
+          "resendGapSeconds": 60,
+          "routeLimiter": "15 requests / 15 min / user (express-rate-limit, per backend instance, shared by send and verify)"
+        },
+        "otpRoutesMounted": true,
+        "mailDelivery": "MOCK: loopback sink (provider API stubbed at the fetch boundary by the harness); application source unchanged"
+      }
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-08",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "source inspection (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "Source inspection: Student, Lecturer and Lab Teacher portals contain no email-OTP implementation (Admin does)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest"
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-19",
+      "scenario_id": "TC-19-STU-NA",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "source inspection of the portal (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a",
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Student] Correct OTP accepted; incorrect OTP rejected without granting verification (NOT APPLICABLE: portal has no email OTP)",
+      "actual": "no assertion executed",
+      "assertion_result": "NOT APPLICABLE",
+      "outcome": "NOT APPLICABLE",
+      "runner": "vitest",
+      "preconditions": "no server started; backend/src and src of the portal scanned for OTP routes/middleware/UI",
+      "response": {
+        "portal": "Student",
+        "filesScanned": 96,
+        "filesWithOtpReferences": []
+      },
+      "observations": "The portal has no email-OTP step (no email-OTP routes, middleware or login_email_otp usage in its backend/frontend source); OTP is an Admin-portal control only and must not be added to this portal under this group.",
+      "assertions": [
+        "no reference to email-OTP routes, DB functions or UI in this portal"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-19",
+      "scenario_id": "TC-19-LEC-NA",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "source inspection of the portal (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a",
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Lecturer] Correct OTP accepted; incorrect OTP rejected without granting verification (NOT APPLICABLE: portal has no email OTP)",
+      "actual": "no assertion executed",
+      "assertion_result": "NOT APPLICABLE",
+      "outcome": "NOT APPLICABLE",
+      "runner": "vitest",
+      "preconditions": "no server started; backend/src and src of the portal scanned for OTP routes/middleware/UI",
+      "response": {
+        "portal": "Lecturer",
+        "filesScanned": 97,
+        "filesWithOtpReferences": []
+      },
+      "observations": "The portal has no email-OTP step (no email-OTP routes, middleware or login_email_otp usage in its backend/frontend source); OTP is an Admin-portal control only and must not be added to this portal under this group.",
+      "assertions": [
+        "no reference to email-OTP routes, DB functions or UI in this portal"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-19",
+      "scenario_id": "TC-19-LAB-NA",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "source inspection of the portal (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a",
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Lab Teacher] Correct OTP accepted; incorrect OTP rejected without granting verification (NOT APPLICABLE: portal has no email OTP)",
+      "actual": "no assertion executed",
+      "assertion_result": "NOT APPLICABLE",
+      "outcome": "NOT APPLICABLE",
+      "runner": "vitest",
+      "preconditions": "no server started; backend/src and src of the portal scanned for OTP routes/middleware/UI",
+      "response": {
+        "portal": "Lab Teacher",
+        "filesScanned": 97,
+        "filesWithOtpReferences": []
+      },
+      "observations": "The portal has no email-OTP step (no email-OTP routes, middleware or login_email_otp usage in its backend/frontend source); OTP is an Admin-portal control only and must not be added to this portal under this group.",
+      "assertions": [
+        "no reference to email-OTP routes, DB functions or UI in this portal"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-20",
+      "scenario_id": "TC-20-STU-NA",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "source inspection of the portal (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a",
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Student] Expired OTP rejected; unexpired OTP accepted (NOT APPLICABLE: portal has no email OTP)",
+      "actual": "no assertion executed",
+      "assertion_result": "NOT APPLICABLE",
+      "outcome": "NOT APPLICABLE",
+      "runner": "vitest",
+      "preconditions": "no server started; backend/src and src of the portal scanned for OTP routes/middleware/UI",
+      "response": {
+        "portal": "Student",
+        "filesScanned": 96,
+        "filesWithOtpReferences": []
+      },
+      "observations": "The portal has no email-OTP step (no email-OTP routes, middleware or login_email_otp usage in its backend/frontend source); OTP is an Admin-portal control only and must not be added to this portal under this group.",
+      "assertions": [
+        "no reference to email-OTP routes, DB functions or UI in this portal"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-20",
+      "scenario_id": "TC-20-LEC-NA",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "source inspection of the portal (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a",
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Lecturer] Expired OTP rejected; unexpired OTP accepted (NOT APPLICABLE: portal has no email OTP)",
+      "actual": "no assertion executed",
+      "assertion_result": "NOT APPLICABLE",
+      "outcome": "NOT APPLICABLE",
+      "runner": "vitest",
+      "preconditions": "no server started; backend/src and src of the portal scanned for OTP routes/middleware/UI",
+      "response": {
+        "portal": "Lecturer",
+        "filesScanned": 97,
+        "filesWithOtpReferences": []
+      },
+      "observations": "The portal has no email-OTP step (no email-OTP routes, middleware or login_email_otp usage in its backend/frontend source); OTP is an Admin-portal control only and must not be added to this portal under this group.",
+      "assertions": [
+        "no reference to email-OTP routes, DB functions or UI in this portal"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-20",
+      "scenario_id": "TC-20-LAB-NA",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "source inspection of the portal (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a",
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Lab Teacher] Expired OTP rejected; unexpired OTP accepted (NOT APPLICABLE: portal has no email OTP)",
+      "actual": "no assertion executed",
+      "assertion_result": "NOT APPLICABLE",
+      "outcome": "NOT APPLICABLE",
+      "runner": "vitest",
+      "preconditions": "no server started; backend/src and src of the portal scanned for OTP routes/middleware/UI",
+      "response": {
+        "portal": "Lab Teacher",
+        "filesScanned": 97,
+        "filesWithOtpReferences": []
+      },
+      "observations": "The portal has no email-OTP step (no email-OTP routes, middleware or login_email_otp usage in its backend/frontend source); OTP is an Admin-portal control only and must not be added to this portal under this group.",
+      "assertions": [
+        "no reference to email-OTP routes, DB functions or UI in this portal"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-21",
+      "scenario_id": "TC-21-STU-NA",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "source inspection of the portal (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a",
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Student] Previously used OTP rejected (single use) (NOT APPLICABLE: portal has no email OTP)",
+      "actual": "no assertion executed",
+      "assertion_result": "NOT APPLICABLE",
+      "outcome": "NOT APPLICABLE",
+      "runner": "vitest",
+      "preconditions": "no server started; backend/src and src of the portal scanned for OTP routes/middleware/UI",
+      "response": {
+        "portal": "Student",
+        "filesScanned": 96,
+        "filesWithOtpReferences": []
+      },
+      "observations": "The portal has no email-OTP step (no email-OTP routes, middleware or login_email_otp usage in its backend/frontend source); OTP is an Admin-portal control only and must not be added to this portal under this group.",
+      "assertions": [
+        "no reference to email-OTP routes, DB functions or UI in this portal"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-21",
+      "scenario_id": "TC-21-LEC-NA",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "source inspection of the portal (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a",
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Lecturer] Previously used OTP rejected (single use) (NOT APPLICABLE: portal has no email OTP)",
+      "actual": "no assertion executed",
+      "assertion_result": "NOT APPLICABLE",
+      "outcome": "NOT APPLICABLE",
+      "runner": "vitest",
+      "preconditions": "no server started; backend/src and src of the portal scanned for OTP routes/middleware/UI",
+      "response": {
+        "portal": "Lecturer",
+        "filesScanned": 97,
+        "filesWithOtpReferences": []
+      },
+      "observations": "The portal has no email-OTP step (no email-OTP routes, middleware or login_email_otp usage in its backend/frontend source); OTP is an Admin-portal control only and must not be added to this portal under this group.",
+      "assertions": [
+        "no reference to email-OTP routes, DB functions or UI in this portal"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-21",
+      "scenario_id": "TC-21-LAB-NA",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "source inspection of the portal (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a",
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Lab Teacher] Previously used OTP rejected (single use) (NOT APPLICABLE: portal has no email OTP)",
+      "actual": "no assertion executed",
+      "assertion_result": "NOT APPLICABLE",
+      "outcome": "NOT APPLICABLE",
+      "runner": "vitest",
+      "preconditions": "no server started; backend/src and src of the portal scanned for OTP routes/middleware/UI",
+      "response": {
+        "portal": "Lab Teacher",
+        "filesScanned": 97,
+        "filesWithOtpReferences": []
+      },
+      "observations": "The portal has no email-OTP step (no email-OTP routes, middleware or login_email_otp usage in its backend/frontend source); OTP is an Admin-portal control only and must not be added to this portal under this group.",
+      "assertions": [
+        "no reference to email-OTP routes, DB functions or UI in this portal"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-23",
+      "scenario_id": "TC-23-STU-NA",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "source inspection of the portal (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a",
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Student] OTP attempt limit, resend interval and send limit (NOT APPLICABLE: portal has no email OTP)",
+      "actual": "no assertion executed",
+      "assertion_result": "NOT APPLICABLE",
+      "outcome": "NOT APPLICABLE",
+      "runner": "vitest",
+      "preconditions": "no server started; backend/src and src of the portal scanned for OTP routes/middleware/UI",
+      "response": {
+        "portal": "Student",
+        "filesScanned": 96,
+        "filesWithOtpReferences": []
+      },
+      "observations": "The portal has no email-OTP step (no email-OTP routes, middleware or login_email_otp usage in its backend/frontend source); OTP is an Admin-portal control only and must not be added to this portal under this group.",
+      "assertions": [
+        "no reference to email-OTP routes, DB functions or UI in this portal"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-23",
+      "scenario_id": "TC-23-LEC-NA",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "source inspection of the portal (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a",
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Lecturer] OTP attempt limit, resend interval and send limit (NOT APPLICABLE: portal has no email OTP)",
+      "actual": "no assertion executed",
+      "assertion_result": "NOT APPLICABLE",
+      "outcome": "NOT APPLICABLE",
+      "runner": "vitest",
+      "preconditions": "no server started; backend/src and src of the portal scanned for OTP routes/middleware/UI",
+      "response": {
+        "portal": "Lecturer",
+        "filesScanned": 97,
+        "filesWithOtpReferences": []
+      },
+      "observations": "The portal has no email-OTP step (no email-OTP routes, middleware or login_email_otp usage in its backend/frontend source); OTP is an Admin-portal control only and must not be added to this portal under this group.",
+      "assertions": [
+        "no reference to email-OTP routes, DB functions or UI in this portal"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-23",
+      "scenario_id": "TC-23-LAB-NA",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "source inspection of the portal (no server started)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a",
+      "test_kind": "source-inspection",
+      "evidence_type": "source-inspection",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Lab Teacher] OTP attempt limit, resend interval and send limit (NOT APPLICABLE: portal has no email OTP)",
+      "actual": "no assertion executed",
+      "assertion_result": "NOT APPLICABLE",
+      "outcome": "NOT APPLICABLE",
+      "runner": "vitest",
+      "preconditions": "no server started; backend/src and src of the portal scanned for OTP routes/middleware/UI",
+      "response": {
+        "portal": "Lab Teacher",
+        "filesScanned": 97,
+        "filesWithOtpReferences": []
+      },
+      "observations": "The portal has no email-OTP step (no email-OTP routes, middleware or login_email_otp usage in its backend/frontend source); OTP is an Admin-portal control only and must not be added to this portal under this group.",
+      "assertions": [
+        "no reference to email-OTP routes, DB functions or UI in this portal"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-07",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "blocked",
+      "evidence_type": "blocked",
+      "source_location": "[02-otp-security/tests/not-applicable.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "Limitation: real end-to-end e-mail delivery (provider -> inbox) is not verified; only mock delivery through a loopback sink",
+      "actual": "Real end-to-end e-mail delivery (provider API -> inbox) cannot be verified inside the isolated harness: provider hosts (api.resend.com / mailjet / brevo / gmail SMTP) are hardcoded in email.service.js and the egress guard forbids them. The tests use a loopback sink that stubs the provider at the fetch boundary (MOCK delivery).",
+      "requires_to_unblock": "Approval for either (a) a dedicated test mailbox/provider account with a synthetic recipient, or (b) a small application change making the provider endpoint configurable. Not done: no application change and no real e-mail without approval.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "vitest"
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-19",
+      "scenario_id": "TC-19-ADM-01",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "send:200 verify:200",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-core.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Positive control: a correct OTP is accepted, status becomes verified and the gated API opens",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "fresh Admin session (password sign-in), no OTP row, mock mail sink",
+      "request": {
+        "sequence": "GET status, GET gated route, POST send, POST verify(correct code from sink), GET status, GET gated route"
+      },
+      "response": {
+        "before": {
+          "status": {
+            "verified": false
+          },
+          "gated": 403,
+          "gatedMsg": "Email verification required."
+        },
+        "send": {
+          "status": 200,
+          "emailsDelivered": 1
+        },
+        "verify": {
+          "status": 200,
+          "body": {
+            "verified": true
+          }
+        },
+        "after": {
+          "status": {
+            "verified": true
+          },
+          "gated": 200
+        },
+        "rowAfter": {
+          "attempts": 1,
+          "sends": 1,
+          "verified": true
+        }
+      },
+      "source_refs": [
+        "admin-portal/backend/src/modules/auth/emailOtp.service.js verifyOTP",
+        "public.verify_email_otp"
+      ],
+      "assertions": [
+        "before verification: status {verified:false} and the gated API is refused",
+        "send returned 200 and exactly one (mock) e-mail was delivered to the synthetic recipient",
+        "correct code -> 200 {verified:true}",
+        "after: status {verified:true} and the gated API answers 200"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-19",
+      "scenario_id": "TC-19-ADM-02",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "wrong:400 control:200",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-core.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] An incorrect OTP is rejected (400), grants no verification and the gated API stays closed",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "fresh session, one code issued",
+      "request": {
+        "sequence": "POST send, POST verify(wrong 6-digit code), GET status, GET gated route, DB row, POST verify(correct code) as control"
+      },
+      "response": {
+        "wrong": {
+          "status": 400,
+          "message": "Incorrect or expired verification code."
+        },
+        "statusAfterWrong": {
+          "verified": false
+        },
+        "gatedAfterWrong": 403,
+        "rowAfterWrong": {
+          "attempts": 1,
+          "verified": false
+        },
+        "controlCorrectCode": 200
+      },
+      "assertions": [
+        "wrong code -> 400 \"Incorrect or expired verification code.\"",
+        "status stays {verified:false}; gated API still 403; verified_at stays NULL; attempts=1",
+        "control: the correct code is then accepted (fixture is not dead)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-19",
+      "scenario_id": "TC-19-ADM-03",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "400,400,400,400,400,400,400",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-core.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Malformed codes (non-digit, wrong length, non-string, missing) are rejected as input errors and do not consume attempts",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "fresh session, one code issued",
+      "request": {
+        "cases": [
+          "letters",
+          "5 digits",
+          "7 digits",
+          "with space",
+          "number type",
+          "null",
+          "missing"
+        ]
+      },
+      "response": {
+        "results": [
+          {
+            "case": "letters",
+            "status": 400,
+            "message": "Enter a six-digit code."
+          },
+          {
+            "case": "5 digits",
+            "status": 400,
+            "message": "Enter a six-digit code."
+          },
+          {
+            "case": "7 digits",
+            "status": 400,
+            "message": "Enter a six-digit code."
+          },
+          {
+            "case": "with space",
+            "status": 400,
+            "message": "Enter a six-digit code."
+          },
+          {
+            "case": "number type",
+            "status": 400,
+            "message": "Enter a six-digit code."
+          },
+          {
+            "case": "null",
+            "status": 400,
+            "message": "Enter a six-digit code."
+          },
+          {
+            "case": "missing",
+            "status": 400,
+            "message": "Enter a six-digit code."
+          }
+        ],
+        "attemptsAfter": 0,
+        "verified": false
+      },
+      "observations": "Input validation happens before the database call, so malformed codes do not count towards the 5-attempt limit (they do count towards the route rate limiter; see TC-23-ADM-06).",
+      "assertions": [
+        "every malformed input -> 400 \"Enter a six-digit code.\"",
+        "none of them consumed an attempt (attempts=0) or verified the session"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-19",
+      "scenario_id": "TC-19-ADM-04",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "noCodeIssued:400 unauth:401/401/401 badToken:401",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-core.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Verification before any code is issued fails; send/verify/status without authentication return 401",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "authenticated session with no OTP row; unauthenticated requests",
+      "response": {
+        "verifyWithoutIssuedCode": {
+          "status": 400,
+          "message": "Incorrect or expired verification code.",
+          "rowCreated": false
+        },
+        "unauthenticated": [
+          401,
+          401,
+          401
+        ],
+        "invalidToken": 401,
+        "mailsDelivered": 0
+      },
+      "assertions": [
+        "verify with no issued code -> 400 and no row/verification is created",
+        "status, send and verify without credentials -> 401",
+        "malformed bearer -> 401, no e-mail sent"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-19",
+      "scenario_id": "TC-19-ADM-05",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "A-code-on-B:400 B-own:200 B-code-on-A:400",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-core.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] An OTP is bound to the session: a code issued for session A is rejected for session B of the same user",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "two independent sessions of the same synthetic Admin, a code issued for each",
+      "response": {
+        "codeOfAOnSessionB": 400,
+        "statusB": {
+          "verified": false
+        },
+        "attemptsB": 1,
+        "ownCodeOnB": 200,
+        "codeOfBOnSessionA": 400
+      },
+      "source_refs": [
+        "hash = HMAC-SHA256(OTP_SECRET, authUserId:sessionId:code)"
+      ],
+      "assertions": [
+        "a valid code issued for session A is rejected on session B and does not verify B",
+        "session B verifies only with its own code",
+        "B's code does not verify A either"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-19",
+      "scenario_id": "TC-19-ADM-06",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "login_email_otp / issue_email_otp / verify_email_otp",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "select:403/401 rpc:403/403",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-core.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Only an HMAC of the code is stored; anon/authenticated clients cannot read the OTP table or execute the OTP functions",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "one OTP row for the synthetic Admin session",
+      "response": {
+        "storedValueIsHexSha256": true,
+        "storedValueContainsCode": false,
+        "authenticatedSelectStatus": 403,
+        "anonSelectStatus": 401,
+        "authenticatedRpcIssue": 403,
+        "authenticatedRpcVerify": 403
+      },
+      "observations": "An end user cannot self-verify by calling the database functions directly.",
+      "assertions": [
+        "code_hash is a 64-hex HMAC, not the code",
+        "PostgREST with anon / authenticated JWT cannot read login_email_otp (401/403) and cannot call issue_email_otp / verify_email_otp (401/403/404)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-21",
+      "scenario_id": "TC-21-ADM-01",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "first:200 replay:400",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-core.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] First verification succeeds and replaying the same code is rejected (single use)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "fresh session, one code issued",
+      "response": {
+        "first": {
+          "verified": true
+        },
+        "replay": {
+          "status": 400,
+          "message": "Incorrect or expired verification code."
+        },
+        "statusAfter": {
+          "verified": true
+        },
+        "attempts": 1
+      },
+      "observations": "Single use is enforced in verify_email_otp by \"WHERE verified_at IS NULL\": after success the row is no longer updatable.",
+      "assertions": [
+        "first verification -> 200 {verified:true}",
+        "the same code replayed -> 400 \"Incorrect or expired verification code.\"",
+        "session stays verified (the replay does not undo verification)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-21",
+      "scenario_id": "TC-21-ADM-02",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/send",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "replay:400 wrongAfter:400 resendAfterVerified:429",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-core.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] After success: replay changes no state (verified_at stable, no attempt consumed) and a new code cannot be issued for the verified session",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "verified session; sent_at moved 120 s into the past (controlled-time) so the 60 s gap cannot be the reason for refusal",
+      "response": {
+        "verifiedAtUnchanged": true,
+        "attemptsBefore": 1,
+        "attemptsAfter": 1,
+        "sendsBefore": 1,
+        "sendsAfter": 1,
+        "resendStatus": 429,
+        "resendMessage": "Code already sent, session verified or limit reached.",
+        "extraEmails": 0
+      },
+      "assertions": [
+        "replay and wrong code after success change nothing (verified_at, attempts)",
+        "a new code cannot be issued for an already verified session (429) and no e-mail is sent"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-21",
+      "scenario_id": "TC-21-ADM-03",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "old:400 new:200",
+      "test_kind": "controlled-time",
+      "evidence_type": "controlled-time",
+      "source_location": "[02-otp-security/tests/otp-core.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] A superseded code (replaced by a resend) is rejected; only the newest code works",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "two codes issued for one session (resend after the gap, controlled-time)",
+      "response": {
+        "resendStatus": 200,
+        "codesDiffer": true,
+        "oldCode": 400,
+        "statusAfterOld": {
+          "verified": false
+        },
+        "newCode": 200,
+        "sends": 2
+      },
+      "assertions": [
+        "the resend replaces the stored hash: the superseded code -> 400 and does not verify",
+        "the newest code -> 200"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-21",
+      "scenario_id": "TC-21-ADM-04",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "A:200 Bstatus:200/403 reuse:400",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-core.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] A used code from a verified session is rejected in a new session of the same user (state does not transfer)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "session A verified with its code; a second session B of the same synthetic Admin",
+      "response": {
+        "sessionBInitiallyVerified": {
+          "verified": false
+        },
+        "gatedOnB": 403,
+        "usedCodeOnB": 400,
+        "statusBAfter": {
+          "verified": false
+        },
+        "newCodeIssuedForB": 200
+      },
+      "assertions": [
+        "verification of session A does not carry over to session B (status false, gated API 403)",
+        "A's used code is rejected on B and B stays unverified"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-20",
+      "scenario_id": "TC-20-ADM-01",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "200",
+      "test_kind": "controlled-time",
+      "evidence_type": "controlled-time",
+      "source_location": "[02-otp-security/tests/otp-expiry.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Controlled-time: an unexpired OTP (seconds before expiry) is accepted",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "code issued; expires_at moved to now()+10 s in the synthetic OTP row (controlled-time fixture)",
+      "response": {
+        "secondsLeftAtVerify": 10,
+        "verify": 200,
+        "statusAfter": {
+          "verified": true
+        }
+      },
+      "assertions": [
+        "a code that is about to expire but has not expired is accepted (positive control for TC-20-ADM-02)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-20",
+      "scenario_id": "TC-20-ADM-02",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "400",
+      "test_kind": "controlled-time",
+      "evidence_type": "controlled-time",
+      "source_location": "[02-otp-security/tests/otp-expiry.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Controlled-time: an expired OTP with the CORRECT code is rejected (400) and grants no verification",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "code issued; expires_at moved to now()-1 s (controlled-time fixture); the correct code is submitted",
+      "response": {
+        "secondsPastExpiry": 1,
+        "verify": {
+          "status": 400,
+          "message": "Incorrect or expired verification code."
+        },
+        "statusAfter": {
+          "verified": false
+        },
+        "gatedAfter": 403,
+        "attempts": 0,
+        "verified": false
+      },
+      "observations": "Expiry is enforced in the database (expires_at > NOW()), not in application code.",
+      "assertions": [
+        "correct but expired code -> 400 \"Incorrect or expired verification code.\" (indistinguishable from a wrong code, no information leak)",
+        "status false, gated API 403, verified_at NULL",
+        "expired submissions do not consume an attempt (the UPDATE no longer matches)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-20",
+      "scenario_id": "TC-20-ADM-03",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/send",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "200",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-expiry.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Runtime: the issued OTP expires exactly 5 minutes after sending (row expires_at - sent_at)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "real send through the application; row inspected before any timestamp is touched",
+      "response": {
+        "configuredLifetimeSeconds": 300,
+        "expectedSeconds": 300,
+        "mailTemplateStatesFiveMinutes": true
+      },
+      "assertions": [
+        "the stored lifetime (expires_at - sent_at) is 300 s",
+        "the e-mail text says the code expires in 5 minutes (matches the real interval)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-20",
+      "scenario_id": "TC-20-ADM-04",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/send",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "expired:400 resend:200 old:400 new:200",
+      "test_kind": "controlled-time",
+      "evidence_type": "controlled-time",
+      "source_location": "[02-otp-security/tests/otp-expiry.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Controlled-time: after expiry a resend issues a fresh valid code; the expired code stays rejected",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "first code expired and gap elapsed (controlled-time)",
+      "response": {
+        "resendAfterExpiry": 200,
+        "newLifetimeSeconds": 300,
+        "attemptsAfterResend": 0,
+        "oldCode": 400,
+        "newCode": 200
+      },
+      "assertions": [
+        "an expired code is refused; a resend issues a new code with a fresh 5-minute lifetime",
+        "the expired code stays rejected",
+        "the new code is accepted"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-23",
+      "scenario_id": "TC-23-ADM-01",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "wrong:400,400,400,400,400 sixthCorrect:400",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-limits.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Attempt limit: 5 wrong codes are evaluated, the 6th attempt is refused even with the CORRECT code; no verification is granted",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "one code issued; five deliberately wrong codes (issued code +1..+5), then the correct code",
+      "response": {
+        "wrong": [
+          {
+            "n": 1,
+            "status": 400,
+            "attempts": 1
+          },
+          {
+            "n": 2,
+            "status": 400,
+            "attempts": 2
+          },
+          {
+            "n": 3,
+            "status": 400,
+            "attempts": 3
+          },
+          {
+            "n": 4,
+            "status": 400,
+            "attempts": 4
+          },
+          {
+            "n": 5,
+            "status": 400,
+            "attempts": 5
+          }
+        ],
+        "sixthAttemptWithCorrectCode": {
+          "status": 400,
+          "message": "Incorrect or expired verification code."
+        },
+        "statusAfter": {
+          "verified": false
+        },
+        "gatedAfter": 403,
+        "attempts": 5,
+        "verified": false
+      },
+      "observations": "Counter scope: per OTP row (session). Reset conditions: a successful resend (TC-23-ADM-05). The limit is enforced in verify_email_otp (\"attempts < 5\").",
+      "assertions": [
+        "attempts 1..5 are counted (each wrong -> 400)",
+        "the 6th attempt is refused even with the CORRECT code (400, indistinguishable from a wrong code)",
+        "session stays unverified: status false, gated API 403, verified_at NULL, attempts stays 5"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-23",
+      "scenario_id": "TC-23-ADM-08",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "200",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-limits.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Boundary: the 5th attempt is still evaluated (4 wrong codes then the correct code is accepted)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "four deliberately wrong codes, then the correct code as the 5th attempt",
+      "response": {
+        "fifthAttempt": 200,
+        "attempts": 5,
+        "verified": true
+      },
+      "assertions": [
+        "the 5th attempt is still evaluated and accepts the correct code (boundary: limit means 5 evaluated attempts)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-23",
+      "scenario_id": "TC-23-ADM-02",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/send",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "immediate:429 59s:429 61s:200",
+      "test_kind": "controlled-time",
+      "evidence_type": "controlled-time",
+      "source_location": "[02-otp-security/tests/otp-limits.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Resend interval (controlled-time): an immediate resend is refused (429) and sends no e-mail; after the gap it succeeds",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "first send; sent_at then moved to 59 s and 61 s in the past (controlled-time); real 61 s wait: see TC-23-ADM-03",
+      "response": {
+        "immediate": {
+          "status": 429,
+          "message": "Code already sent, session verified or limit reached."
+        },
+        "emailsAfterImmediate": 1,
+        "sendsAfterImmediate": 1,
+        "at59s": 429,
+        "at61s": 200,
+        "emailsTotal": 2,
+        "sendsTotal": 2,
+        "statusAfter": {
+          "verified": false
+        }
+      },
+      "assertions": [
+        "a resend inside the 60 s gap (immediately and at 59 s) -> 429 \"Code already sent, session verified or limit reached.\" and NO e-mail is sent",
+        "a resend at 61 s -> 200 and a second e-mail",
+        "refused sends grant no verification"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-23",
+      "scenario_id": "TC-23-ADM-04",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/send",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "sends:200,200,200,200,200 sixth:429",
+      "test_kind": "controlled-time",
+      "evidence_type": "controlled-time",
+      "source_location": "[02-otp-security/tests/otp-limits.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Send limit (controlled-time): 5 sends are accepted, the 6th is refused (429) and no 6th e-mail is sent; no verification granted",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "five sends, each after moving sent_at 61 s back; then a sixth attempt (gap satisfied, so only the send limit can refuse)",
+      "response": {
+        "results": [
+          {
+            "send": 1,
+            "status": 200,
+            "delivered": 1
+          },
+          {
+            "send": 2,
+            "status": 200,
+            "delivered": 1
+          },
+          {
+            "send": 3,
+            "status": 200,
+            "delivered": 1
+          },
+          {
+            "send": 4,
+            "status": 200,
+            "delivered": 1
+          },
+          {
+            "send": 5,
+            "status": 200,
+            "delivered": 1
+          }
+        ],
+        "sixth": {
+          "status": 429,
+          "message": "Code already sent, session verified or limit reached."
+        },
+        "emailsDelivered": 5,
+        "sendsInRow": 5,
+        "statusAfterSixth": {
+          "verified": false
+        },
+        "gatedAfterSixth": 403,
+        "newestCodeStillVerifies": 200
+      },
+      "observations": "Counter scope: per OTP row (session). A new sign-in creates a new session with its own 5 sends (bounded only by Supabase sign-in limits and the per-user route limiter).",
+      "assertions": [
+        "sends 1..5 -> 200 with one e-mail each",
+        "6th send -> 429 although the gap has elapsed, no 6th e-mail",
+        "the refused send grants no verification (status false, gated 403)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-23",
+      "scenario_id": "TC-23-ADM-05",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/send",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "locked:400 resend:200 old:400 new:200",
+      "test_kind": "controlled-time",
+      "evidence_type": "controlled-time",
+      "source_location": "[02-otp-security/tests/otp-limits.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Observation: a resend resets the attempt counter (bounded by the send limit); the old code stops working",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "attempt limit exhausted (5 wrong), then a resend after the gap",
+      "response": {
+        "attemptsWhenExhausted": 5,
+        "correctCodeAfterExhaustion": 400,
+        "attemptsAfterResend": 0,
+        "sendsAfterResend": 2,
+        "oldCode": 400,
+        "newCode": 200,
+        "maxGuessesPerSession": "5 sends x 5 attempts = 25 (each guess has a 1-in-1,000,000 chance)"
+      },
+      "severity_note": "DESIGN OBSERVATION (not a failure): the reset means a session can make at most 5 sends x 5 attempts = 25 guesses, not 5. Probability of guessing per session is about 25/1,000,000. The limit is intended behaviour of issue_email_otp (\"attempts = 0\").",
+      "assertions": [
+        "after exhaustion even the right code is refused",
+        "a resend resets attempts to 0 and replaces the code; the old code is dead; the new code verifies"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-23",
+      "scenario_id": "TC-23-ADM-06",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "1-15:400 16:429 send:429",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-limits.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Route rate limiter (15 requests / 15 min / user, shared by send and verify) is distinct from the OTP attempt limit",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "16 malformed verify requests (no database access) from one synthetic user on one backend instance",
+      "response": {
+        "distinctResponses": [
+          "400 Enter a six-digit code.",
+          "429 Too many requests, please try again later."
+        ],
+        "sixteenth": {
+          "n": 16,
+          "status": 429,
+          "body": "Too many requests, please try again later."
+        },
+        "sendAfterLimit": {
+          "status": 429,
+          "message": "Too many requests, please try again later."
+        },
+        "emailsDelivered": 0,
+        "statusEndpointStillOpen": 200,
+        "otpRowCreated": false
+      },
+      "severity_note": "Observation from source: the limiter store is in-memory per backend instance (express-rate-limit default), so counters are not shared between instances or restarts; the database-side OTP limits (TC-23-ADM-01/04) are the durable controls.",
+      "assertions": [
+        "requests 1..15 are handled by the OTP code (400 \"Enter a six-digit code.\")",
+        "the 16th is refused by express-rate-limit (429) with a DIFFERENT response from the OTP limit message",
+        "the limiter is shared by send and verify: send is refused and no e-mail is sent",
+        "GET /status is not limited"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-23",
+      "scenario_id": "TC-23-ADM-07",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/send",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "prod:500 dev:500 retryNow:429 retryLater:200",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-limits.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Observation: when mail delivery fails the request errors (500), the send is still counted, nothing is verified",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "the mock provider answers 500 once",
+      "response": {
+        "productionMode": {
+          "failedSend": {
+            "status": 500,
+            "message": "An unexpected error occurred.",
+            "leaksProviderDetail": false
+          },
+          "sendsCountedDespiteFailure": 1,
+          "statusAfter": {
+            "verified": false
+          },
+          "retryImmediately": 429,
+          "retryAfterGap": 200,
+          "verifiedWithLaterCode": 200
+        },
+        "developmentMode": {
+          "failedSend": {
+            "status": 500,
+            "bodyKeys": [
+              "success",
+              "message",
+              "detail"
+            ],
+            "leaksProviderDetail": true
+          }
+        }
+      },
+      "severity_note": "DESIGN OBSERVATIONS: (1) the send is counted and the 60 s gap starts although no e-mail was delivered; a transient mail outage costs a user one of 5 sends and 60 s. Proposed (not applied): roll the issue back on delivery failure. (2) error.middleware.js returns err.message as \"detail\" whenever NODE_ENV is not exactly \"production\"; if a deployment forgets NODE_ENV the provider error text (which can include provider response bodies) reaches clients. Proposed (not applied): never return err.message, log it server-side only.",
+      "assertions": [
+        "provider failure -> HTTP 500; nothing verified; the failed send was still counted (sends=1) so an immediate retry is refused (429) for 60 s; after the gap a retry delivers a new code that verifies",
+        "NODE_ENV=production: the 500 body has no provider detail",
+        "NODE_ENV=development: the body carries \"detail\" with the provider error text (documented environment dependency)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-20",
+      "scenario_id": "TC-20-ADM-05",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/verify",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "400",
+      "test_kind": "real-time",
+      "evidence_type": "real-time",
+      "source_location": "[02-otp-security/tests/otp-realtime.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Real-time: a correct OTP is rejected after the genuine 5-minute interval elapses (no fixture manipulation)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "code issued through the application; the test waited for the real expiry",
+      "response": {
+        "waitedSeconds": 303,
+        "verifyAfterExpiry": {
+          "status": 400,
+          "message": "Incorrect or expired verification code."
+        },
+        "statusAfter": {
+          "verified": false
+        },
+        "verified": false,
+        "attempts": 0
+      },
+      "observations": "The positive control for the same endpoint is TC-20-ADM-01 (unexpired code accepted).",
+      "assertions": [
+        "after the genuine 5-minute lifetime the correct code is rejected (400) and nothing is verified"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-23",
+      "scenario_id": "TC-23-ADM-03",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "POST",
+      "endpoint": "/api/auth/email-otp/send",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "early:429 later:200",
+      "test_kind": "real-time",
+      "evidence_type": "real-time",
+      "source_location": "[02-otp-security/tests/otp-realtime.test.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Resend interval (real-time): a resend 61 s after the first send is accepted",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "preconditions": "first send, immediate resend, then a resend after a real 61 s wait",
+      "response": {
+        "earlyResend": 429,
+        "waitedSeconds": 63,
+        "resendAfterWait": 200,
+        "sends": 2,
+        "emailsDelivered": 2,
+        "oldCode": 400,
+        "newCode": 200
+      },
+      "assertions": [
+        "resend inside the 60 s gap -> 429",
+        "resend 61 s after the first send -> 200 and a second e-mail",
+        "the replaced code is rejected, the new one accepted"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-19",
+      "scenario_id": "TC-19-ADM-UI-01",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local frontend + backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a (browser flow)",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-ui.pw.spec.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Browser: wrong code shows the error and keeps the verification screen; correct code opens the portal",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "playwright",
+      "preconditions": "real login form, synthetic Admin, mock mail sink; the code was read from memory and typed into the form (never captured in screenshots)",
+      "request": {
+        "action": "sign in, send code, submit a wrong six-digit code, then the delivered code"
+      },
+      "response": {
+        "otpScreenShownAfterLogin": true,
+        "wrongCodeErrorShown": true,
+        "stillOnOtpScreenAfterWrong": true,
+        "gatedApiCallsBeforeVerification": 0,
+        "portalOpenedAfterCorrect": true,
+        "urlPathAfter": "/",
+        "browserEgressViolations": 0
+      },
+      "assertions": [
+        "after password login the user is held on the OTP screen (no portal pages)",
+        "wrong code -> \"Incorrect or expired verification code.\" and the screen stays",
+        "correct code -> OTP screen disappears and the portal opens",
+        "no request left the allowlist (browser egress guard)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T123953Z-G02",
+      "category_id": "TC-23",
+      "scenario_id": "TC-23-ADM-UI-01",
+      "timestamp": "2026-12-04T12:39:53.498Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local frontend + backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a (browser flow)",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-ui.pw.spec.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261204T123953Z-G02",
+      "expected": "[Admin] Browser: an immediate resend shows the refusal message and the verification screen stays",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "playwright",
+      "preconditions": "fresh login; code sent once from the form; immediate resend from the same screen",
+      "response": {
+        "verifyButtonDisabledWithoutSixDigits": true,
+        "resendRefusalShown": true,
+        "emailsDelivered": 1,
+        "stillOnOtpScreen": true
+      },
+      "assertions": [
+        "the form shows the backend refusal for an immediate resend",
+        "only one e-mail was sent",
+        "the screen stays and nothing is verified"
+      ]
+    }
+  ]
+}

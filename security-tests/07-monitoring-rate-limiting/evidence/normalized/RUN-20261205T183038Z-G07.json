@@ -1,0 +1,134 @@
+{
+  "run_id": "RUN-20261205T183038Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T18:30:38.099Z",
+  "finished": "2026-12-05T18:30:38.417Z",
+  "runner_notes": [
+    "TC-53-ALL-08 derived from the isolated run key-event log (Redis test double)."
+  ],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T183038Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-ALL-08",
+      "timestamp": "2026-12-05T18:30:38.099Z",
+      "portal": "All portals",
+      "role": "N/A",
+      "environment": "isolated: real backends + Redis TEST DOUBLE (not real Redis); production observation only for api/auth keys",
+      "method": "GET/POST",
+      "endpoint": "/api/*, /api/auth/login-failed",
+      "test_conditions": "synthetic data; loopback test double; no production contact",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-all08-isolated.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T183038Z-G07",
+      "expected": "Counter isolation in the shared Redis: counters are independent per portal and per limiter and every key carries the cc:rl:<portal>:<limiter>: prefix",
+      "actual": "13242 counter events from the isolated run: 12 key families (3 limiters per portal, Admin api/auth/otp, others api/auth/upload), every key under cc:rl:<portal>:<limiter>:<client>, TTL <= 900 s, each bucket reached its own limit independently (admin:api=744, admin:otp=18, student:api=744, lecturer:api=742, lab-teacher:api=744, admin:auth=15, student:upload=41, student:auth=15, lecturer:upload=41, lecturer:auth=15, lab-teacher:upload=41, lab-teacher:auth=15); missing: none; unexpected: none. Test double, not real Redis.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "isolated-redis-log",
+      "request": {
+        "environment": "isolated: Redis TEST DOUBLE (not real Redis)",
+        "evidenceLog": "07-monitoring-rate-limiting/evidence/isolated-redis/key-events.jsonl",
+        "source": "config/redis.js:62 (prefix), emailOtp.routes.js:13-18 (otp key = user id)"
+      },
+      "response": {
+        "groups": {
+          "admin:api": {
+            "events": 3229,
+            "max": 744,
+            "ttl": 900000
+          },
+          "admin:otp": {
+            "events": 22,
+            "max": 18,
+            "ttl": 900000
+          },
+          "student:api": {
+            "events": 3249,
+            "max": 744,
+            "ttl": 900000
+          },
+          "lecturer:api": {
+            "events": 3247,
+            "max": 742,
+            "ttl": 900000
+          },
+          "lab-teacher:api": {
+            "events": 3249,
+            "max": 744,
+            "ttl": 900000
+          },
+          "admin:auth": {
+            "events": 30,
+            "max": 15,
+            "ttl": 900000
+          },
+          "student:upload": {
+            "events": 42,
+            "max": 41,
+            "ttl": 900000
+          },
+          "student:auth": {
+            "events": 30,
+            "max": 15,
+            "ttl": 900000
+          },
+          "lecturer:upload": {
+            "events": 42,
+            "max": 41,
+            "ttl": 900000
+          },
+          "lecturer:auth": {
+            "events": 30,
+            "max": 15,
+            "ttl": 900000
+          },
+          "lab-teacher:upload": {
+            "events": 42,
+            "max": 41,
+            "ttl": 900000
+          },
+          "lab-teacher:auth": {
+            "events": 30,
+            "max": 15,
+            "ttl": 900000
+          }
+        },
+        "unexpectedKeys": [],
+        "missing": [],
+        "extra": []
+      },
+      "observations": "Isolation per portal and per limiter shown on the test double; production observed only api and auth keys (TC-53-PROD-ALL-01, TC-54-PROD-*-01)."
+    }
+  ]
+}

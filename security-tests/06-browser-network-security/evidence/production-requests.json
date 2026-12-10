@@ -1,0 +1,330 @@
+{
+  "runId": "RUN-20261204T203551Z-G06",
+  "requestCount": 64,
+  "methods": [
+    "GET",
+    "OPTIONS"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://campuscore-admin-production.up.railway.app/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-admin-production.up.railway.app/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-admin-production.up.railway.app/assets/index-Bzn56IpB.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-admin-production.up.railway.app/api/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-admin-production.up.railway.app/api/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-admin-production.up.railway.app/api/health",
+      "status": 200
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://campuscore-admin-production.up.railway.app/api/profile",
+      "status": 401
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://campuscore-admin-production.up.railway.app/api/profile",
+      "status": 401
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://campuscore-admin-production.up.railway.app/api/profile",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "http://campuscore-admin-production.up.railway.app/",
+      "status": 301
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-admin-production.up.railway.app/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-admin-production.up.railway.app/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-admin-production.up.railway.app/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-admin-production.up.railway.app/api/does-not-exist",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-admin-production.up.railway.app/api/%E0%A4%A",
+      "status": 502
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-admin-production.up.railway.app/api/..%2f..%2fetc%2fpasswd",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-student-production.up.railway.app/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-student-production.up.railway.app/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-student-production.up.railway.app/assets/index-Be8lDfnS.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-student-production.up.railway.app/api/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-student-production.up.railway.app/api/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-student-production.up.railway.app/api/health",
+      "status": 200
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://campuscore-student-production.up.railway.app/api/profile",
+      "status": 401
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://campuscore-student-production.up.railway.app/api/profile",
+      "status": 401
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://campuscore-student-production.up.railway.app/api/profile",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "http://campuscore-student-production.up.railway.app/",
+      "status": 301
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-student-production.up.railway.app/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-student-production.up.railway.app/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-student-production.up.railway.app/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-student-production.up.railway.app/api/does-not-exist",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-student-production.up.railway.app/api/%E0%A4%A",
+      "status": 502
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-student-production.up.railway.app/api/..%2f..%2fetc%2fpasswd",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lecturer-production.up.railway.app/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lecturer-production.up.railway.app/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lecturer-production.up.railway.app/assets/index-B8-iTT6x.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/health",
+      "status": 200
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/profile",
+      "status": 401
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/profile",
+      "status": 401
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/profile",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "http://campuscore-lecturer-production.up.railway.app/",
+      "status": 301
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/does-not-exist",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/%E0%A4%A",
+      "status": 502
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/..%2f..%2fetc%2fpasswd",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/assets/index-CT5NnfcA.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/health",
+      "status": 200
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/profile",
+      "status": 401
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/profile",
+      "status": 401
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/profile",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "http://campuscore-lab-teacher-production.up.railway.app/",
+      "status": 301
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/does-not-exist",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/%E0%A4%A",
+      "status": 502
+    },
+    {
+      "method": "GET",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/..%2f..%2fetc%2fpasswd",
+      "status": 404
+    }
+  ]
+}

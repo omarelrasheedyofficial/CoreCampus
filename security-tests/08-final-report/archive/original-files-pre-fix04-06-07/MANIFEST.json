@@ -1,0 +1,13 @@
+{
+  "createdAt": "2026-12-04T13:21:44.266Z",
+  "note": "State immediately before FIX-04/06/07 (users.service.js and identity.js already include approved FIX-02).",
+  "files": {
+    "admin-portal/backend/src/middleware/error.middleware.js": "b66f7cfd217d1f7dd881e01e489de8f960cbf51da3599eec9627bd2831bd26d3",
+    "student-portal/backend/src/middleware/error.middleware.js": "b66f7cfd217d1f7dd881e01e489de8f960cbf51da3599eec9627bd2831bd26d3",
+    "lecturer-portal/backend/src/middleware/error.middleware.js": "b66f7cfd217d1f7dd881e01e489de8f960cbf51da3599eec9627bd2831bd26d3",
+    "lab-teacher-portal/backend/src/middleware/error.middleware.js": "b66f7cfd217d1f7dd881e01e489de8f960cbf51da3599eec9627bd2831bd26d3",
+    "admin-portal/backend/src/modules/auth/emailOtp.service.js": "a641c9a0ba74084f2caeee58912b06f987b8f0b53b3214444a8c34fc6accf183",
+    "admin-portal/backend/src/modules/users/users.service.js": "4bdbbf83d2c092505366aa434d51a3d3b5906d173cde60f67c4a754c3ee3fca6",
+    "admin-portal/backend/src/config/identity.js": "2daff82dea6204af2254377f7210fb1ed96dad5904607bbf37b4c9fb0de79bbe"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "run_id": "RUN-20261206T081717Z-G01",
+  "group": "01",
+  "group_name": "01-authentication",
+  "started": "2026-12-06T08:17:17.295Z",
+  "finished": "2026-12-06T08:17:17.305Z",
+  "runner_notes": [
+    "TC-11-ADM-X2 owner-confirmed manual verification (no automated execution)."
+  ],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-11": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261206T081717Z-G01",
+      "category_id": "TC-11",
+      "scenario_id": "TC-11-ADM-X2",
+      "timestamp": "2026-12-06T08:17:17.295Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "OWNER-CONFIRMED MANUAL (environment not stated; real e-mail address; no screenshot supplied)",
+      "method": "POST",
+      "endpoint": "/api/users/:id/password-reset",
+      "test_conditions": "manual test by the owner; evidence = owner statement",
+      "http_status": null,
+      "test_kind": "blocked",
+      "evidence_type": "blocked",
+      "source_location": "[record-tc11-owner-confirmed.mjs]",
+      "evidence_ref": "01-authentication/evidence/execution-logs/RUN-20261206T081717Z-G01",
+      "expected": "[Regression extra, Admin OTP path] Administrative password reset e-mail is accepted by Auth for a synthetic recipient and the reset link completes",
+      "actual": "OWNER-CONFIRMED MANUAL VERIFICATION (not an automated PASS). The owner reported (2026-12-06) that they personally tested the administrative password reset with their own real e-mail address and confirmed that the e-mail was delivered and the password reset completed successfully. Differences from the original scenario: the recipient was a real address, not a synthetic one; the environment of the manual test was not stated in the report; no screenshot, log or e-mail copy has been supplied, so the claim rests on the owner statement alone. The original automated attempt remains BLOCKED in RUN-202",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "owner-evidence",
+      "request": {
+        "note": "manual test performed by the owner; no request recorded by the framework"
+      },
+      "response": {
+        "type": "owner statement",
+        "date": "2026-12-06",
+        "claim": "administrative password reset e-mail delivered and reset completed with a real e-mail address",
+        "automated": false,
+        "screenshot_supplied": false,
+        "environment_stated": false,
+        "recipient": "real address (not recorded)"
+      },
+      "observations": "OWNER-CONFIRMED MANUAL VERIFICATION (not an automated PASS). The owner reported (2026-12-06) that they personally tested the administrative password reset with their own real e-mail address and confirmed that the e-mail was delivered and the password reset completed successfully. Differences from the original scenario: the recipient was a real address, not a synthetic one; the environment of the manual test was not stated in the report; no screenshot, log or e-mail copy has been supplied, so the claim rests on the owner statement alone. The original automated attempt remains BLOCKED in RUN-20261204T162415Z-G01 (the test project rejected the reserved synthetic domain)."
+    }
+  ]
+}

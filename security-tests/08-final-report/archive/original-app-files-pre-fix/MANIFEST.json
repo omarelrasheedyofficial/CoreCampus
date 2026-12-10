@@ -1,0 +1,78 @@
+[
+    {
+        "file":  "admin-portal\\backend\\src\\utils\\validation.js",
+        "sha256":  "0A21F709363ECFDA6468C8FEBCE0D05D87F6CF8E48B073B9A30DAFE8C3698987"
+    },
+    {
+        "file":  "admin-portal\\backend\\src\\modules\\auth\\password.service.js",
+        "sha256":  "8C64B1472BB6E94F69A2BED9BD52FE0A76E55D69712DE280DAE6C39882B4CAA8"
+    },
+    {
+        "file":  "admin-portal\\src\\api\\password.api.js",
+        "sha256":  "4FBDAFD6C81D6C52770AECD53448A252B285CCE270DBB69059BE605750232EDF"
+    },
+    {
+        "file":  "admin-portal\\src\\components\\ChangePasswordForm.jsx",
+        "sha256":  "2172580B899B0AEF9B0F51B41F41216187B5032775CF3DE0EF8D5F3BF62457C7"
+    },
+    {
+        "file":  "student-portal\\backend\\src\\utils\\validation.js",
+        "sha256":  "0A21F709363ECFDA6468C8FEBCE0D05D87F6CF8E48B073B9A30DAFE8C3698987"
+    },
+    {
+        "file":  "student-portal\\backend\\src\\modules\\auth\\password.service.js",
+        "sha256":  "8C64B1472BB6E94F69A2BED9BD52FE0A76E55D69712DE280DAE6C39882B4CAA8"
+    },
+    {
+        "file":  "student-portal\\src\\api\\password.api.js",
+        "sha256":  "4FBDAFD6C81D6C52770AECD53448A252B285CCE270DBB69059BE605750232EDF"
+    },
+    {
+        "file":  "student-portal\\src\\components\\ChangePasswordForm.jsx",
+        "sha256":  "2172580B899B0AEF9B0F51B41F41216187B5032775CF3DE0EF8D5F3BF62457C7"
+    },
+    {
+        "file":  "lecturer-portal\\backend\\src\\utils\\validation.js",
+        "sha256":  "0A21F709363ECFDA6468C8FEBCE0D05D87F6CF8E48B073B9A30DAFE8C3698987"
+    },
+    {
+        "file":  "lecturer-portal\\backend\\src\\modules\\auth\\password.service.js",
+        "sha256":  "8C64B1472BB6E94F69A2BED9BD52FE0A76E55D69712DE280DAE6C39882B4CAA8"
+    },
+    {
+        "file":  "lecturer-portal\\src\\api\\password.api.js",
+        "sha256":  "4FBDAFD6C81D6C52770AECD53448A252B285CCE270DBB69059BE605750232EDF"
+    },
+    {
+        "file":  "lecturer-portal\\src\\components\\ChangePasswordForm.jsx",
+        "sha256":  "2172580B899B0AEF9B0F51B41F41216187B5032775CF3DE0EF8D5F3BF62457C7"
+    },
+    {
+        "file":  "lab-teacher-portal\\backend\\src\\utils\\validation.js",
+        "sha256":  "0A21F709363ECFDA6468C8FEBCE0D05D87F6CF8E48B073B9A30DAFE8C3698987"
+    },
+    {
+        "file":  "lab-teacher-portal\\backend\\src\\modules\\auth\\password.service.js",
+        "sha256":  "8C64B1472BB6E94F69A2BED9BD52FE0A76E55D69712DE280DAE6C39882B4CAA8"
+    },
+    {
+        "file":  "lab-teacher-portal\\src\\api\\password.api.js",
+        "sha256":  "4FBDAFD6C81D6C52770AECD53448A252B285CCE270DBB69059BE605750232EDF"
+    },
+    {
+        "file":  "lab-teacher-portal\\src\\components\\ChangePasswordForm.jsx",
+        "sha256":  "2172580B899B0AEF9B0F51B41F41216187B5032775CF3DE0EF8D5F3BF62457C7"
+    },
+    {
+        "file":  "admin-portal\\backend\\src\\config\\identity.js",
+        "sha256":  "427FA3373B30A859662892E943777CD0441C6D0E6C97499D73EF893A1F2814E3"
+    },
+    {
+        "file":  "admin-portal\\backend\\src\\modules\\users\\users.service.js",
+        "sha256":  "B07B43B14657FA7AA40E81DFF65A7BA84478E21FAACED1910D4122FC1DCF98B0"
+    },
+    {
+        "file":  "admin-portal\\src\\pages\\users\\NewUserPage.jsx",
+        "sha256":  "51788F0624D72D41DB3ED98050F4C245C86F13FB4BFFE46954971B704558F6A0"
+    }
+]

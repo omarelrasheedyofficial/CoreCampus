@@ -1,0 +1,238 @@
+{
+  "generatedAt": "2026-12-04T08:57:43.393Z",
+  "status": "VERIFIED",
+  "summary": "Dedicated test targets are configured and are not production.",
+  "productionFingerprintCount": 2,
+  "applicationConfigsSources": [
+    "admin-portal\\.env",
+    "admin-portal\\backend\\.env",
+    "student-portal\\.env",
+    "student-portal\\backend\\.env",
+    "lecturer-portal\\.env",
+    "lecturer-portal\\backend\\.env",
+    "lab-teacher-portal\\.env",
+    "lab-teacher-portal\\backend\\.env"
+  ],
+  "applicationConfigsSafeToSpawn": false,
+  "services": [
+    {
+      "file": "admin-portal\\.env",
+      "present": true,
+      "safe": false,
+      "findings": [
+        {
+          "key": "[REDACTED]",
+          "classification": "PRODUCTION",
+          "allowed": false,
+          "fingerprint": "53a12a47085f"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "LOCAL",
+          "allowed": true,
+          "fingerprint": "49960de5880e"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "LOCAL",
+          "allowed": true,
+          "fingerprint": "49960de5880e"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "LOCAL",
+          "allowed": true,
+          "fingerprint": "49960de5880e"
+        }
+      ]
+    },
+    {
+      "file": "admin-portal\\backend\\.env",
+      "present": true,
+      "safe": false,
+      "findings": [
+        {
+          "key": "[REDACTED]",
+          "classification": "PRODUCTION",
+          "allowed": false,
+          "fingerprint": "fdf12d04eaeb"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "PRODUCTION",
+          "allowed": false,
+          "fingerprint": "53a12a47085f"
+        }
+      ]
+    },
+    {
+      "file": "student-portal\\.env",
+      "present": true,
+      "safe": false,
+      "findings": [
+        {
+          "key": "[REDACTED]",
+          "classification": "PRODUCTION",
+          "allowed": false,
+          "fingerprint": "53a12a47085f"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "LOCAL",
+          "allowed": true,
+          "fingerprint": "49960de5880e"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "LOCAL",
+          "allowed": true,
+          "fingerprint": "49960de5880e"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "LOCAL",
+          "allowed": true,
+          "fingerprint": "49960de5880e"
+        }
+      ]
+    },
+    {
+      "file": "student-portal\\backend\\.env",
+      "present": true,
+      "safe": false,
+      "findings": [
+        {
+          "key": "[REDACTED]",
+          "classification": "PRODUCTION",
+          "allowed": false,
+          "fingerprint": "fdf12d04eaeb"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "PRODUCTION",
+          "allowed": false,
+          "fingerprint": "53a12a47085f"
+        }
+      ]
+    },
+    {
+      "file": "lecturer-portal\\.env",
+      "present": true,
+      "safe": false,
+      "findings": [
+        {
+          "key": "[REDACTED]",
+          "classification": "PRODUCTION",
+          "allowed": false,
+          "fingerprint": "53a12a47085f"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "LOCAL",
+          "allowed": true,
+          "fingerprint": "49960de5880e"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "LOCAL",
+          "allowed": true,
+          "fingerprint": "49960de5880e"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "LOCAL",
+          "allowed": true,
+          "fingerprint": "49960de5880e"
+        }
+      ]
+    },
+    {
+      "file": "lecturer-portal\\backend\\.env",
+      "present": true,
+      "safe": false,
+      "findings": [
+        {
+          "key": "[REDACTED]",
+          "classification": "PRODUCTION",
+          "allowed": false,
+          "fingerprint": "fdf12d04eaeb"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "PRODUCTION",
+          "allowed": false,
+          "fingerprint": "53a12a47085f"
+        }
+      ]
+    },
+    {
+      "file": "lab-teacher-portal\\.env",
+      "present": true,
+      "safe": false,
+      "findings": [
+        {
+          "key": "[REDACTED]",
+          "classification": "PRODUCTION",
+          "allowed": false,
+          "fingerprint": "53a12a47085f"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "LOCAL",
+          "allowed": true,
+          "fingerprint": "49960de5880e"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "LOCAL",
+          "allowed": true,
+          "fingerprint": "49960de5880e"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "LOCAL",
+          "allowed": true,
+          "fingerprint": "49960de5880e"
+        }
+      ]
+    },
+    {
+      "file": "lab-teacher-portal\\backend\\.env",
+      "present": true,
+      "safe": false,
+      "findings": [
+        {
+          "key": "[REDACTED]",
+          "classification": "PRODUCTION",
+          "allowed": false,
+          "fingerprint": "fdf12d04eaeb"
+        },
+        {
+          "key": "[REDACTED]",
+          "classification": "PRODUCTION",
+          "allowed": false,
+          "fingerprint": "53a12a47085f"
+        }
+      ]
+    }
+  ],
+  "testTargets": {
+    "TEST_DATABASE_URL": {
+      "allowed": true,
+      "classification": "ALLOWLISTED",
+      "reason": "Pooler project ref is allowlisted and not production.",
+      "configured": true
+    },
+    "TEST_SUPABASE_URL": {
+      "allowed": true,
+      "classification": "ALLOWLISTED",
+      "reason": "Explicitly allowlisted in TEST_ALLOWED_HOSTS.",
+      "configured": true
+    }
+  },
+  "allowlist": [
+    "[REDACTED]"
+  ],
+  "dockerAvailable": null,
+  "manualStepsRequired": []
+}

@@ -1,0 +1,138 @@
+{
+  "derivedFromSource": true,
+  "portals": {
+    "ADM": {
+      "cors": "app.use(cors({ origin: env.clientUrl || false }));",
+      "corsCredentials": false,
+      "helmetUsed": true,
+      "cspDirectives": [
+        "defaultSrc: [\"'self'\"]",
+        "scriptSrc: [\"'self'\"]",
+        "styleSrc: [\"'self'\"]",
+        "imgSrc: [\"'self'\", 'data:']",
+        "fontSrc: [\"'self'\"]",
+        "connectSrc: [\"'self'\", env.supabaseUrl]",
+        "objectSrc: [\"'none'\"]",
+        "frameAncestors: [\"'none'\"]",
+        "baseUri: [\"'self'\"]",
+        "formAction: [\"'self'\"]"
+      ],
+      "helmetHsts": "helmet default",
+      "trustProxy": "app.set('trust proxy', 1)",
+      "apiNoStore": true,
+      "xPoweredByDisabled": true,
+      "errorHandlerGeneric500": true,
+      "authHeader": true,
+      "cookiesInBackend": [],
+      "cookiesInFrontend": [],
+      "spaFallbackServesDist": true,
+      "httpsRedirectCode": false
+    },
+    "STU": {
+      "cors": "app.use(cors({ origin: env.clientUrl || false }));",
+      "corsCredentials": false,
+      "helmetUsed": true,
+      "cspDirectives": [
+        "defaultSrc: [\"'self'\"]",
+        "scriptSrc: [\"'self'\"]",
+        "styleSrc: [\"'self'\"]",
+        "imgSrc: [\"'self'\", 'data:']",
+        "fontSrc: [\"'self'\"]",
+        "connectSrc: [\"'self'\", env.supabaseUrl]",
+        "objectSrc: [\"'none'\"]",
+        "frameAncestors: [\"'none'\"]",
+        "baseUri: [\"'self'\"]",
+        "formAction: [\"'self'\"]"
+      ],
+      "helmetHsts": "helmet default",
+      "trustProxy": "app.set('trust proxy', 1)",
+      "apiNoStore": true,
+      "xPoweredByDisabled": true,
+      "errorHandlerGeneric500": true,
+      "authHeader": true,
+      "cookiesInBackend": [],
+      "cookiesInFrontend": [],
+      "spaFallbackServesDist": true,
+      "httpsRedirectCode": false
+    },
+    "LEC": {
+      "cors": "app.use(cors({ origin: env.clientUrl || false }));",
+      "corsCredentials": false,
+      "helmetUsed": true,
+      "cspDirectives": [
+        "defaultSrc: [\"'self'\"]",
+        "scriptSrc: [\"'self'\"]",
+        "styleSrc: [\"'self'\"]",
+        "imgSrc: [\"'self'\", 'data:']",
+        "fontSrc: [\"'self'\"]",
+        "connectSrc: [\"'self'\", env.supabaseUrl]",
+        "objectSrc: [\"'none'\"]",
+        "frameAncestors: [\"'none'\"]",
+        "baseUri: [\"'self'\"]",
+        "formAction: [\"'self'\"]"
+      ],
+      "helmetHsts": "helmet default",
+      "trustProxy": "app.set('trust proxy', 1)",
+      "apiNoStore": true,
+      "xPoweredByDisabled": true,
+      "errorHandlerGeneric500": true,
+      "authHeader": true,
+      "cookiesInBackend": [],
+      "cookiesInFrontend": [],
+      "spaFallbackServesDist": true,
+      "httpsRedirectCode": false
+    },
+    "LAB": {
+      "cors": "app.use(cors({ origin: env.clientUrl || false }));",
+      "corsCredentials": false,
+      "helmetUsed": true,
+      "cspDirectives": [
+        "defaultSrc: [\"'self'\"]",
+        "scriptSrc: [\"'self'\"]",
+        "styleSrc: [\"'self'\"]",
+        "imgSrc: [\"'self'\", 'data:']",
+        "fontSrc: [\"'self'\"]",
+        "connectSrc: [\"'self'\", env.supabaseUrl]",
+        "objectSrc: [\"'none'\"]",
+        "frameAncestors: [\"'none'\"]",
+        "baseUri: [\"'self'\"]",
+        "formAction: [\"'self'\"]"
+      ],
+      "helmetHsts": "helmet default",
+      "trustProxy": "app.set('trust proxy', 1)",
+      "apiNoStore": true,
+      "xPoweredByDisabled": true,
+      "errorHandlerGeneric500": true,
+      "authHeader": true,
+      "cookiesInBackend": [],
+      "cookiesInFrontend": [],
+      "spaFallbackServesDist": true,
+      "httpsRedirectCode": false
+    }
+  },
+  "fileHashes": {
+    "ADM": {
+      "security": "c6f0623e37f7b14d",
+      "errorMiddleware": "8111273b199cdfcd",
+      "app": "432ddbd0a5647b7c"
+    },
+    "STU": {
+      "security": "c6f0623e37f7b14d",
+      "errorMiddleware": "8111273b199cdfcd",
+      "app": "9a6902d8b7ad90c3"
+    },
+    "LEC": {
+      "security": "c6f0623e37f7b14d",
+      "errorMiddleware": "8111273b199cdfcd",
+      "app": "907870f091ec1f25"
+    },
+    "LAB": {
+      "security": "c6f0623e37f7b14d",
+      "errorMiddleware": "8111273b199cdfcd",
+      "app": "c703a4c8743db431"
+    }
+  },
+  "securityConfigIdenticalAcrossPortals": true,
+  "noCookieUseAnywhere": true,
+  "scannerPositiveControl": true
+}

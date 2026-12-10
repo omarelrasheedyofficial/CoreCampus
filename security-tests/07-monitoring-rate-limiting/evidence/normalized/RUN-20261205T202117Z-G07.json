@@ -1,0 +1,75 @@
+{
+  "run_id": "RUN-20261205T202117Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T20:21:17.903Z",
+  "finished": "2026-12-05T20:21:17.933Z",
+  "runner_notes": [
+    "Supabase Auth rate-limit configuration recorded."
+  ],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-54": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T202117Z-G07",
+      "category_id": "TC-54",
+      "scenario_id": "TC-54-ALL-SUP-03",
+      "timestamp": "2026-12-05T20:21:17.903Z",
+      "portal": "All portals (Supabase Auth)",
+      "role": "N/A",
+      "environment": "Supabase dashboard (owner-supplied screenshots; project not named)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "read-only evidence; no setting modified; no request sent",
+      "http_status": null,
+      "test_kind": "provider",
+      "evidence_type": "provider",
+      "source_location": "[record-sup03.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T202117Z-G07",
+      "expected": "[Supabase Auth] Rate-limit CONFIGURATION (dashboard Authentication > Rate Limits) is recorded from owner-supplied screenshots: e-mail, token refresh, token verification, sign-up/sign-in limits. Configuration evidence only; runtime enforcement and e-mail enumeration protection are not shown by it",
+      "actual": "Supabase Auth Rate Limits page (owner screenshots, nothing modified): {\"emailsPerHour\":30,\"smsPerHour\":\"30 (field greyed out, not editable)\",\"tokenRefreshesPer5MinPerIp\":\"150 (1800 per hour)\",\"tokenVerificationsPer5MinPerIp\":\"30 (360 per hour; OTP and magic-link verifications)\",\"anonymousSignInsPerHourPerIp\":\"30 (greyed out)\",\"signUpsAndSignInsPer5MinPerIp\":\"30 (360 per hour; excludes anonymous users)\",\"web3Per5MinPerIp\":\"30 (greyed out)\",\"minimumIntervalPerUserSeconds\":\"60 (only applies when custom SMTP is configured)\"}. CONFIGURATION evidence only. Limitations: the screenshots do not name th",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "owner-evidence",
+      "request": {
+        "environment": "Supabase dashboard (read-only owner screenshots)"
+      },
+      "response": {
+        "emailsPerHour": 30,
+        "smsPerHour": "30 (field greyed out, not editable)",
+        "tokenRefreshesPer5MinPerIp": "150 (1800 per hour)",
+        "tokenVerificationsPer5MinPerIp": "30 (360 per hour; OTP and magic-link verifications)",
+        "anonymousSignInsPerHourPerIp": "30 (greyed out)",
+        "signUpsAndSignInsPer5MinPerIp": "30 (360 per hour; excludes anonymous users)",
+        "web3Per5MinPerIp": "30 (greyed out)",
+        "minimumIntervalPerUserSeconds": "60 (only applies when custom SMTP is configured)"
+      },
+      "observations": "Supabase Auth Rate Limits page (owner screenshots, nothing modified): {\"emailsPerHour\":30,\"smsPerHour\":\"30 (field greyed out, not editable)\",\"tokenRefreshesPer5MinPerIp\":\"150 (1800 per hour)\",\"tokenVerificationsPer5MinPerIp\":\"30 (360 per hour; OTP and magic-link verifications)\",\"anonymousSignInsPerHourPerIp\":\"30 (greyed out)\",\"signUpsAndSignInsPer5MinPerIp\":\"30 (360 per hour; excludes anonymous users)\",\"web3Per5MinPerIp\":\"30 (greyed out)\",\"minimumIntervalPerUserSeconds\":\"60 (only applies when custom SMTP is configured)\"}. CONFIGURATION evidence only. Limitations: the screenshots do not name the Supabase project (test or production), runtime enforcement is not demonstrated by them (the provider throttle was observed separately in the test project by TC-54-ALL-SUP-01), and they say nothing about e-mail enumeration (TC-54-ALL-SUP-02 stays BLOCKED)."
+    }
+  ]
+}

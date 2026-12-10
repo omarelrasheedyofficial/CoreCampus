@@ -1,0 +1,10 @@
+{
+  "actual": "Backend started from an empty working directory with a clean env (no portal .env); its audit write landed in the TEST database.",
+  "observations": {
+    "cwdHasNoDotEnv": true,
+    "loginFailedStatus": 204,
+    "auditRowsBefore": 16,
+    "auditRowsAfter": 17
+  },
+  "checks": []
+}

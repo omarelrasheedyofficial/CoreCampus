@@ -1,0 +1,19 @@
+{
+  "http_status": 200,
+  "request": {
+    "action": "submit sign-in form",
+    "email": "k.mostafa@campuscore.test",
+    "password": "[REDACTED], synthetic)"
+  },
+  "response": {
+    "authTokenEndpointStatus": 200,
+    "sessionStored": true,
+    "storedEmail": "k.mostafa@campuscore.test",
+    "pageTextAfterLogin": "CampusCore Lecturer Portal Dashboard My Courses My Profile KM Dr. Karim Mostafa k.mostafa@campuscore.test Log out Welcome, Dr. Karim Mostafa Associate Professor · Computer Science Fall 2026 Current semester 3 Lecture sec"
+  },
+  "checks": [
+    "Auth returned 200",
+    "portal stored a Supabase session for the synthetic user"
+  ],
+  "observations": "Credentials are accepted by the real login form. What the app shows afterwards depends on /api/auth/me, which is 503 until check_session_activity exists (see pageTextAfterLogin)."
+}

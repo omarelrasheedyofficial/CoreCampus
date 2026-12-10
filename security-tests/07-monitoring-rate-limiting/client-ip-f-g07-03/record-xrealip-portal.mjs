@@ -1,0 +1,22 @@
+// Per-portal production retest of F-G07-03 (CLIENT_IP_SOURCE=x-real-ip). Usage: node record-xrealip-portal.mjs <ADM|STU|LEC|LAB>. Reads the evidence block below. NEW records only.
+import fs from 'node:fs'; import path from 'node:path';
+import { WORKSPACE } from '../../shared/config/paths.mjs';
+import { buildScenarios } from '../../shared/config/group07-scenarios.mjs';
+import { buildRecords, summarize, rollupCategories } from '../../shared/reporting/normalize.mjs';
+const E = {
+  ADM: { name: 'Admin', pre: 'admin', dep: '9d6520d5', outcome: 'PASS', keys: [['197.134.192.x', 'PC / Wi-Fi', 1, 847], ['196.154.52.x', 'mobile', 2, 682], ['100.64.0.1', 'healthcheck fallback', 3, 27]], note: 'Mobile value 2: owner resent the mobile request because the first scan showed no mobile key (owner statement, not confirmed by logs); a test-procedure effect.' },
+  STU: { name: 'Student', pre: 'student', dep: '821e7ace', outcome: 'PASS', keys: [['197.134.192.x', 'PC / Wi-Fi', 1, 772], ['196.154.52.x', 'mobile', 1, 853], ['100.64.0.1', 'healthcheck fallback', 2, 584]], note: 'An earlier scan (PC key 1 TTL 875, healthcheck key 2 TTL 688) preceded the mobile request; the mobile key appeared in the later scan.' },
+  LEC: { name: 'Lecturer', pre: 'lecturer', dep: '385474aa', outcome: 'PASS', keys: [['197.134.192.x', 'PC / Wi-Fi', 1, 870], ['196.154.52.x', 'mobile', 1, 836], ['100.64.0.1', 'healthcheck fallback', 1, 772]], note: 'An earlier scan (mobile key 1 TTL 892, healthcheck key 1 TTL 828) preceded the PC request; each key holds exactly 1.' },
+  LAB: { name: 'Lab Teacher', pre: 'lab-teacher', dep: 'a341ea1b', outcome: 'PASS', keys: [['197.134.192.x', 'PC / Wi-Fi', 1, 843], ['196.154.52.x', 'mobile', 1, 882], ['100.64.0.1', 'healthcheck fallback', 1, 786]], note: 'An earlier scan (healthcheck key 1 TTL 837, PC key 1 TTL 894) preceded the mobile request.' },
+}[process.argv[2]];
+const code = process.argv[2]; const id = `TC-53-PROD-${code}-08`; const all = buildScenarios();
+const obs = `${E.name} deployment ${E.dep}, startup log "[client-ip] source: X-Real-IP (CLIENT_IP_SOURCE=x-real-ip)", Redis connected, PostgreSQL connected, healthcheck succeeded, no TCP Proxy in the Networking panel (owner screenshots, masked here to /24). Keys (owner Redis output): ${JSON.stringify(E.keys.map(([k, n, v, t]) => ({ key: `cc:rl:${E.pre}:api:${k}`, network: n, value: v, ttl: t })))}. Criteria: key ends in the caller address MET; two networks, two keys MET; no key ends in an edge address (79.127.178.x) MET; client TTLs <= 900 MET. The 100.64.0.1 key is the deployment healthcheck fallback (no X-Real-IP), not a client key. ${E.note} Limitations: full commit SHA not displayed; private-network trust assumption accepted; the Redis reading is owner-supplied.`;
+const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'); const runId = `RUN-${stamp}-G07`; const startedAt = new Date().toISOString();
+const evRoot = path.join(WORKSPACE, '07-monitoring-rate-limiting/evidence'); const rawDir = path.join(evRoot, 'execution-logs', runId); fs.mkdirSync(path.join(rawDir, 'scenarios'), { recursive: true });
+fs.writeFileSync(path.join(rawDir, 'scenarios', `${id}.json`), JSON.stringify({ request: { environment: `production ${E.name}` }, response: { keys: E.keys }, observations: obs }, null, 2));
+const items = [{ runner: 'owner-evidence', title: `${id} ${all[id].title}`, outcome: E.outcome, message: obs, file: 'record-xrealip-portal.mjs' }];
+const records = buildRecords({ runId, groupName: '07-monitoring-rate-limiting', categoryId: 'TC-53', registry: { [id]: all[id] }, items, runnerNotes: [], evidenceDir: path.relative(WORKSPACE, rawDir).split(path.sep).join('/'), rawDir, timestamp: startedAt });
+for (const r of records) { r.environment = `production ${E.name}, deployment ${E.dep} (candidate 959f573, CLIENT_IP_SOURCE=x-real-ip); owner-supplied`; r.test_conditions = 'retest of F-G07-03; read-only; no request sent by the assistant'; }
+fs.mkdirSync(path.join(evRoot, 'normalized'), { recursive: true });
+fs.writeFileSync(path.join(evRoot, 'normalized', `${runId}.json`), JSON.stringify({ run_id: runId, group: '07', group_name: '07-monitoring-rate-limiting', started: startedAt, finished: new Date().toISOString(), runner_notes: [`${E.name} X-Real-IP production retest recorded.`], summary: summarize(records), categories: rollupCategories(records), cleanup: null, egress: null, records }, null, 2));
+console.log(runId, id, records[0].outcome);

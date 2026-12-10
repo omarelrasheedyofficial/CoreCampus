@@ -1,0 +1,28 @@
+{
+  "http_status": "none:400 wrong:400 right:200",
+  "request": {
+    "method": "PUT",
+    "path": "/auth/v1/user",
+    "body": "{password, current_password?}",
+    "account": "student1@campuscore.test"
+  },
+  "response": {
+    "withoutCurrent": {
+      "status": 400,
+      "code": "current_password_required"
+    },
+    "wrongCurrent": {
+      "status": 400,
+      "code": "current_password_invalid"
+    },
+    "passwordUnchangedAfterRejections": true,
+    "correctCurrent": 200,
+    "newPasswordSignsIn": true
+  },
+  "checks": [
+    "no current_password rejected (400 current_password_required)",
+    "wrong current_password rejected (400 current_password_invalid)",
+    "password unchanged after rejections",
+    "correct current_password accepted"
+  ]
+}

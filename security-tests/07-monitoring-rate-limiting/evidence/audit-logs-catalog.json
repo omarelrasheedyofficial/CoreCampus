@@ -1,0 +1,17 @@
+{
+  "collected": "2026-12-05T20:37:31.596Z",
+  "relation": {
+    "rls": true,
+    "forced": false,
+    "policies": 0,
+    "anon_any": false,
+    "auth_select": false,
+    "auth_insert": false,
+    "auth_update": false,
+    "auth_delete": false,
+    "auth_truncate": false
+  },
+  "dependentViewsOrFunctions": [],
+  "publicFunctionsMentioningAuditLogs": [],
+  "rowsAtBaseline": 235
+}

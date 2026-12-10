@@ -1,0 +1,19 @@
+{
+  "http_status": "n/a (browser flow)",
+  "request": {
+    "action": "sign in with temporary password on a flagged account, complete the mandatory change form"
+  },
+  "response": {
+    "changeFormShownAfterLogin": true,
+    "formGoneAfterChange": true,
+    "newPasswordSignsIn": true,
+    "mustChangePasswordClaimAfter": false,
+    "urlAfter": "/"
+  },
+  "checks": [
+    "flagged login lands on the mandatory change form (3 fields)",
+    "change with temporary password succeeds",
+    "portal opens, flag cleared"
+  ],
+  "environment_note": "Supabase Auth: Require current password when updating = ON (test project)."
+}

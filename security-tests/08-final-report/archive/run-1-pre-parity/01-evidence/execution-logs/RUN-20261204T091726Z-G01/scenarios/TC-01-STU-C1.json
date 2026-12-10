@@ -1,0 +1,18 @@
+{
+  "http_status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/api/health",
+    "authorization": "[REDACTED]"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "CampusCore Student Portal API is running."
+    }
+  },
+  "checks": [
+    "public health route returns 200 (backend alive, DB reachable)"
+  ]
+}

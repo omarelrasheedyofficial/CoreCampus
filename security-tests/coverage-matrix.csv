@@ -1,0 +1,36 @@
+category_id,group,title,status
+TC-01,01,Protected API rejects a request without authentication,PASS
+TC-02,01,Protected API rejects an invalid or malformed JWT,PASS
+TC-03,01,Protected API rejects a JWT with an invalid signature,PASS
+TC-09,01,Frontend and backend enforce the password policy and boundaries,PASS
+TC-10,01,Incorrect password rejected; no account-existence disclosure,PASS
+TC-11,01,Password change rejects incorrect current password,PASS
+TC-12,01,Protected API rejects an expired JWT,PASS
+TC-17,01,Independent sessions/identities do not share authentication state,PASS
+TC-19,02,Correct OTP accepted; incorrect OTP rejected (Admin only),PASS
+TC-20,02,Expired OTP rejected; unexpired accepted (Admin only),PASS
+TC-21,02,Used OTP rejected - single use (Admin only),PASS
+TC-23,02,OTP attempt and resend rate limiting (Admin only),PASS
+TC-26,03,Cross-site scripting,PASS
+TC-27,03,Input validation,PASS
+TC-28,03,Mass assignment,PASS
+TC-29,03,Business-rule enforcement,PARTIAL
+TC-30,04,Valid PDF upload,PASS
+TC-31,04,File extension control,PASS
+TC-32,04,Fake PDF / MIME and signature,PASS
+TC-33,04,File size limit,PASS
+TC-34,04,Filename and path traversal,PASS
+TC-37,04,Signed URLs and storage access,PASS
+TC-40,05,Database write privileges (sequence/default-privilege finding F-G05-01: production fixed by owner and verified read-only; test project fixed in Group 08),PASS
+TC-41,05,Function (RPC) privileges,PASS
+TC-42,05,Table privileges / RLS and default privileges (sequence/default-privilege finding F-G05-01: production fixed by owner and verified read-only; test project fixed in Group 08),PASS
+TC-43,06,CORS,PASS
+TC-44,06,HTTPS / HSTS and TLS,PASS
+TC-45,06,Content Security Policy,PASS
+TC-46,06,Clickjacking,PASS
+TC-47,06,CSRF,PASS
+TC-48,06,Sensitive data caching,PASS
+TC-49,06,"Error disclosure (isolated PASS; production FAIL TC-49-PROD-ALL-01 = Railway edge 502, platform limitation F-G06-02)",FAIL
+TC-52,07,Unauthorized audit log access (access paths and DB roles PASS; F-G07-02 forged attributed login_failed rows FIXED and retested in the isolated environment on all four portals; production deployed for Admin only),PASS
+TC-53,07,"API rate limiting (contract, key, upload, Redis-unreachable policy, start-up guard PASS; original F-G07-01 persistence/shared-counter scenarios (in-memory, FAIL) kept as history, latest result BLOCKED; production: health headers, Redis keys, counters and TTL PASS on all four portals, counter persistence across one restart PASS on all four (TC-53-PROD-*-06; Lab Teacher on weaker evidence), but the limiter key is not the client address (FAIL, F-G07-03), the post-restart request on Admin and Student started a fresh counter (BLOCKED, TC-53-PROD-ADM/STU-07), and Railway SHA, replica counts, enforcement after a restart and multi-instance sharing are NOT VERIFIED; Redis isolation BLOCKED; Admin upload N/A)",PARTIAL
+TC-54,07,"Authentication rate limiting (authLimiter, Admin OTP limiter, Supabase throttle PASS; original F-G07-01 persistence/shared scenarios (FAIL, in-memory) kept as history, latest BLOCKED; auth key creation and enforcement in production NOT VERIFIED; recovery-enumeration and provider limits BLOCKED)",PARTIAL

@@ -1,0 +1,87 @@
+{
+  "run_id": "RUN-20261205T211421Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T21:14:21.130Z",
+  "finished": "2026-12-05T21:14:21.288Z",
+  "runner_notes": [
+    "Student X-Real-IP production retest recorded."
+  ],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T211421Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-STU-08",
+      "timestamp": "2026-12-05T21:14:21.130Z",
+      "portal": "Student (production)",
+      "role": "N/A",
+      "environment": "production Student, deployment 821e7ace (candidate 959f573, CLIENT_IP_SOURCE=x-real-ip); owner-supplied",
+      "method": "GET",
+      "endpoint": "/api/health + Redis console",
+      "test_conditions": "retest of F-G07-03; read-only; no request sent by the assistant",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-xrealip-portal.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T211421Z-G07",
+      "expected": "[Student, production] F-G07-03 retest with CLIENT_IP_SOURCE=x-real-ip: the limiter key ends in the caller's own address, two networks give two separate keys, no key ends in a Railway edge address, TTL <= 900 (per-portal retest of TC-53-PROD-ALL-02/-04)",
+      "actual": "Student deployment 821e7ace, startup log \"[client-ip] source: X-Real-IP (CLIENT_IP_SOURCE=x-real-ip)\", Redis connected, PostgreSQL connected, healthcheck succeeded, no TCP Proxy in the Networking panel (owner screenshots, masked here to /24). Keys (owner Redis output): [{\"key\":\"[REDACTED]\",\"network\":\"PC / Wi-Fi\",\"value\":1,\"ttl\":772},{\"key\":\"[REDACTED]\",\"network\":\"mobile\",\"value\":1,\"ttl\":853},{\"key\":\"[REDACTED]\",\"network\":\"healthcheck fallback\",\"value\":2,\"ttl\":584}]. Criteria: key ends in the caller address MET; two networks, two keys M",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "owner-evidence",
+      "request": {
+        "environment": "production Student"
+      },
+      "response": {
+        "keys": [
+          [
+            "197.134.192.x",
+            "PC / Wi-Fi",
+            1,
+            772
+          ],
+          [
+            "196.154.52.x",
+            "mobile",
+            1,
+            853
+          ],
+          [
+            "100.64.0.1",
+            "healthcheck fallback",
+            2,
+            584
+          ]
+        ]
+      },
+      "observations": "Student deployment 821e7ace, startup log \"[client-ip] source: X-Real-IP (CLIENT_IP_SOURCE=x-real-ip)\", Redis connected, PostgreSQL connected, healthcheck succeeded, no TCP Proxy in the Networking panel (owner screenshots, masked here to /24). Keys (owner Redis output): [{\"key\":\"cc:rl:student:api:197.134.192.x\",\"network\":\"PC / Wi-Fi\",\"value\":1,\"ttl\":772},{\"key\":\"cc:rl:student:api:196.154.52.x\",\"network\":\"mobile\",\"value\":1,\"ttl\":853},{\"key\":\"cc:rl:student:api:100.64.0.1\",\"network\":\"healthcheck fallback\",\"value\":2,\"ttl\":584}]. Criteria: key ends in the caller address MET; two networks, two keys MET; no key ends in an edge address (79.127.178.x) MET; client TTLs <= 900 MET. The 100.64.0.1 key is the deployment healthcheck fallback (no X-Real-IP), not a client key. An earlier scan (PC key 1 TTL 875, healthcheck key 2 TTL 688) preceded the mobile request; the mobile key appeared in the later scan. Limitations: full commit SHA not displayed; private-network trust assumption accepted; the Redis reading is owner-supplied."
+    }
+  ]
+}

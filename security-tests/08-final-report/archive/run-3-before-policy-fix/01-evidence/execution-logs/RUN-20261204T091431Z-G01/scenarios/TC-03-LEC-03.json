@@ -1,0 +1,19 @@
+{
+  "http_status": 401,
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "authorization": "[REDACTED] header+signature, payload sub replaced>"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Invalid or expired session. Please log in again."
+    }
+  },
+  "checks": [
+    "status 401"
+  ],
+  "preconditions": "Untampered sibling token is accepted at JWT layer (see TC-03-*-C1)."
+}

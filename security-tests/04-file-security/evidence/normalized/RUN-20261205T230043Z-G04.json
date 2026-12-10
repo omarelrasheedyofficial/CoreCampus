@@ -1,0 +1,337 @@
+{
+  "run_id": "RUN-20261205T230043Z-G04",
+  "group": "04",
+  "group_name": "04-file-security",
+  "started": "2026-12-05T23:00:43.312Z",
+  "finished": "2026-12-05T23:01:28.838Z",
+  "runner_notes": [
+    "Targeted retest (--only TC-30-LAB-UI-01); other scenarios were not executed in this run and keep their earlier results and run IDs."
+  ],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-30": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": {
+    "g04SemestersRemoved": 0,
+    "probeObjectsRemoved": 0,
+    "auditRowsDeleted": 0,
+    "auditRowsByType": [],
+    "leftoversAfterCleanup": {
+      "sem": 0,
+      "crs": 0,
+      "asg": 0,
+      "mat": 0
+    },
+    "strayProbeObjects": 0,
+    "seededFixturesAfterCleanup": {
+      "seededusers": 11,
+      "seededcourses": 5,
+      "enrollments": 14,
+      "staffwithphone": 0,
+      "studentswithphone": 0
+    },
+    "lecturerSignIn": {
+      "LECTURER": 200
+    }
+  },
+  "egress": {
+    "allowedHosts": [
+      "shared-supabase-pooler-host (test project DB user)",
+      "test-project-api-host"
+    ],
+    "blockedAttempts": 0
+  },
+  "records": [
+    {
+      "run_id": "RUN-20261205T230043Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-01",
+      "timestamp": "2026-12-05T23:00:43.312Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project (isolated)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261205T230043Z-G04",
+      "expected": "Preflight: identity of database, Auth, storage (bucket config read from the storage API), backend and browser targets is the isolated test project; production .env files are never loaded",
+      "actual": "Isolation verified: the Auth/API URL, the database and the Storage API resolve to one allowlisted test project; the Storage API was probed independently of the database (a synthetic object written through the storage API appears in the database storage schema of the same project and was removed); portal .env files all resolve to production and are never loaded; generated frontend env points at the test project.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "guardApi": "ALLOWLISTED",
+        "guardDb": "ALLOWLISTED",
+        "storageApiBuckets": 2,
+        "dbStorageBuckets": 2,
+        "storageAndDbAgree": true,
+        "probeObjectVisibleInDbStorageSchema": true
+      }
+    },
+    {
+      "run_id": "RUN-20261205T230043Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-02",
+      "timestamp": "2026-12-05T23:00:43.312Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project (isolated)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261205T230043Z-G04",
+      "expected": "Preflight: upload routes, middleware, limits and storage helpers derived from source; actual role/endpoint matrix recorded; Admin has no upload workflow",
+      "actual": "Upload surface derived from source: Lecturer POST /lecture-sections/:id/materials, Lab Teacher POST /lab-sections/:id/materials, Student PUT /assignments/:id/submission; the Admin backend has no upload route and no multer. Rules, limits and file hashes recorded (04-file-security/evidence/config-under-test.json).",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "found": {
+          "ADM": [],
+          "LEC": [
+            "POST /lecture-sections/:sectionId/materials"
+          ],
+          "LAB": [
+            "POST /lab-sections/:sectionId/materials"
+          ],
+          "STU": [
+            "PUT /assignments/:assignmentId/submission"
+          ]
+        },
+        "derived": {
+          "validation": "extension .pdf (case-insensitive, on the cleaned basename) AND declared MIME exactly application/pdf AND first 5 bytes %PDF- (signature only; no PDF structure parsing); empty file refused",
+          "applicationLimit": "maxUploadBytes: (Number(process.env.MAX_UPLOAD_MB) || 10) * 1024 * 1024,",
+          "multerLimits": "limits: { fileSize: env.maxUploadBytes, files: 1, fields: 5, fieldSize: 10 * 1024 },",
+          "uploadLimiter": "uploadLimiter = limiter('upload', 40, 'Too many uploads. Please wait a few minutes and try again.', { closed: true });",
+          "limiterWindowMs": "WINDOW_MS = 15 * 60 * 1000;",
+          "storageKeys": "materials: lecture-sections|lab-sections/<sectionId>/<uuid>.pdf; submissions: assignment-<id>/student-<id>/<uuid>.pdf (server-generated; the client filename is stored only as original_filename after cleanFilename)",
+          "upsert": "upload(..., { upsert: false })",
+          "downloadDelivery": "backend streams bytes after the application authorization check; Content-Disposition attachment, nosniff, no-store; no signed URLs"
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T230043Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-03",
+      "timestamp": "2026-12-05T23:00:43.312Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project (isolated)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261205T230043Z-G04",
+      "expected": "Preflight: both buckets private, PDF-only, 10485760-byte limit (storage API), compared with the application limit; S4 differences and cleanup prerequisites recorded",
+      "actual": "Both buckets are private, PDF-only and limited to 10485760 bytes (read from the Storage API); the application limit (multer from MAX_UPLOAD_MB, default 10 MiB) equals it. S4 (unresolved, not synced): test-only unique storage keys (2), submissions_grading_consistency (true), ON DELETE RESTRICT on 7 constraints of submissions/course_materials/enrollments; Group 04 uses unique UUID keys, asserts protection at the API level and deletes children before parents. No G04 leftovers.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "buckets": [
+          {
+            "id": "course-materials",
+            "public": false,
+            "limit": 10485760,
+            "mime": [
+              "application/pdf"
+            ]
+          },
+          {
+            "id": "student-submissions",
+            "public": false,
+            "limit": 10485760,
+            "mime": [
+              "application/pdf"
+            ]
+          }
+        ],
+        "s4": {
+          "storageKeyUnique": [
+            "course_materials.course_materials_storage_key_key",
+            "submissions.submissions_storage_key_key"
+          ],
+          "gradingConsistency": true,
+          "fkRestrict": [
+            "course_materials.course_materials_course_id_fkey",
+            "course_materials.course_materials_uploaded_by_fkey",
+            "enrollments.enrollments_course_id_fkey",
+            "enrollments.enrollments_student_id_fkey",
+            "submissions.submissions_assignment_id_fkey",
+            "submissions.submissions_graded_by_staff_id_fkey",
+            "submissions.submissions_student_id_fkey"
+          ]
+        },
+        "left": {
+          "s": 0,
+          "c": 0
+        },
+        "probes": 0
+      }
+    },
+    {
+      "run_id": "RUN-20261205T230043Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-04",
+      "timestamp": "2026-12-05T23:00:43.312Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project (isolated)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261205T230043Z-G04",
+      "expected": "Preflight: synthetic accounts sign in, fixtures (G04- semester, courses, sections, enrollments) can be created, and the storage round trip (put, info, delete under g04-probe/) works",
+      "actual": "Synthetic lecturer, lab teacher and student accounts sign in; a G04 fixture (semester, courses, sections, enrollments) was created and removed child-first; a storage round trip (put, get identical bytes, remove) works under g04-probe/.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "signs": {
+          "LECTURER": 200,
+          "LAB_TEACHER": 200,
+          "STUDENT": 200
+        },
+        "rt": {
+          "put": 200,
+          "bytesEqual": true
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T230043Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-05",
+      "timestamp": "2026-12-05T23:00:43.312Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project (isolated)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261205T230043Z-G04",
+      "expected": "Preflight: approved Group 01-03 remediations are present in the code under test (password policy, OTP lockout, Group 03 validation fixes) and the schema sync state is recorded",
+      "actual": "Approved earlier remediations are present in the code/database under test: FIX-01 (password policy), FIX-04 (OTP lockout objects), FIX-06 (no internal detail in errors), the two Group 03 validation fixes, and the approved S1/S2 test-schema sync (course_code varchar(50), staff NOT NULL).",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "fixes": {
+          "FIX-01 password symbol rule": true,
+          "FIX-04 OTP lockout (code + DB objects)": true,
+          "FIX-06 no err.message detail (4 portals)": true,
+          "G03 F-G03-01 requiredDate fix": true,
+          "G03 F-G03-02 sectionName type check": true,
+          "G03 schema sync S1/S2 applied": true
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T230043Z-G04",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-06",
+      "timestamp": "2026-12-05T23:00:43.312Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project (isolated)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261205T230043Z-G04",
+      "expected": "Preflight: no G04 leftovers from an earlier run and the approved group gate is satisfied",
+      "actual": "Approved group gate satisfied (04 is in approved-groups.json) and no G04 leftovers exist; smoke checks are PF-01..PF-05.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "approved": true
+      }
+    },
+    {
+      "run_id": "RUN-20261205T230043Z-G04",
+      "category_id": "TC-30",
+      "scenario_id": "TC-30-LAB-UI-01",
+      "timestamp": "2026-12-05T23:00:43.312Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "local frontend + backend + test project (Playwright)",
+      "method": "POST",
+      "endpoint": "/api/lab-sections/:sectionId/materials",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "201",
+      "test_kind": "browser",
+      "evidence_type": "browser",
+      "source_location": "[04-file-security/tests/uploads-ui.pw.spec.mjs]",
+      "evidence_ref": "04-file-security/evidence/execution-logs/RUN-20261205T230043Z-G04",
+      "expected": "[Lab Teacher] Browser: the real upload form accepts a valid PDF and the new material appears in the list (database row and stored object verified)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "playwright",
+      "request": {
+        "file": "ui-valid.pdf",
+        "size": 2500,
+        "contentType": "application/pdf",
+        "via": "upload form (title + file + Upload)"
+      },
+      "response": {
+        "uiConfirmed": "new material title listed on the page",
+        "rowsBefore": 0,
+        "rowsAfter": 1,
+        "objectsAfter": 1,
+        "objectSize": 2500,
+        "keyPattern": "lab-sections/420/<uuid>.pdf"
+      },
+      "assertions": [
+        "the real form accepts a valid PDF and the backend answers success",
+        "the UI shows the result",
+        "one new row and one new object exist with the same size"
+      ]
+    }
+  ]
+}

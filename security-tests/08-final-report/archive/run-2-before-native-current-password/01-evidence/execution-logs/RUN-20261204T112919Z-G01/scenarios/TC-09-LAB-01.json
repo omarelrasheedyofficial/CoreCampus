@@ -1,0 +1,94 @@
+{
+  "request": {
+    "method": "N/A (function call)",
+    "target": "lab-teacher-portal/backend/src/utils/validation.js requiredPassword()"
+  },
+  "response": [
+    {
+      "case": "len 9 (just below minimum)",
+      "accepted": false,
+      "status": 400,
+      "message": "Password must be 10–72 characters long."
+    },
+    {
+      "case": "len 10 (minimum)",
+      "accepted": true
+    },
+    {
+      "case": "len 11",
+      "accepted": true
+    },
+    {
+      "case": "len 72 (maximum)",
+      "accepted": true
+    },
+    {
+      "case": "len 73 (just above maximum)",
+      "accepted": false,
+      "status": 400,
+      "message": "Password must be 10–72 characters long."
+    },
+    {
+      "case": "empty string",
+      "accepted": false,
+      "status": 400,
+      "message": "Password must be 10–72 characters long."
+    },
+    {
+      "case": "no upper-case",
+      "accepted": false,
+      "status": 400,
+      "message": "Password must include an upper-case letter, a lower-case letter and a digit."
+    },
+    {
+      "case": "no lower-case",
+      "accepted": false,
+      "status": 400,
+      "message": "Password must include an upper-case letter, a lower-case letter and a digit."
+    },
+    {
+      "case": "no digit",
+      "accepted": false,
+      "status": 400,
+      "message": "Password must include an upper-case letter, a lower-case letter and a digit."
+    },
+    {
+      "case": "symbols allowed, not required",
+      "accepted": true
+    },
+    {
+      "case": "whitespace-only",
+      "accepted": false,
+      "status": 400,
+      "message": "Password must include an upper-case letter, a lower-case letter and a digit."
+    },
+    {
+      "case": "non-string: undefined",
+      "accepted": false,
+      "status": 400,
+      "message": "Password must be 10–72 characters long."
+    },
+    {
+      "case": "non-string: null",
+      "accepted": false,
+      "status": 400,
+      "message": "Password must be 10–72 characters long."
+    },
+    {
+      "case": "non-string: number",
+      "accepted": false,
+      "status": 400,
+      "message": "Password must be 10–72 characters long."
+    },
+    {
+      "case": "non-string: array",
+      "accepted": false,
+      "status": 400,
+      "message": "Password must be 10–72 characters long."
+    }
+  ],
+  "checks": [
+    "15 boundary cases match the documented policy"
+  ],
+  "observations": "Unit/source-level check of the real validator imported in a child process; does not prove the HTTP route calls it (route needs an authenticated session: BLOCKED)."
+}

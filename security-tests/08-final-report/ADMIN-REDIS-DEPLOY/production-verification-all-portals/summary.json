@@ -1,0 +1,294 @@
+{
+  "at": "2026-12-05T12:52:56.109Z",
+  "totalRequests": 12,
+  "portals": [
+    {
+      "portal": "admin",
+      "url": "https://campuscore-admin-production.up.railway.app/api/health",
+      "requests": [
+        {
+          "n": 1,
+          "at": "2026-12-05T12:52:29.271Z",
+          "status": 200,
+          "headers": {
+            "ratelimit": "limit=600, remaining=599, reset=900",
+            "ratelimit-policy": "600;w=900",
+            "cache-control": "no-store",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Sat, 05 Dec 2026 12:52:29 GMT",
+            "server": "railway-hikari",
+            "x-railway-edge": "cdg1",
+            "x-railway-request-id": "fpNbTu_jQAmBqh9YO8poTA",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "limit": 600,
+          "remaining": 599,
+          "reset": 900,
+          "policy": "600;w=900",
+          "bodyBytes": 76,
+          "bodyHead": "{\"success\":true,\"message\":\"CampusCore Administrator Portal API is running.\"}"
+        },
+        {
+          "n": 2,
+          "at": "2026-12-05T12:52:31.544Z",
+          "status": 200,
+          "headers": {
+            "ratelimit": "limit=600, remaining=598, reset=899",
+            "ratelimit-policy": "600;w=900",
+            "cache-control": "no-store",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Sat, 05 Dec 2026 12:52:31 GMT",
+            "server": "railway-hikari",
+            "x-railway-edge": "cdg1",
+            "x-railway-request-id": "hx3EF_EySDKSXIOY8u2xcg",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "limit": 600,
+          "remaining": 598,
+          "reset": 899,
+          "policy": "600;w=900",
+          "bodyBytes": 76,
+          "bodyHead": "{\"success\":true,\"message\":\"CampusCore Administrator Portal API is running.\"}"
+        },
+        {
+          "n": 3,
+          "at": "2026-12-05T12:52:33.292Z",
+          "status": 200,
+          "headers": {
+            "ratelimit": "limit=600, remaining=597, reset=897",
+            "ratelimit-policy": "600;w=900",
+            "cache-control": "no-store",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Sat, 05 Dec 2026 12:52:33 GMT",
+            "server": "railway-hikari",
+            "x-railway-edge": "cdg1",
+            "x-railway-request-id": "Ama2G1RHS3iNoe1QozsQ6Q",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "limit": 600,
+          "remaining": 597,
+          "reset": 897,
+          "policy": "600;w=900",
+          "bodyBytes": 76,
+          "bodyHead": "{\"success\":true,\"message\":\"CampusCore Administrator Portal API is running.\"}"
+        }
+      ]
+    },
+    {
+      "portal": "student",
+      "url": "https://campuscore-student-production.up.railway.app/api/health",
+      "requests": [
+        {
+          "n": 1,
+          "at": "2026-12-05T12:52:36.044Z",
+          "status": 200,
+          "headers": {
+            "ratelimit": "limit=600, remaining=599, reset=900",
+            "ratelimit-policy": "600;w=900",
+            "cache-control": "no-store",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Sat, 05 Dec 2026 12:52:36 GMT",
+            "server": "railway-hikari",
+            "x-railway-edge": "cdg1",
+            "x-railway-request-id": "fJp3wG4eQUq6CgLDAax-fw",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "limit": 600,
+          "remaining": 599,
+          "reset": 900,
+          "policy": "600;w=900",
+          "bodyBytes": 70,
+          "bodyHead": "{\"success\":true,\"message\":\"CampusCore Student Portal API is running.\"}"
+        },
+        {
+          "n": 2,
+          "at": "2026-12-05T12:52:38.059Z",
+          "status": 200,
+          "headers": {
+            "ratelimit": "limit=600, remaining=598, reset=899",
+            "ratelimit-policy": "600;w=900",
+            "cache-control": "no-store",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Sat, 05 Dec 2026 12:52:37 GMT",
+            "server": "railway-hikari",
+            "x-railway-edge": "cdg1",
+            "x-railway-request-id": "zHbhMbByQ5KCZy5SH4GxDA",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "limit": 600,
+          "remaining": 598,
+          "reset": 899,
+          "policy": "600;w=900",
+          "bodyBytes": 70,
+          "bodyHead": "{\"success\":true,\"message\":\"CampusCore Student Portal API is running.\"}"
+        },
+        {
+          "n": 3,
+          "at": "2026-12-05T12:52:39.842Z",
+          "status": 200,
+          "headers": {
+            "ratelimit": "limit=600, remaining=597, reset=897",
+            "ratelimit-policy": "600;w=900",
+            "cache-control": "no-store",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Sat, 05 Dec 2026 12:52:39 GMT",
+            "server": "railway-hikari",
+            "x-railway-edge": "cdg1",
+            "x-railway-request-id": "Y-qKGfzPTd-ivTfmozsQ6Q",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "limit": 600,
+          "remaining": 597,
+          "reset": 897,
+          "policy": "600;w=900",
+          "bodyBytes": 70,
+          "bodyHead": "{\"success\":true,\"message\":\"CampusCore Student Portal API is running.\"}"
+        }
+      ]
+    },
+    {
+      "portal": "lecturer",
+      "url": "https://campuscore-lecturer-production.up.railway.app/api/health",
+      "requests": [
+        {
+          "n": 1,
+          "at": "2026-12-05T12:52:42.625Z",
+          "status": 200,
+          "headers": {
+            "ratelimit": "limit=600, remaining=599, reset=900",
+            "ratelimit-policy": "600;w=900",
+            "cache-control": "no-store",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Sat, 05 Dec 2026 12:52:42 GMT",
+            "server": "railway-hikari",
+            "x-railway-edge": "cdg1",
+            "x-railway-request-id": "zOEUZKdETsWBeHylo3UVLg",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "limit": 600,
+          "remaining": 599,
+          "reset": 900,
+          "policy": "600;w=900",
+          "bodyBytes": 71,
+          "bodyHead": "{\"success\":true,\"message\":\"CampusCore Lecturer Portal API is running.\"}"
+        },
+        {
+          "n": 2,
+          "at": "2026-12-05T12:52:44.625Z",
+          "status": 200,
+          "headers": {
+            "ratelimit": "limit=600, remaining=598, reset=899",
+            "ratelimit-policy": "600;w=900",
+            "cache-control": "no-store",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Sat, 05 Dec 2026 12:52:44 GMT",
+            "server": "railway-hikari",
+            "x-railway-edge": "cdg1",
+            "x-railway-request-id": "0V7-wFPFQ0iaONX_Cx5-qw",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "limit": 600,
+          "remaining": 598,
+          "reset": 899,
+          "policy": "600;w=900",
+          "bodyBytes": 71,
+          "bodyHead": "{\"success\":true,\"message\":\"CampusCore Lecturer Portal API is running.\"}"
+        },
+        {
+          "n": 3,
+          "at": "2026-12-05T12:52:46.394Z",
+          "status": 200,
+          "headers": {
+            "ratelimit": "limit=600, remaining=597, reset=897",
+            "ratelimit-policy": "600;w=900",
+            "cache-control": "no-store",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Sat, 05 Dec 2026 12:52:46 GMT",
+            "server": "railway-hikari",
+            "x-railway-edge": "cdg1",
+            "x-railway-request-id": "EoJD-VFIRFiXqG3YO8poTA",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "limit": 600,
+          "remaining": 597,
+          "reset": 897,
+          "policy": "600;w=900",
+          "bodyBytes": 71,
+          "bodyHead": "{\"success\":true,\"message\":\"CampusCore Lecturer Portal API is running.\"}"
+        }
+      ]
+    },
+    {
+      "portal": "lab-teacher",
+      "url": "https://campuscore-lab-teacher-production.up.railway.app/api/health",
+      "requests": [
+        {
+          "n": 1,
+          "at": "2026-12-05T12:52:49.207Z",
+          "status": 200,
+          "headers": {
+            "ratelimit": "limit=600, remaining=599, reset=900",
+            "ratelimit-policy": "600;w=900",
+            "cache-control": "no-store",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Sat, 05 Dec 2026 12:52:49 GMT",
+            "server": "railway-hikari",
+            "x-railway-edge": "cdg1",
+            "x-railway-request-id": "5aAVscaVRO6qADdwaP71AA",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "limit": 600,
+          "remaining": 599,
+          "reset": 900,
+          "policy": "600;w=900",
+          "bodyBytes": 74,
+          "bodyHead": "{\"success\":true,\"message\":\"CampusCore Lab Teacher Portal API is running.\"}"
+        },
+        {
+          "n": 2,
+          "at": "2026-12-05T12:52:51.243Z",
+          "status": 200,
+          "headers": {
+            "ratelimit": "limit=600, remaining=598, reset=899",
+            "ratelimit-policy": "600;w=900",
+            "cache-control": "no-store",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Sat, 05 Dec 2026 12:52:51 GMT",
+            "server": "railway-hikari",
+            "x-railway-edge": "cdg1",
+            "x-railway-request-id": "1351iSJjRyCLXjcIaP71AA",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "limit": 600,
+          "remaining": 598,
+          "reset": 899,
+          "policy": "600;w=900",
+          "bodyBytes": 74,
+          "bodyHead": "{\"success\":true,\"message\":\"CampusCore Lab Teacher Portal API is running.\"}"
+        },
+        {
+          "n": 3,
+          "at": "2026-12-05T12:52:53.108Z",
+          "status": 200,
+          "headers": {
+            "ratelimit": "limit=600, remaining=597, reset=897",
+            "ratelimit-policy": "600;w=900",
+            "cache-control": "no-store",
+            "content-type": "application/json; charset=utf-8",
+            "date": "Sat, 05 Dec 2026 12:52:53 GMT",
+            "server": "railway-hikari",
+            "x-railway-edge": "cdg1",
+            "x-railway-request-id": "_zFIXVTMSsOQ4oMEO8poTA",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "limit": 600,
+          "remaining": 597,
+          "reset": 897,
+          "policy": "600;w=900",
+          "bodyBytes": 74,
+          "bodyHead": "{\"success\":true,\"message\":\"CampusCore Lab Teacher Portal API is running.\"}"
+        }
+      ]
+    }
+  ]
+}

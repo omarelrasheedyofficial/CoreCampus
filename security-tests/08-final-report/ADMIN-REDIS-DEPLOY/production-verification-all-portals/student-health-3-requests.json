@@ -1,0 +1,68 @@
+[
+  {
+    "n": 1,
+    "at": "2026-12-05T12:52:36.044Z",
+    "status": 200,
+    "headers": {
+      "ratelimit": "limit=600, remaining=599, reset=900",
+      "ratelimit-policy": "600;w=900",
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sat, 05 Dec 2026 12:52:36 GMT",
+      "server": "railway-hikari",
+      "x-railway-edge": "cdg1",
+      "x-railway-request-id": "fJp3wG4eQUq6CgLDAax-fw",
+      "strict-transport-security": "max-age=31536000; includeSubDomains"
+    },
+    "limit": 600,
+    "remaining": 599,
+    "reset": 900,
+    "policy": "600;w=900",
+    "bodyBytes": 70,
+    "bodyHead": "{\"success\":true,\"message\":\"CampusCore Student Portal API is running.\"}"
+  },
+  {
+    "n": 2,
+    "at": "2026-12-05T12:52:38.059Z",
+    "status": 200,
+    "headers": {
+      "ratelimit": "limit=600, remaining=598, reset=899",
+      "ratelimit-policy": "600;w=900",
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sat, 05 Dec 2026 12:52:37 GMT",
+      "server": "railway-hikari",
+      "x-railway-edge": "cdg1",
+      "x-railway-request-id": "zHbhMbByQ5KCZy5SH4GxDA",
+      "strict-transport-security": "max-age=31536000; includeSubDomains"
+    },
+    "limit": 600,
+    "remaining": 598,
+    "reset": 899,
+    "policy": "600;w=900",
+    "bodyBytes": 70,
+    "bodyHead": "{\"success\":true,\"message\":\"CampusCore Student Portal API is running.\"}"
+  },
+  {
+    "n": 3,
+    "at": "2026-12-05T12:52:39.842Z",
+    "status": 200,
+    "headers": {
+      "ratelimit": "limit=600, remaining=597, reset=897",
+      "ratelimit-policy": "600;w=900",
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sat, 05 Dec 2026 12:52:39 GMT",
+      "server": "railway-hikari",
+      "x-railway-edge": "cdg1",
+      "x-railway-request-id": "Y-qKGfzPTd-ivTfmozsQ6Q",
+      "strict-transport-security": "max-age=31536000; includeSubDomains"
+    },
+    "limit": 600,
+    "remaining": 597,
+    "reset": 897,
+    "policy": "600;w=900",
+    "bodyBytes": 70,
+    "bodyHead": "{\"success\":true,\"message\":\"CampusCore Student Portal API is running.\"}"
+  }
+]

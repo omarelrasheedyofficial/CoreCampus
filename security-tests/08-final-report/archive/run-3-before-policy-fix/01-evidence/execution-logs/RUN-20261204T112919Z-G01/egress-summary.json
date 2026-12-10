@@ -1,0 +1,7 @@
+{
+  "allowedHosts": [
+    "shared-supabase-pooler-host (test project DB user)",
+    "test-project-api-host"
+  ],
+  "blockedAttempts": 0
+}

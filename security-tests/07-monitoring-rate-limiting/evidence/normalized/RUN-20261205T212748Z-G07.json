@@ -1,0 +1,87 @@
+{
+  "run_id": "RUN-20261205T212748Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T21:27:48.108Z",
+  "finished": "2026-12-05T21:27:48.143Z",
+  "runner_notes": [
+    "100.64.0.1 keys reconciled; ALL-03 stays BLOCKED (partial)."
+  ],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 1,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 1,
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED": 1,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "BLOCKED"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T212748Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ALL-03",
+      "timestamp": "2026-12-05T21:27:48.108Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "production, four portals (owner-supplied Redis output from the retests)",
+      "method": "Redis console (SCAN/GET/TTL)",
+      "endpoint": "cc:rl:*:api:100.64.0.1",
+      "test_conditions": "reconciliation of existing evidence; no new request",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-all03-reconciled.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T212748Z-G07",
+      "expected": "[All portals, production] Origin of the three additional keys whose client part is 100.64.0.1 (value 1): explained and harmless",
+      "actual": "Names, values and TTLs of the 100.64.0.1 keys are now captured, one per portal prefix: [{\"key\":\"[REDACTED]\",\"value\":3,\"ttl\":27},{\"key\":\"[REDACTED]\",\"value\":2,\"ttl\":584},{\"key\":\"[REDACTED]\",\"value\":1,\"ttl\":772},{\"key\":\"[REDACTED]\",\"value\":1,\"ttl\":786}]. Reconciliation: the Railway deployment healthcheck (GET /api/health, one [1/1] attempt per deployment, build logs) carries no X-Real-IP, so the CLIENT_IP_SOURCE middleware falls back to the socket peer 100.64.0.x and the limiter key is 100.64.0.1: this is the designed fal",
+      "requires_to_unblock": "The full key names, TTL and PTTL of the three 100.64.0.1 keys, plus the Railway healthcheck setting (path and interval) of each service",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "owner-evidence",
+      "response": {
+        "keys": [
+          {
+            "key": "cc:rl:admin:api:100.64.0.1",
+            "value": 3,
+            "ttl": 27
+          },
+          {
+            "key": "cc:rl:student:api:100.64.0.1",
+            "value": 2,
+            "ttl": 584
+          },
+          {
+            "key": "cc:rl:lecturer:api:100.64.0.1",
+            "value": 1,
+            "ttl": 772
+          },
+          {
+            "key": "cc:rl:lab-teacher:api:100.64.0.1",
+            "value": 1,
+            "ttl": 786
+          }
+        ]
+      },
+      "observations": "Names, values and TTLs of the 100.64.0.1 keys are now captured, one per portal prefix: [{\"key\":\"cc:rl:admin:api:100.64.0.1\",\"value\":3,\"ttl\":27},{\"key\":\"cc:rl:student:api:100.64.0.1\",\"value\":2,\"ttl\":584},{\"key\":\"cc:rl:lecturer:api:100.64.0.1\",\"value\":1,\"ttl\":772},{\"key\":\"cc:rl:lab-teacher:api:100.64.0.1\",\"value\":1,\"ttl\":786}]. Reconciliation: the Railway deployment healthcheck (GET /api/health, one [1/1] attempt per deployment, build logs) carries no X-Real-IP, so the CLIENT_IP_SOURCE middleware falls back to the socket peer 100.64.0.x and the limiter key is 100.64.0.1: this is the designed fallback, not a client. TIMING MATCHES: Lecturer healthcheck 23:16:58, final scan TTL 772 (= 128 s later, about 23:19:06); Lab Teacher healthcheck 23:21:03, TTL 786 (= 114 s, about 23:22:57); both keys hold exactly 1. NOT FULLY EXPLAINED: Admin holds 3 and Student holds 2, more than one deployment healthcheck each (Admin had two deployments, 22ac7951 and 9d6520d5, within about 3 minutes, which accounts for 2 if they share a window; the third hit and Student second hit are unattributed: Redis does not record the caller and no other request of mine or the owner carries a peer-only address). Implication: the shared 100.64.0.1 bucket (600 requests / 15 min) is used only by peer-only traffic; internet callers always carry X-Real-IP and cannot land in it; a service inside the Railway environment could. Original ALL-03 question (the three value-1 keys seen earlier under the old behaviour) cannot be closed from this later evidence. Stays BLOCKED, accepted as a documented limitation."
+    }
+  ]
+}

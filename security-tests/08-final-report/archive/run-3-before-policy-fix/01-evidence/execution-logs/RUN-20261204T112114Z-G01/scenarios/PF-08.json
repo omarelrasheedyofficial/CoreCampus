@@ -1,0 +1,18 @@
+{
+  "request": {
+    "action": "observed every host requested by the four portal frontends across all UI tests"
+  },
+  "response": {
+    "hostsRequested": [
+      "127.0.0.1",
+      "[REDACTED]"
+    ],
+    "blockedByGuard": [],
+    "testProjectHostContacted": true
+  },
+  "checks": [
+    "only loopback and the test project host were requested",
+    "zero requests blocked by the browser egress guard",
+    "test project host was contacted (frontends really target it)"
+  ]
+}

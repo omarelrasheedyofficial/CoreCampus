@@ -1,0 +1,25 @@
+{
+  "http_status": 200,
+  "request": {
+    "sequence": "admin generate_link(recovery) -> /auth/v1/verify -> POST /api/auth/password {newPassword} (no currentPassword)"
+  },
+  "response": {
+    "linkVerifyStatus": 200,
+    "sessionAmr": [
+      "otp"
+    ],
+    "change": {
+      "status": 200,
+      "message": "Password changed."
+    },
+    "newPasswordSignsIn": true,
+    "oldPasswordRejected": true,
+    "linkReplayStatus": 403
+  },
+  "checks": [
+    "recovery session accepted by the backend without a current password",
+    "new password signs in, old one does not",
+    "recovery link is single-use"
+  ],
+  "environment_note": "Administrative reset in the Admin portal calls resetPasswordForEmail, which produces this same recovery token; the Admin endpoint itself is OTP-gated and sends real email, so the Auth-layer token is used here."
+}

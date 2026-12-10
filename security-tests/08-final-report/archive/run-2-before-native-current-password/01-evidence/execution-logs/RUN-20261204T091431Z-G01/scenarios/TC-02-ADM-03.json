@@ -1,0 +1,32 @@
+{
+  "http_status": 401,
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me"
+  },
+  "response": [
+    {
+      "case": "two segments",
+      "status": 401,
+      "message": "Invalid or expired session. Please log in again."
+    },
+    {
+      "case": "four segments",
+      "status": 401,
+      "message": "Invalid or expired session. Please log in again."
+    },
+    {
+      "case": "empty segments",
+      "status": 401,
+      "message": "Invalid or expired session. Please log in again."
+    },
+    {
+      "case": "oversized (8000 chars)",
+      "status": 401,
+      "message": "Invalid or expired session. Please log in again."
+    }
+  ],
+  "checks": [
+    "all malformed variants return 401"
+  ]
+}

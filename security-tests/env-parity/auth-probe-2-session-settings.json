@@ -1,0 +1,9 @@
+{
+  "access_token_expires_in_seconds": 3600,
+  "jwt_lifetime_from_claims": 3600,
+  "jwt_alg_header": "ES256",
+  "single_session_enforced": false,
+  "refresh_reuse_within_interval": 200,
+  "refresh_reuse_after_12s": 200,
+  "child_token_after_reuse_detected": 200
+}

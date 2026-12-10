@@ -1,0 +1,1598 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\LLMs_system\\security-tests\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "playwright.config.mjs",
+      "01-authentication/tests",
+      "--reporter=json"
+    ],
+    "configFile": "D:\\LLMs_system\\security-tests\\playwright.config.mjs",
+    "rootDir": "D:/LLMs_system/security-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/LLMs_system/security-tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/LLMs_system/security-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/tests/**/*.pw.spec.mjs"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\LLMs_system\\security-tests\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\LLMs_system\\security-tests",
+        "snapshotDir": "D:\\LLMs_system\\security-tests",
+        "testIgnore": [],
+        "testMatch": "**/tests/**/*.pw.spec.mjs",
+        "timeout": 180000,
+        "use": {
+          "headless": true,
+          "screenshot": "off",
+          "trace": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-authentication\\tests\\auth-ui.pw.spec.mjs",
+      "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-17-ALL-UI-02 A session in one portal origin is not visible to another portal origin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3590,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T11:48:47.763Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1201968d8d35210b2f2a-1d3b839f4d1bfc85e8ec",
+          "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+          "line": 283,
+          "column": 1
+        },
+        {
+          "title": "PF-08 Preflight: frontends are built with the test project only (browser egress guard)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T11:48:51.366Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1201968d8d35210b2f2a-7cc48f0b98cc32d2e0da",
+          "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+          "line": 300,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "ADM Admin portal UI",
+          "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+          "line": 86,
+          "column": 8,
+          "specs": [
+            {
+              "title": "TC-10-ADM-UI-01 [Admin] Sign-in with wrong password for an existing account shows the generic error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2511,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:46:35.676Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-d8892ae2f6274c0d966e",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "TC-10-ADM-UI-02 [Admin] Sign-in with a non-existent email shows the identical generic error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3781,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:46:41.759Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-f78eef581fb61e4615c9",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 105,
+              "column": 5
+            },
+            {
+              "title": "TC-10-ADM-UI-C1 [Admin] Control: correct credentials create a Supabase session in the portal (login form works)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6233,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:46:45.562Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-a5727e15ffad8b278b3c",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 122,
+              "column": 5
+            },
+            {
+              "title": "TC-11-ADM-UI-01 [Admin] Recovery link in the browser: Continue, weak/no-symbol rejected with a message, strong password saved, redirect to login, new password works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4963,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:46:51.813Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-ea01d303d3cad1800f08",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 180,
+              "column": 5
+            },
+            {
+              "title": "TC-17-ADM-UI-01 [Admin] Two browser contexts with two identities share no authentication state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6676,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:46:56.788Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-a792f8774565c64570b1",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 248,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "STU Student portal UI",
+          "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+          "line": 86,
+          "column": 8,
+          "specs": [
+            {
+              "title": "TC-10-STU-UI-01 [Student] Sign-in with wrong password for an existing account shows the generic error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2777,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:03.478Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-f9495feb4e8cf1ebf9f8",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "TC-10-STU-UI-02 [Student] Sign-in with a non-existent email shows the identical generic error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3917,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:06.268Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-afc326a18e8cf41220ec",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 105,
+              "column": 5
+            },
+            {
+              "title": "TC-10-STU-UI-C1 [Student] Control: correct credentials create a Supabase session in the portal (login form works)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6671,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:10.196Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-63b771db0047148b5863",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 122,
+              "column": 5
+            },
+            {
+              "title": "TC-09-STU-04 [Student] Change-password form shows policy error for weak password (live UI)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2571,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:16.880Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-5928e6dda4303b2c3755",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 144,
+              "column": 35
+            },
+            {
+              "title": "TC-11-STU-UI-01 [Student] Recovery link in the browser: Continue, weak/no-symbol rejected with a message, strong password saved, redirect to login, new password works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5125,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:19.463Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-526a47218ffb016939c6",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 180,
+              "column": 5
+            },
+            {
+              "title": "TC-11-STU-UI-02 [Student] Mandatory first-login change in the browser completes and the portal opens",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6555,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:24.599Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-9cea5d57b0b4842e940c",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 219,
+              "column": 35
+            },
+            {
+              "title": "TC-17-STU-UI-01 [Student] Two browser contexts with two identities share no authentication state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6650,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:31.169Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-7b5b5f12707074d18471",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 248,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "LEC Lecturer portal UI",
+          "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+          "line": 86,
+          "column": 8,
+          "specs": [
+            {
+              "title": "TC-10-LEC-UI-01 [Lecturer] Sign-in with wrong password for an existing account shows the generic error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2793,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:37.830Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-f95f079ae5dae826287e",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "TC-10-LEC-UI-02 [Lecturer] Sign-in with a non-existent email shows the identical generic error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3982,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:40.636Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-37357448b44bc7331c80",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 105,
+              "column": 5
+            },
+            {
+              "title": "TC-10-LEC-UI-C1 [Lecturer] Control: correct credentials create a Supabase session in the portal (login form works)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6494,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:44.629Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-a93202858fd265ba5f3f",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 122,
+              "column": 5
+            },
+            {
+              "title": "TC-09-LEC-04 [Lecturer] Change-password form shows policy error for weak password (live UI)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2675,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:51.141Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-d65b77da5a59e1b15d48",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 144,
+              "column": 35
+            },
+            {
+              "title": "TC-11-LEC-UI-01 [Lecturer] Recovery link in the browser: Continue, weak/no-symbol rejected with a message, strong password saved, redirect to login, new password works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5050,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:53.827Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-85481c395287643eb754",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 180,
+              "column": 5
+            },
+            {
+              "title": "TC-11-LEC-UI-02 [Lecturer] Mandatory first-login change in the browser completes and the portal opens",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7861,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:47:58.889Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-d46d8b86160f5dc14311",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 219,
+              "column": 35
+            },
+            {
+              "title": "TC-17-LEC-UI-01 [Lecturer] Two browser contexts with two identities share no authentication state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6791,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:48:06.762Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-acf26a2d8012f697ba73",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 248,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "LAB Lab Teacher portal UI",
+          "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+          "line": 86,
+          "column": 8,
+          "specs": [
+            {
+              "title": "TC-10-LAB-UI-01 [Lab Teacher] Sign-in with wrong password for an existing account shows the generic error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2730,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:48:13.564Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-b210376173b1669aebec",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "TC-10-LAB-UI-02 [Lab Teacher] Sign-in with a non-existent email shows the identical generic error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3739,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:48:16.306Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-2aba87fce03ee60c3289",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 105,
+              "column": 5
+            },
+            {
+              "title": "TC-10-LAB-UI-C1 [Lab Teacher] Control: correct credentials create a Supabase session in the portal (login form works)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6718,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:48:20.055Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-7e91b130931673e0e941",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 122,
+              "column": 5
+            },
+            {
+              "title": "TC-09-LAB-04 [Lab Teacher] Change-password form shows policy error for weak password (live UI)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2603,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:48:26.786Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-ae18fac5c464776337a6",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 144,
+              "column": 35
+            },
+            {
+              "title": "TC-11-LAB-UI-01 [Lab Teacher] Recovery link in the browser: Continue, weak/no-symbol rejected with a message, strong password saved, redirect to login, new password works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5141,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:48:29.399Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-ede340d99e8305c76b79",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 180,
+              "column": 5
+            },
+            {
+              "title": "TC-11-LAB-UI-02 [Lab Teacher] Mandatory first-login change in the browser completes and the portal opens",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6518,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:48:34.551Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-18e9aa04023fad4c8bfd",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 219,
+              "column": 35
+            },
+            {
+              "title": "TC-17-LAB-UI-01 [Lab Teacher] Two browser contexts with two identities share no authentication state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6674,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T11:48:41.079Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\LLMs_system\\security-tests\\01-authentication\\tests\\auth-ui.pw.spec.mjs",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1201968d8d35210b2f2a-1517ae3f6bffafe1982a",
+              "file": "01-authentication/tests/auth-ui.pw.spec.mjs",
+              "line": 248,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T11:46:34.524Z",
+    "duration": 138050.164,
+    "expected": 28,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

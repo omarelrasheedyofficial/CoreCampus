@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-12-06T03:50:43.983Z",
+  "node": "v22.19.0",
+  "packages": {
+    "vitest": "5.1.2",
+    "supertest": "7.3.2",
+    "@playwright/test": "1.65.2",
+    "pg": "8.23.1"
+  },
+  "applicationFileSha256_16": {
+    "admin-portal/backend/src/modules/auth/emailOtp.routes.js": "98a3f5eef2a072bd",
+    "admin-portal/backend/src/modules/auth/emailOtp.service.js": "b5e19c5fba232237",
+    "admin-portal/backend/src/modules/auth/email.service.js": "3582589562ac1158",
+    "admin-portal/backend/src/middleware/emailOtp.middleware.js": "8ac461c91e3db5b4",
+    "admin-portal/backend/src/app.js": "432ddbd0a5647b7c",
+    "admin-portal/backend/src/utils/validation.js": "26a2d4598e308431",
+    "admin-portal/backend/src/modules/auth/password.service.js": "b4010cfe20b27946",
+    "admin-portal/backend/src/config/identity.js": "b6b204e8c635aae5",
+    "admin-portal/backend/src/modules/users/users.service.js": "3954c932ee01c37e",
+    "admin-portal/backend/src/middleware/error.middleware.js": "8111273b199cdfcd",
+    "admin-portal/src/components/EmailVerification.jsx": "32300637cd3c85c4",
+    "admin-portal/src/context/AuthContext.jsx": "1c6912e9f7648e4e"
+  },
+  "group01Fixes": {
+    "FIX-01 symbol rule (validation.js)": true,
+    "FIX-02 authCode (identity.js)": true,
+    "FIX-03 sanitised Supabase messages (password.service.js)": true,
+    "FIX-04 lockout message (emailOtp.service.js)": true,
+    "FIX-06 no err.message detail (error.middleware.js, 4 portals)": true,
+    "FIX-07 reset error mapping (users.service.js)": true
+  },
+  "authSettingsUnderTest": "Require current password ON, Confirm email OFF, min length 10 + lower/upper/digit/symbol (verified in env-parity/auth-probe-3-test-require-current-password-ON.json and PARITY-REPORT.md)",
+  "otpConstants": {
+    "expiryMinutes": 5,
+    "maxAttempts": 5,
+    "maxSends": 5,
+    "resendGapSeconds": 60,
+    "routeLimiter": "15 requests / 15 min / user (express-rate-limit, per backend instance, shared by send and verify)"
+  },
+  "otpRoutesMounted": true,
+  "mailDelivery": "MOCK: loopback sink (provider API stubbed at the fetch boundary by the harness); application source unchanged"
+}

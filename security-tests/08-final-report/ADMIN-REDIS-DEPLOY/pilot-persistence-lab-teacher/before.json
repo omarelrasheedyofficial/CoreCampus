@@ -1,0 +1,45 @@
+{
+  "phase": "before",
+  "url": "https://campuscore-lab-teacher-production.up.railway.app/api/health",
+  "rows": [
+    {
+      "n": 1,
+      "at": "2026-12-05T16:58:44.277Z",
+      "status": 200,
+      "headers": {
+        "ratelimit": "limit=600, remaining=599, reset=900",
+        "ratelimit-policy": "600;w=900",
+        "date": "Sat, 05 Dec 2026 16:58:44 GMT",
+        "x-railway-request-id": "qaXpj7AVQLGQ6kV4BT7zVQ",
+        "x-railway-edge": "cdg1"
+      },
+      "bodyHead": "{\"success\":true,\"message\":\"CampusCore Lab Teacher Portal API is running.\"}"
+    },
+    {
+      "n": 2,
+      "at": "2026-12-05T16:58:46.436Z",
+      "status": 200,
+      "headers": {
+        "ratelimit": "limit=600, remaining=598, reset=899",
+        "ratelimit-policy": "600;w=900",
+        "date": "Sat, 05 Dec 2026 16:58:46 GMT",
+        "x-railway-request-id": "Cf0OYOCrSsqumltIU79b0g",
+        "x-railway-edge": "cdg1"
+      },
+      "bodyHead": "{\"success\":true,\"message\":\"CampusCore Lab Teacher Portal API is running.\"}"
+    },
+    {
+      "n": 3,
+      "at": "2026-12-05T16:58:48.245Z",
+      "status": 200,
+      "headers": {
+        "ratelimit": "limit=600, remaining=597, reset=897",
+        "ratelimit-policy": "600;w=900",
+        "date": "Sat, 05 Dec 2026 16:58:48 GMT",
+        "x-railway-request-id": "xhsVaKJ5SuyEfBL3woOzXw",
+        "x-railway-edge": "cdg1"
+      },
+      "bodyHead": "{\"success\":true,\"message\":\"CampusCore Lab Teacher Portal API is running.\"}"
+    }
+  ]
+}

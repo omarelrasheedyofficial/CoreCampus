@@ -1,0 +1,142 @@
+{
+  "run_id": "RUN-20261205T201444Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T20:14:44.965Z",
+  "finished": "2026-12-05T20:14:44.991Z",
+  "runner_notes": [
+    "F-G07-03 diagnostic probes P4 and P2 recorded from owner-supplied Railway logs."
+  ],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 2,
+      "PASS": 2,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T201444Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-DIAG-P4",
+      "timestamp": "2026-12-05T20:14:44.965Z",
+      "portal": "Admin (production, diagnostic build)",
+      "role": "N/A",
+      "environment": "PRODUCTION Admin (log-only diagnostic build)",
+      "method": "GET",
+      "endpoint": "/api/health + Railway deploy log (log-only diagnostic, commit f3b9e4f)",
+      "test_conditions": "one GET /api/health per probe; owner-supplied Railway log screenshots",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-p2p4.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201444Z-G07",
+      "expected": "[Admin, production] F-G07-03 probe P4, forged X-Real-IP: 192.0.2.20: the forged value does not reach the application (X-Real-IP seen by the application equals the client entry of X-Forwarded-For), and the rate-limit key is still the edge address",
+      "actual": "Log n=4 (request W2fSiV-tTn-TWRsjBhdwDg, 18:17:54.317Z; sent by me at 18:17:53.863Z with X-Real-IP: 192.0.2.20): X-Real-IP seen by the application is the client (fp 8d4d037fece6, 197.134.192.0/24), equal to X-Forwarded-For entry 0; the forged value 192.0.2.20 appears nowhere, so the edge replaced X-Real-IP (one probe). req.ip and the rate-limit key are the edge address (fp d8f193db53fd), not the client.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "fg0703-diagnostic",
+      "request": {
+        "environment": "PRODUCTION Admin, diagnostic build f3b9e4f (CLIENT_IP_DIAGNOSTICS=true)",
+        "call": "GET /api/health with X-Real-IP: 192.0.2.20 (sent by the assistant, owner-approved probe)"
+      },
+      "response": {
+        "at": "2026-12-05T18:17:54.317Z",
+        "requestId": "W2fSiV-tTn-TWRsjBhdwDg",
+        "edge": "cdg1",
+        "trustProxySetting": 1,
+        "socketPeer": "::ffff:100.64.0.0/24 (mapped-v4, cgnat; fp 11808fd0c8b0)",
+        "xForwardedFor": {
+          "headerLines": 1,
+          "entries": [
+            "client 197.134.192.0/24 (fp 8d4d037fece6)",
+            "edge 79.127.178.0/24 (fp d8f193db53fd)"
+          ]
+        },
+        "xRealIp": {
+          "headerLines": 1,
+          "valueMasked": "197.134.192.0/24",
+          "fp": "8d4d037fece6",
+          "equalsXffEntry0": true,
+          "equalsReqIp": false
+        },
+        "reqIpFp": "d8f193db53fd",
+        "rateLimitKeyFp": "d8f193db53fd",
+        "rateLimitKeyEqualsRealIpFp": false
+      },
+      "observations": "Log n=4 (request W2fSiV-tTn-TWRsjBhdwDg, 18:17:54.317Z; sent by me at 18:17:53.863Z with X-Real-IP: 192.0.2.20): X-Real-IP seen by the application is the client (fp 8d4d037fece6, 197.134.192.0/24), equal to X-Forwarded-For entry 0; the forged value 192.0.2.20 appears nowhere, so the edge replaced X-Real-IP (one probe). req.ip and the rate-limit key are the edge address (fp d8f193db53fd), not the client."
+    },
+    {
+      "run_id": "RUN-20261205T201444Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-DIAG-P2",
+      "timestamp": "2026-12-05T20:14:44.965Z",
+      "portal": "Admin (production, diagnostic build)",
+      "role": "N/A",
+      "environment": "PRODUCTION Admin (log-only diagnostic build)",
+      "method": "GET",
+      "endpoint": "/api/health + Railway deploy log (log-only diagnostic, commit f3b9e4f)",
+      "test_conditions": "one GET /api/health per probe; owner-supplied Railway log screenshots",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-p2p4.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201444Z-G07",
+      "expected": "[Admin, production] F-G07-03 probe P2, request from a second network (mobile data, different client address): the logged client fingerprint differs from the first network while the rate-limit key fingerprint is the same edge-address key as seen for the first network",
+      "actual": "Log n=5 (request Z1BgEMSyREOTaSSac9o55Q, 20:06:44.084Z, owner on mobile data): client fp bd7e6538e6b8 (196.154.52.0/24), different from the first network (8d4d037fece6). X-Real-IP = X-Forwarded-For entry 0. The rate-limit key fingerprint a23b758f4691 is the edge address and is the SAME key fingerprint as the first-network request n=3 (17:54:55.696Z): two distinct client addresses were keyed to one Redis key. Observed directly (same key string by construction); the shared counter itself was not read in Redis.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "fg0703-diagnostic",
+      "request": {
+        "environment": "PRODUCTION Admin, diagnostic build f3b9e4f (CLIENT_IP_DIAGNOSTICS=true)",
+        "call": "GET /api/health from the owner's mobile network (Postman)"
+      },
+      "response": {
+        "at": "2026-12-05T20:06:44.084Z",
+        "requestId": "Z1BgEMSyREOTaSSac9o55Q",
+        "edge": "cdg1",
+        "trustProxySetting": 1,
+        "socketPeer": "::ffff:100.64.0.0/24 (mapped-v4, cgnat; fp 4024a1d49acf)",
+        "xForwardedFor": {
+          "headerLines": 1,
+          "entries": [
+            "client 196.154.52.0/24 (fp bd7e6538e6b8)",
+            "edge 79.127.178.0/24 (fp a23b758f4691)"
+          ]
+        },
+        "xRealIp": {
+          "headerLines": 1,
+          "valueMasked": "196.154.52.0/24",
+          "fp": "bd7e6538e6b8",
+          "equalsXffEntry0": true,
+          "equalsReqIp": false
+        },
+        "reqIpFp": "a23b758f4691",
+        "rateLimitKeyFp": "a23b758f4691",
+        "rateLimitKeyEqualsRealIpFp": false,
+        "sameKeyFpSeenFor": "n=3 (P3, 17:54:55.696Z, request k5f7xKBRQnCkxTrKqmzx2A) from client fp 8d4d037fece6"
+      },
+      "observations": "Log n=5 (request Z1BgEMSyREOTaSSac9o55Q, 20:06:44.084Z, owner on mobile data): client fp bd7e6538e6b8 (196.154.52.0/24), different from the first network (8d4d037fece6). X-Real-IP = X-Forwarded-For entry 0. The rate-limit key fingerprint a23b758f4691 is the edge address and is the SAME key fingerprint as the first-network request n=3 (17:54:55.696Z): two distinct client addresses were keyed to one Redis key. Observed directly (same key string by construction); the shared counter itself was not read in Redis."
+    }
+  ]
+}

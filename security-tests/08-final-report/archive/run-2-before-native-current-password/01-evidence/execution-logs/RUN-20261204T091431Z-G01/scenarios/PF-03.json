@@ -1,0 +1,7 @@
+{
+  "actual": "Connection to a non-allowlisted host was refused before any socket was opened (EGRESS_BLOCKED).",
+  "observations": {
+    "childOutput": "ERR:EGRESS_BLOCKED"
+  },
+  "checks": []
+}

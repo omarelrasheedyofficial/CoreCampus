@@ -1,0 +1,7 @@
+{
+  "note": "Records listed here stay in their run files, results.json and results.csv (flagged excluded_from_latest) but are not used to determine the latest status of a scenario. Only runs executed without the owner-supplied production origins are listed: they could not reach production and produced BLOCKED placeholders that would otherwise hide the earlier real production results (RUN-20261204T203551Z-G06). Nothing is deleted or edited.",
+  "exclusions": [
+    { "run_id": "RUN-20261205T215841Z-G06", "scenario_ids": ["TC-43-PROD-ALL-01","TC-44-PROD-ALL-01","TC-45-PROD-ALL-01","TC-46-PROD-ALL-01","TC-47-PROD-ALL-01","TC-48-PROD-ALL-01","TC-49-PROD-ALL-01"], "reason": "Reconcile-branch regression ran against the isolated environment only (no production origins); contaminated by an overlapping runner (PF-03). Placeholder BLOCKED, not a production result." },
+    { "run_id": "RUN-20261205T225227Z-G06", "scenario_ids": ["TC-43-PROD-ALL-01","TC-44-PROD-ALL-01","TC-45-PROD-ALL-01","TC-46-PROD-ALL-01","TC-47-PROD-ALL-01","TC-48-PROD-ALL-01","TC-49-PROD-ALL-01"], "reason": "Reconcile-branch regression ran without production origins ('playwright exited 1'); production scenarios cannot run there. Placeholder BLOCKED, not a production result." }
+  ]
+}

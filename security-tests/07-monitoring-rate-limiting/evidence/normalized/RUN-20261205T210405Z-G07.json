@@ -1,0 +1,136 @@
+{
+  "run_id": "RUN-20261205T210405Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T21:04:05.875Z",
+  "finished": "2026-12-05T21:04:05.914Z",
+  "runner_notes": [
+    "Admin X-Real-IP production retest recorded; mobile counter 2 unexplained."
+  ],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 2,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 2,
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED": 2,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "BLOCKED"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T210405Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ALL-02",
+      "timestamp": "2026-12-05T21:04:05.875Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "production Admin, deployment 9d6520d5 (candidate 959f573, CLIENT_IP_SOURCE=x-real-ip); owner-supplied Redis output",
+      "method": "GET",
+      "endpoint": "/api/health + Redis key name",
+      "test_conditions": "retest of the earlier FAIL; read-only; no request sent by the assistant",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-admin-xrealip-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T210405Z-G07",
+      "expected": "[All portals, production] Limiter key identity: the client part of the Redis key equals the real client address of the caller (the public address of the machine that sent the requests), so different users get different counters",
+      "actual": "Admin deployment 9d6520d5 (CLIENT_IP_SOURCE=x-real-ip, startup log confirmed), owner one GET /api/health per network, read-only Redis scan + GET + TTL by the owner. Keys: [{\"key\":\"[REDACTED]\",\"network\":\"PC / Wi-Fi (client /24 197.134.192.0/24)\",\"value\":1,\"ttl\":847},{\"key\":\"[REDACTED]\",\"network\":\"mobile data (client /24 196.154.52.0/24)\",\"value\":2,\"ttl\":682},{\"key\":\"[REDACTED]\",\"network\":\"Railway deployment healthcheck (no X-Real-IP, peer address used)\",\"value\":3,\"ttl\":27}]. RESULT: two distinct keys, each ending in the caller address of its ",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "owner-evidence",
+      "request": {
+        "environment": "production Admin, owner-sent GET /api/health from two networks"
+      },
+      "response": {
+        "keys": [
+          {
+            "key": "cc:rl:admin:api:197.134.192.x",
+            "network": "PC / Wi-Fi (client /24 197.134.192.0/24)",
+            "value": 1,
+            "ttl": 847
+          },
+          {
+            "key": "cc:rl:admin:api:196.154.52.x",
+            "network": "mobile data (client /24 196.154.52.0/24)",
+            "value": 2,
+            "ttl": 682
+          },
+          {
+            "key": "cc:rl:admin:api:100.64.0.1",
+            "network": "Railway deployment healthcheck (no X-Real-IP, peer address used)",
+            "value": 3,
+            "ttl": 27
+          }
+        ]
+      },
+      "observations": "Admin deployment 9d6520d5 (CLIENT_IP_SOURCE=x-real-ip, startup log confirmed), owner one GET /api/health per network, read-only Redis scan + GET + TTL by the owner. Keys: [{\"key\":\"cc:rl:admin:api:197.134.192.x\",\"network\":\"PC / Wi-Fi (client /24 197.134.192.0/24)\",\"value\":1,\"ttl\":847},{\"key\":\"cc:rl:admin:api:196.154.52.x\",\"network\":\"mobile data (client /24 196.154.52.0/24)\",\"value\":2,\"ttl\":682},{\"key\":\"cc:rl:admin:api:100.64.0.1\",\"network\":\"Railway deployment healthcheck (no X-Real-IP, peer address used)\",\"value\":3,\"ttl\":27}]. RESULT: two distinct keys, each ending in the caller address of its network; NO key ends in an edge address (79.127.178.x); both client TTLs <= 900. This is the F-G07-03 identity criterion and it is met. OPEN: the mobile key holds 2, not the expected 1. Timing from the TTLs: the mobile key was created about 165 s before the PC key (847-682), so the mobile request came first; a scan taken earlier (mobile + healthcheck keys only) is consistent with that. The extra mobile increment is NOT explained by existing evidence: Redis does not record who incremented, the Admin API logs show only startup lines, and /api/health writes no audit row. A second hit does not change the key identity (it is keyed by the same client address). Candidates (unverified): a second request or retry from the mobile client, or another /api call from that address (e.g. an open Admin page). To close it: owner statement of how many requests the mobile sent plus Railway HTTP logs for 9d6520d5 around the mobile request time. The healthcheck key at 3 is the fallback (peer 100.64.0.1, no X-Real-IP) and counts deployment healthchecks of successive deployments inside one 900 s window. Status kept BLOCKED (not PASS) until the counter discrepancy is explained, per the owner."
+    },
+    {
+      "run_id": "RUN-20261205T210405Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ALL-04",
+      "timestamp": "2026-12-05T21:04:05.875Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "production Admin, deployment 9d6520d5 (candidate 959f573, CLIENT_IP_SOURCE=x-real-ip); owner-supplied Redis output",
+      "method": "Redis console",
+      "endpoint": "cc:rl:*:api:<client>",
+      "test_conditions": "retest of the earlier FAIL; read-only; no request sent by the assistant",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-admin-xrealip-retest.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T210405Z-G07",
+      "expected": "[All portals, production] Shared bucket: two different real clients receive different counters (the second client must not increment the first client's key)",
+      "actual": "Admin deployment 9d6520d5 (CLIENT_IP_SOURCE=x-real-ip, startup log confirmed), owner one GET /api/health per network, read-only Redis scan + GET + TTL by the owner. Keys: [{\"key\":\"[REDACTED]\",\"network\":\"PC / Wi-Fi (client /24 197.134.192.0/24)\",\"value\":1,\"ttl\":847},{\"key\":\"[REDACTED]\",\"network\":\"mobile data (client /24 196.154.52.0/24)\",\"value\":2,\"ttl\":682},{\"key\":\"[REDACTED]\",\"network\":\"Railway deployment healthcheck (no X-Real-IP, peer address used)\",\"value\":3,\"ttl\":27}]. RESULT: two distinct keys, each ending in the caller address of its ",
+      "requires_to_unblock": "Three GET /api/health from a second network, then SCAN/GET of the same portal prefix; or the raw X-Forwarded-For and X-Real-IP seen by the application (log-only diagnostic) for requests from two networks",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "owner-evidence",
+      "request": {
+        "environment": "production Admin, owner-sent GET /api/health from two networks"
+      },
+      "response": {
+        "keys": [
+          {
+            "key": "cc:rl:admin:api:197.134.192.x",
+            "network": "PC / Wi-Fi (client /24 197.134.192.0/24)",
+            "value": 1,
+            "ttl": 847
+          },
+          {
+            "key": "cc:rl:admin:api:196.154.52.x",
+            "network": "mobile data (client /24 196.154.52.0/24)",
+            "value": 2,
+            "ttl": 682
+          },
+          {
+            "key": "cc:rl:admin:api:100.64.0.1",
+            "network": "Railway deployment healthcheck (no X-Real-IP, peer address used)",
+            "value": 3,
+            "ttl": 27
+          }
+        ]
+      },
+      "observations": "Admin deployment 9d6520d5 (CLIENT_IP_SOURCE=x-real-ip, startup log confirmed), owner one GET /api/health per network, read-only Redis scan + GET + TTL by the owner. Keys: [{\"key\":\"cc:rl:admin:api:197.134.192.x\",\"network\":\"PC / Wi-Fi (client /24 197.134.192.0/24)\",\"value\":1,\"ttl\":847},{\"key\":\"cc:rl:admin:api:196.154.52.x\",\"network\":\"mobile data (client /24 196.154.52.0/24)\",\"value\":2,\"ttl\":682},{\"key\":\"cc:rl:admin:api:100.64.0.1\",\"network\":\"Railway deployment healthcheck (no X-Real-IP, peer address used)\",\"value\":3,\"ttl\":27}]. RESULT: two distinct keys, each ending in the caller address of its network; NO key ends in an edge address (79.127.178.x); both client TTLs <= 900. This is the F-G07-03 identity criterion and it is met. OPEN: the mobile key holds 2, not the expected 1. Timing from the TTLs: the mobile key was created about 165 s before the PC key (847-682), so the mobile request came first; a scan taken earlier (mobile + healthcheck keys only) is consistent with that. The extra mobile increment is NOT explained by existing evidence: Redis does not record who incremented, the Admin API logs show only startup lines, and /api/health writes no audit row. A second hit does not change the key identity (it is keyed by the same client address). Candidates (unverified): a second request or retry from the mobile client, or another /api call from that address (e.g. an open Admin page). To close it: owner statement of how many requests the mobile sent plus Railway HTTP logs for 9d6520d5 around the mobile request time. The healthcheck key at 3 is the fallback (peer 100.64.0.1, no X-Real-IP) and counts deployment healthchecks of successive deployments inside one 900 s window. Status kept BLOCKED (not PASS) until the counter discrepancy is explained, per the owner."
+    }
+  ]
+}

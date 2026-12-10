@@ -1,0 +1,16 @@
+{
+  "http_status": "200,200",
+  "request": {
+    "method": "GET",
+    "path": "/auth/v1/user",
+    "note": "token of user 1, token of user 2"
+  },
+  "response": {
+    "distinctSubjects": true,
+    "user1Email": "student1@campuscore.test",
+    "user2Email": "student2@campuscore.test"
+  },
+  "checks": [
+    "each token resolves only to its own identity"
+  ]
+}

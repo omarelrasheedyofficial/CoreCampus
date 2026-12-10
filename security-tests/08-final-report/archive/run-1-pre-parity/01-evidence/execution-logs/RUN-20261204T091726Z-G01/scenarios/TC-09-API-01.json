@@ -1,0 +1,25 @@
+{
+  "http_status": "200,200",
+  "request": {
+    "method": "PUT",
+    "path": "/auth/v1/user",
+    "body": "{ password: [REDACTED] value> } with the user's own session token"
+  },
+  "response": [
+    {
+      "case": "8 chars, mixed (below app minimum of 10)",
+      "status": 200,
+      "accepted": true
+    },
+    {
+      "case": "12 chars, no upper-case and no digit",
+      "status": 200,
+      "accepted": true
+    }
+  ],
+  "checks": [
+    "Auth rejects both policy-violating passwords (400/422)"
+  ],
+  "observations": "Supabase Auth ACCEPTED 2 password(s) that violate the app policy (10-72 chars, upper+lower+digit). The policy exists only in portal code (frontend + POST /api/auth/password); a signed-in user can call Auth directly. Test project Auth settings may differ from production: confirm Authentication > Password settings in production before concluding severity.",
+  "severity_note": "Candidate vulnerability (policy bypass); production Auth configuration unverified."
+}

@@ -1,0 +1,1363 @@
+{
+  "run_id": "RUN-20261204T203551Z-G06",
+  "group": "06",
+  "group_name": "06-browser-network-security",
+  "started": "2026-12-04T20:35:51.988Z",
+  "finished": "2026-12-04T20:36:33.067Z",
+  "runner_notes": [
+    "PRODUCTION verification (read-only). 64 GET/OPTIONS requests in total (4 portals). Not part of the isolated test suite; test-environment results are unchanged."
+  ],
+  "summary": {
+    "PASS": 6,
+    "FAIL": 1,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-43": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-44": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-45": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-46": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-47": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-48": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    },
+    "TC-49": {
+      "subtests": 1,
+      "PASS": 0,
+      "FAIL": 1,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "FAIL"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261204T203551Z-G06",
+      "category_id": "TC-43",
+      "scenario_id": "TC-43-PROD-ALL-01",
+      "timestamp": "2026-12-04T20:35:51.988Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET/OPTIONS)",
+      "method": "GET/OPTIONS",
+      "endpoint": "N/A",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET/OPTIONS only; no token, no credentials, no state change; low volume",
+      "http_status": null,
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "[production-verify.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203551Z-G06",
+      "expected": "[PRODUCTION] CORS and the preflight handling of the production portal origins (GET/OPTIONS)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "origins": {
+          "ADM": "https://campuscore-admin-production.up.railway.app",
+          "STU": "https://campuscore-student-production.up.railway.app",
+          "LEC": "https://campuscore-lecturer-production.up.railway.app",
+          "LAB": "https://campuscore-lab-teacher-production.up.railway.app"
+        },
+        "requestsToProductionInThisRun": 64,
+        "userAgent": "campuscore-security-verification/1.0 (read-only)"
+      },
+      "response": {
+        "perPortal": {
+          "ADM": {
+            "requests": [
+              "GET /api/health (Origin evil.example)",
+              "GET /api/health (Origin own)",
+              "OPTIONS /api/profile (evil, null, own)"
+            ],
+            "healthStatus": 200,
+            "evilOrigin": {
+              "acao": null,
+              "acac": null,
+              "vary": null
+            },
+            "evilPreflight": {
+              "status": 401,
+              "acao": null,
+              "acam": null
+            },
+            "nullPreflight": {
+              "status": 401,
+              "acao": null
+            },
+            "ownOrigin": {
+              "acao": null,
+              "acac": null,
+              "preflightAcao": null
+            },
+            "interpretation": "no Access-Control-* header for the own origin: cross-origin access disabled (CLIENT_URL unset); the single-origin deployment serves the SPA and the API from the same origin so it does not need CORS",
+            "problems": []
+          },
+          "STU": {
+            "requests": [
+              "GET /api/health (Origin evil.example)",
+              "GET /api/health (Origin own)",
+              "OPTIONS /api/profile (evil, null, own)"
+            ],
+            "healthStatus": 200,
+            "evilOrigin": {
+              "acao": null,
+              "acac": null,
+              "vary": null
+            },
+            "evilPreflight": {
+              "status": 401,
+              "acao": null,
+              "acam": null
+            },
+            "nullPreflight": {
+              "status": 401,
+              "acao": null
+            },
+            "ownOrigin": {
+              "acao": null,
+              "acac": null,
+              "preflightAcao": null
+            },
+            "interpretation": "no Access-Control-* header for the own origin: cross-origin access disabled (CLIENT_URL unset); the single-origin deployment serves the SPA and the API from the same origin so it does not need CORS",
+            "problems": []
+          },
+          "LEC": {
+            "requests": [
+              "GET /api/health (Origin evil.example)",
+              "GET /api/health (Origin own)",
+              "OPTIONS /api/profile (evil, null, own)"
+            ],
+            "healthStatus": 200,
+            "evilOrigin": {
+              "acao": null,
+              "acac": null,
+              "vary": null
+            },
+            "evilPreflight": {
+              "status": 401,
+              "acao": null,
+              "acam": null
+            },
+            "nullPreflight": {
+              "status": 401,
+              "acao": null
+            },
+            "ownOrigin": {
+              "acao": null,
+              "acac": null,
+              "preflightAcao": null
+            },
+            "interpretation": "no Access-Control-* header for the own origin: cross-origin access disabled (CLIENT_URL unset); the single-origin deployment serves the SPA and the API from the same origin so it does not need CORS",
+            "problems": []
+          },
+          "LAB": {
+            "requests": [
+              "GET /api/health (Origin evil.example)",
+              "GET /api/health (Origin own)",
+              "OPTIONS /api/profile (evil, null, own)"
+            ],
+            "healthStatus": 200,
+            "evilOrigin": {
+              "acao": null,
+              "acac": null,
+              "vary": null
+            },
+            "evilPreflight": {
+              "status": 401,
+              "acao": null,
+              "acam": null
+            },
+            "nullPreflight": {
+              "status": 401,
+              "acao": null
+            },
+            "ownOrigin": {
+              "acao": null,
+              "acac": null,
+              "preflightAcao": null
+            },
+            "interpretation": "no Access-Control-* header for the own origin: cross-origin access disabled (CLIENT_URL unset); the single-origin deployment serves the SPA and the API from the same origin so it does not need CORS",
+            "problems": []
+          }
+        },
+        "problems": {}
+      },
+      "observations": "Production result. Isolated test-environment results are recorded separately (TC-xx-<portal>-nn).",
+      "assertions": [
+        "[PRODUCTION] CORS and the preflight handling of the production portal origins (GET/OPTIONS)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T203551Z-G06",
+      "category_id": "TC-44",
+      "scenario_id": "TC-44-PROD-ALL-01",
+      "timestamp": "2026-12-04T20:35:51.988Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET/OPTIONS)",
+      "method": "GET/OPTIONS",
+      "endpoint": "N/A",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET/OPTIONS only; no token, no credentials, no state change; low volume",
+      "http_status": null,
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "[production-verify.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203551Z-G06",
+      "expected": "[PRODUCTION] HTTPS, HTTP-to-HTTPS redirect and HSTS of the four production portal origins",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "origins": {
+          "ADM": "https://campuscore-admin-production.up.railway.app",
+          "STU": "https://campuscore-student-production.up.railway.app",
+          "LEC": "https://campuscore-lecturer-production.up.railway.app",
+          "LAB": "https://campuscore-lab-teacher-production.up.railway.app"
+        },
+        "requestsToProductionInThisRun": 64,
+        "userAgent": "campuscore-security-verification/1.0 (read-only)"
+      },
+      "response": {
+        "perPortal": {
+          "ADM": {
+            "tlsHandshakeAndCertificateAccepted": true,
+            "shellStatus": 200,
+            "hsts": "max-age=31536000; includeSubDomains",
+            "maxAgeDays": 365,
+            "includeSubDomains": true,
+            "preload": false,
+            "httpRequest": {
+              "status": 301,
+              "redirectsToHttps": true,
+              "location": "https://campuscore-admin-production.up.railway.app/…"
+            },
+            "hstsOnApi": true,
+            "upgradeInsecureRequests": true,
+            "poweredBy": null,
+            "server": "railway-hikari",
+            "problems": []
+          },
+          "STU": {
+            "tlsHandshakeAndCertificateAccepted": true,
+            "shellStatus": 200,
+            "hsts": "max-age=31536000; includeSubDomains",
+            "maxAgeDays": 365,
+            "includeSubDomains": true,
+            "preload": false,
+            "httpRequest": {
+              "status": 301,
+              "redirectsToHttps": true,
+              "location": "https://campuscore-student-production.up.railway.app/…"
+            },
+            "hstsOnApi": true,
+            "upgradeInsecureRequests": true,
+            "poweredBy": null,
+            "server": "railway-hikari",
+            "problems": []
+          },
+          "LEC": {
+            "tlsHandshakeAndCertificateAccepted": true,
+            "shellStatus": 200,
+            "hsts": "max-age=31536000; includeSubDomains",
+            "maxAgeDays": 365,
+            "includeSubDomains": true,
+            "preload": false,
+            "httpRequest": {
+              "status": 301,
+              "redirectsToHttps": true,
+              "location": "https://campuscore-lecturer-production.up.railway.app/…"
+            },
+            "hstsOnApi": true,
+            "upgradeInsecureRequests": true,
+            "poweredBy": null,
+            "server": "railway-hikari",
+            "problems": []
+          },
+          "LAB": {
+            "tlsHandshakeAndCertificateAccepted": true,
+            "shellStatus": 200,
+            "hsts": "max-age=31536000; includeSubDomains",
+            "maxAgeDays": 365,
+            "includeSubDomains": true,
+            "preload": false,
+            "httpRequest": {
+              "status": 301,
+              "redirectsToHttps": true,
+              "location": "https://campuscore-lab-teacher-production.up.railway.app/…"
+            },
+            "hstsOnApi": true,
+            "upgradeInsecureRequests": true,
+            "poweredBy": null,
+            "server": "railway-hikari",
+            "problems": []
+          }
+        },
+        "problems": {}
+      },
+      "observations": "Production result. Isolated test-environment results are recorded separately (TC-xx-<portal>-nn).",
+      "assertions": [
+        "[PRODUCTION] HTTPS, HTTP-to-HTTPS redirect and HSTS of the four production portal origins"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T203551Z-G06",
+      "category_id": "TC-45",
+      "scenario_id": "TC-45-PROD-ALL-01",
+      "timestamp": "2026-12-04T20:35:51.988Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET/OPTIONS)",
+      "method": "GET/OPTIONS",
+      "endpoint": "N/A",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET/OPTIONS only; no token, no credentials, no state change; low volume",
+      "http_status": null,
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "[production-verify.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203551Z-G06",
+      "expected": "[PRODUCTION] the effective Content-Security-Policy of the production portals",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "origins": {
+          "ADM": "https://campuscore-admin-production.up.railway.app",
+          "STU": "https://campuscore-student-production.up.railway.app",
+          "LEC": "https://campuscore-lecturer-production.up.railway.app",
+          "LAB": "https://campuscore-lab-teacher-production.up.railway.app"
+        },
+        "requestsToProductionInThisRun": 64,
+        "userAgent": "campuscore-security-verification/1.0 (read-only)"
+      },
+      "response": {
+        "perPortal": {
+          "ADM": {
+            "perPath": {
+              "401": {
+                "status": 401,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "404": {
+                "status": 404,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "/": {
+                "status": 200,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "/login": {
+                "status": 200,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "/api/health": {
+                "status": 200,
+                "enforcing": true,
+                "reportOnly": null
+              }
+            },
+            "shellPolicy": {
+              "default-src": [
+                "'self'"
+              ],
+              "base-uri": [
+                "'self'"
+              ],
+              "font-src": [
+                "'self'"
+              ],
+              "form-action": [
+                "'self'"
+              ],
+              "frame-ancestors": [
+                "'none'"
+              ],
+              "img-src": [
+                "'self'",
+                "data:"
+              ],
+              "object-src": [
+                "'none'"
+              ],
+              "script-src": [
+                "'self'"
+              ],
+              "script-src-attr": [
+                "'none'"
+              ],
+              "style-src": [
+                "'self'"
+              ],
+              "upgrade-insecure-requests": [],
+              "connect-src": [
+                "'self'",
+                "https://<production-project>.supabase.co"
+              ]
+            },
+            "problems": []
+          },
+          "STU": {
+            "perPath": {
+              "401": {
+                "status": 401,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "404": {
+                "status": 404,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "/": {
+                "status": 200,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "/login": {
+                "status": 200,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "/api/health": {
+                "status": 200,
+                "enforcing": true,
+                "reportOnly": null
+              }
+            },
+            "shellPolicy": {
+              "default-src": [
+                "'self'"
+              ],
+              "base-uri": [
+                "'self'"
+              ],
+              "font-src": [
+                "'self'"
+              ],
+              "form-action": [
+                "'self'"
+              ],
+              "frame-ancestors": [
+                "'none'"
+              ],
+              "img-src": [
+                "'self'",
+                "data:"
+              ],
+              "object-src": [
+                "'none'"
+              ],
+              "script-src": [
+                "'self'"
+              ],
+              "script-src-attr": [
+                "'none'"
+              ],
+              "style-src": [
+                "'self'"
+              ],
+              "upgrade-insecure-requests": [],
+              "connect-src": [
+                "'self'",
+                "https://<production-project>.supabase.co"
+              ]
+            },
+            "problems": []
+          },
+          "LEC": {
+            "perPath": {
+              "401": {
+                "status": 401,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "404": {
+                "status": 404,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "/": {
+                "status": 200,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "/login": {
+                "status": 200,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "/api/health": {
+                "status": 200,
+                "enforcing": true,
+                "reportOnly": null
+              }
+            },
+            "shellPolicy": {
+              "default-src": [
+                "'self'"
+              ],
+              "base-uri": [
+                "'self'"
+              ],
+              "font-src": [
+                "'self'"
+              ],
+              "form-action": [
+                "'self'"
+              ],
+              "frame-ancestors": [
+                "'none'"
+              ],
+              "img-src": [
+                "'self'",
+                "data:"
+              ],
+              "object-src": [
+                "'none'"
+              ],
+              "script-src": [
+                "'self'"
+              ],
+              "script-src-attr": [
+                "'none'"
+              ],
+              "style-src": [
+                "'self'"
+              ],
+              "upgrade-insecure-requests": [],
+              "connect-src": [
+                "'self'",
+                "https://<production-project>.supabase.co"
+              ]
+            },
+            "problems": []
+          },
+          "LAB": {
+            "perPath": {
+              "401": {
+                "status": 401,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "404": {
+                "status": 404,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "/": {
+                "status": 200,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "/login": {
+                "status": 200,
+                "enforcing": true,
+                "reportOnly": null
+              },
+              "/api/health": {
+                "status": 200,
+                "enforcing": true,
+                "reportOnly": null
+              }
+            },
+            "shellPolicy": {
+              "default-src": [
+                "'self'"
+              ],
+              "base-uri": [
+                "'self'"
+              ],
+              "font-src": [
+                "'self'"
+              ],
+              "form-action": [
+                "'self'"
+              ],
+              "frame-ancestors": [
+                "'none'"
+              ],
+              "img-src": [
+                "'self'",
+                "data:"
+              ],
+              "object-src": [
+                "'none'"
+              ],
+              "script-src": [
+                "'self'"
+              ],
+              "script-src-attr": [
+                "'none'"
+              ],
+              "style-src": [
+                "'self'"
+              ],
+              "upgrade-insecure-requests": [],
+              "connect-src": [
+                "'self'",
+                "https://<production-project>.supabase.co"
+              ]
+            },
+            "problems": []
+          }
+        },
+        "problems": {}
+      },
+      "observations": "Production result. Isolated test-environment results are recorded separately (TC-xx-<portal>-nn).",
+      "assertions": [
+        "[PRODUCTION] the effective Content-Security-Policy of the production portals"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T203551Z-G06",
+      "category_id": "TC-46",
+      "scenario_id": "TC-46-PROD-ALL-01",
+      "timestamp": "2026-12-04T20:35:51.988Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET/OPTIONS)",
+      "method": "GET/OPTIONS",
+      "endpoint": "N/A",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET/OPTIONS only; no token, no credentials, no state change; low volume",
+      "http_status": null,
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "[production-verify.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203551Z-G06",
+      "expected": "[PRODUCTION] framing headers of the production portals",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "origins": {
+          "ADM": "https://campuscore-admin-production.up.railway.app",
+          "STU": "https://campuscore-student-production.up.railway.app",
+          "LEC": "https://campuscore-lecturer-production.up.railway.app",
+          "LAB": "https://campuscore-lab-teacher-production.up.railway.app"
+        },
+        "requestsToProductionInThisRun": 64,
+        "userAgent": "campuscore-security-verification/1.0 (read-only)"
+      },
+      "response": {
+        "perPortal": {
+          "ADM": {
+            "rows": {
+              "401": {
+                "status": 401,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              },
+              "/": {
+                "status": 200,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              },
+              "/login": {
+                "status": 200,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              },
+              "/api/health": {
+                "status": 200,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              }
+            },
+            "problems": []
+          },
+          "STU": {
+            "rows": {
+              "401": {
+                "status": 401,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              },
+              "/": {
+                "status": 200,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              },
+              "/login": {
+                "status": 200,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              },
+              "/api/health": {
+                "status": 200,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              }
+            },
+            "problems": []
+          },
+          "LEC": {
+            "rows": {
+              "401": {
+                "status": 401,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              },
+              "/": {
+                "status": 200,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              },
+              "/login": {
+                "status": 200,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              },
+              "/api/health": {
+                "status": 200,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              }
+            },
+            "problems": []
+          },
+          "LAB": {
+            "rows": {
+              "401": {
+                "status": 401,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              },
+              "/": {
+                "status": 200,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              },
+              "/login": {
+                "status": 200,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              },
+              "/api/health": {
+                "status": 200,
+                "frameAncestors": [
+                  "'none'"
+                ],
+                "xFrameOptions": "SAMEORIGIN"
+              }
+            },
+            "problems": []
+          }
+        },
+        "problems": {}
+      },
+      "observations": "Production result. Isolated test-environment results are recorded separately (TC-xx-<portal>-nn).",
+      "assertions": [
+        "[PRODUCTION] framing headers of the production portals"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T203551Z-G06",
+      "category_id": "TC-47",
+      "scenario_id": "TC-47-PROD-ALL-01",
+      "timestamp": "2026-12-04T20:35:51.988Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET/OPTIONS)",
+      "method": "GET/OPTIONS",
+      "endpoint": "N/A",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET/OPTIONS only; no token, no credentials, no state change; low volume",
+      "http_status": null,
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "[production-verify.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203551Z-G06",
+      "expected": "[PRODUCTION] authentication transport of the production portals: no Set-Cookie on any response, cookies ignored (bogus cookie-only credential rejected with 401), no state-changing request is sent",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "origins": {
+          "ADM": "https://campuscore-admin-production.up.railway.app",
+          "STU": "https://campuscore-student-production.up.railway.app",
+          "LEC": "https://campuscore-lecturer-production.up.railway.app",
+          "LAB": "https://campuscore-lab-teacher-production.up.railway.app"
+        },
+        "requestsToProductionInThisRun": 64,
+        "userAgent": "campuscore-security-verification/1.0 (read-only)"
+      },
+      "response": {
+        "perPortal": {
+          "ADM": {
+            "responsesChecked": 8,
+            "setCookieResponses": [],
+            "noToken": 401,
+            "bogusBearer": 401,
+            "bogusCookieOnly": 401,
+            "note": "no credentials of any kind were used; state-changing CSRF attempts are NOT sent to production (isolated test environment only)",
+            "problems": []
+          },
+          "STU": {
+            "responsesChecked": 8,
+            "setCookieResponses": [],
+            "noToken": 401,
+            "bogusBearer": 401,
+            "bogusCookieOnly": 401,
+            "note": "no credentials of any kind were used; state-changing CSRF attempts are NOT sent to production (isolated test environment only)",
+            "problems": []
+          },
+          "LEC": {
+            "responsesChecked": 8,
+            "setCookieResponses": [],
+            "noToken": 401,
+            "bogusBearer": 401,
+            "bogusCookieOnly": 401,
+            "note": "no credentials of any kind were used; state-changing CSRF attempts are NOT sent to production (isolated test environment only)",
+            "problems": []
+          },
+          "LAB": {
+            "responsesChecked": 8,
+            "setCookieResponses": [],
+            "noToken": 401,
+            "bogusBearer": 401,
+            "bogusCookieOnly": 401,
+            "note": "no credentials of any kind were used; state-changing CSRF attempts are NOT sent to production (isolated test environment only)",
+            "problems": []
+          }
+        },
+        "problems": {}
+      },
+      "observations": "Production result. Isolated test-environment results are recorded separately (TC-xx-<portal>-nn).",
+      "assertions": [
+        "[PRODUCTION] authentication transport of the production portals: no Set-Cookie on any response, cookies ignored (bogus cookie-only credential rejected with 401), no state-changing request is sent"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T203551Z-G06",
+      "category_id": "TC-48",
+      "scenario_id": "TC-48-PROD-ALL-01",
+      "timestamp": "2026-12-04T20:35:51.988Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET/OPTIONS)",
+      "method": "GET/OPTIONS",
+      "endpoint": "N/A",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET/OPTIONS only; no token, no credentials, no state change; low volume",
+      "http_status": null,
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "[production-verify.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203551Z-G06",
+      "expected": "[PRODUCTION] cache headers of unauthenticated production responses (shell, assets, 401)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-readonly",
+      "request": {
+        "origins": {
+          "ADM": "https://campuscore-admin-production.up.railway.app",
+          "STU": "https://campuscore-student-production.up.railway.app",
+          "LEC": "https://campuscore-lecturer-production.up.railway.app",
+          "LAB": "https://campuscore-lab-teacher-production.up.railway.app"
+        },
+        "requestsToProductionInThisRun": 64,
+        "userAgent": "campuscore-security-verification/1.0 (read-only)"
+      },
+      "response": {
+        "perPortal": {
+          "ADM": {
+            "rows": {
+              "404": [
+                404,
+                "no-store"
+              ],
+              "shell": [
+                200,
+                "public, max-age=0"
+              ],
+              "login": [
+                200,
+                "public, max-age=0"
+              ],
+              "401 no token": [
+                401,
+                "no-store"
+              ],
+              "401 bad token": [
+                401,
+                "no-store"
+              ],
+              "health": [
+                200,
+                "no-store"
+              ]
+            },
+            "shellEtag": true,
+            "assetCacheControl": "public, max-age=0",
+            "note": "authenticated sensitive responses are NOT requested in production (no token); they are verified in the isolated test environment (TC-48-*-01)",
+            "problems": []
+          },
+          "STU": {
+            "rows": {
+              "404": [
+                404,
+                "no-store"
+              ],
+              "shell": [
+                200,
+                "public, max-age=0"
+              ],
+              "login": [
+                200,
+                "public, max-age=0"
+              ],
+              "401 no token": [
+                401,
+                "no-store"
+              ],
+              "401 bad token": [
+                401,
+                "no-store"
+              ],
+              "health": [
+                200,
+                "no-store"
+              ]
+            },
+            "shellEtag": true,
+            "assetCacheControl": "public, max-age=0",
+            "note": "authenticated sensitive responses are NOT requested in production (no token); they are verified in the isolated test environment (TC-48-*-01)",
+            "problems": []
+          },
+          "LEC": {
+            "rows": {
+              "404": [
+                404,
+                "no-store"
+              ],
+              "shell": [
+                200,
+                "public, max-age=0"
+              ],
+              "login": [
+                200,
+                "public, max-age=0"
+              ],
+              "401 no token": [
+                401,
+                "no-store"
+              ],
+              "401 bad token": [
+                401,
+                "no-store"
+              ],
+              "health": [
+                200,
+                "no-store"
+              ]
+            },
+            "shellEtag": true,
+            "assetCacheControl": "public, max-age=0",
+            "note": "authenticated sensitive responses are NOT requested in production (no token); they are verified in the isolated test environment (TC-48-*-01)",
+            "problems": []
+          },
+          "LAB": {
+            "rows": {
+              "404": [
+                404,
+                "no-store"
+              ],
+              "shell": [
+                200,
+                "public, max-age=0"
+              ],
+              "login": [
+                200,
+                "public, max-age=0"
+              ],
+              "401 no token": [
+                401,
+                "no-store"
+              ],
+              "401 bad token": [
+                401,
+                "no-store"
+              ],
+              "health": [
+                200,
+                "no-store"
+              ]
+            },
+            "shellEtag": true,
+            "assetCacheControl": "public, max-age=0",
+            "note": "authenticated sensitive responses are NOT requested in production (no token); they are verified in the isolated test environment (TC-48-*-01)",
+            "problems": []
+          }
+        },
+        "problems": {}
+      },
+      "observations": "Production result. Isolated test-environment results are recorded separately (TC-xx-<portal>-nn).",
+      "assertions": [
+        "[PRODUCTION] cache headers of unauthenticated production responses (shell, assets, 401)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261204T203551Z-G06",
+      "category_id": "TC-49",
+      "scenario_id": "TC-49-PROD-ALL-01",
+      "timestamp": "2026-12-04T20:35:51.988Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET/OPTIONS)",
+      "method": "GET/OPTIONS",
+      "endpoint": "N/A",
+      "test_conditions": "PRODUCTION (Railway public origins); read-only GET/OPTIONS only; no token, no credentials, no state change; low volume",
+      "http_status": null,
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "[production-verify.mjs]",
+      "evidence_ref": "06-browser-network-security/evidence/execution-logs/RUN-20261204T203551Z-G06",
+      "expected": "[PRODUCTION] error responses of the production portals to safe unauthenticated requests",
+      "actual": "production verification found: {\"ADM\":[\"malformed percent-encoding: status 502\"],\"STU\":[\"malformed percent-encoding: status 502\"],\"LEC\":[\"malformed percent-encoding: status 502\"],\"LAB\":[\"malformed percent-encoding: status 502\"]}",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "production-readonly",
+      "request": {
+        "origins": {
+          "ADM": "https://campuscore-admin-production.up.railway.app",
+          "STU": "https://campuscore-student-production.up.railway.app",
+          "LEC": "https://campuscore-lecturer-production.up.railway.app",
+          "LAB": "https://campuscore-lab-teacher-production.up.railway.app"
+        },
+        "requestsToProductionInThisRun": 64,
+        "userAgent": "campuscore-security-verification/1.0 (read-only)"
+      },
+      "response": {
+        "perPortal": {
+          "ADM": {
+            "rows": [
+              {
+                "case": "no token",
+                "status": 401,
+                "message": "Authentication required.",
+                "leaks": []
+              },
+              {
+                "case": "bogus bearer",
+                "status": 401,
+                "message": "Invalid or expired session. Please log in again.",
+                "leaks": []
+              },
+              {
+                "case": "bogus cookie only",
+                "status": 401,
+                "message": "Authentication required.",
+                "leaks": []
+              },
+              {
+                "case": "unknown route",
+                "status": 404,
+                "message": "Endpoint not found.",
+                "leaks": []
+              },
+              {
+                "case": "malformed percent-encoding",
+                "status": 502,
+                "message": null,
+                "leaks": []
+              },
+              {
+                "case": "encoded traversal",
+                "status": 404,
+                "message": "Endpoint not found.",
+                "leaks": []
+              }
+            ],
+            "problems": [
+              "malformed percent-encoding: status 502"
+            ]
+          },
+          "STU": {
+            "rows": [
+              {
+                "case": "no token",
+                "status": 401,
+                "message": "Authentication required.",
+                "leaks": []
+              },
+              {
+                "case": "bogus bearer",
+                "status": 401,
+                "message": "Invalid or expired session. Please log in again.",
+                "leaks": []
+              },
+              {
+                "case": "bogus cookie only",
+                "status": 401,
+                "message": "Authentication required.",
+                "leaks": []
+              },
+              {
+                "case": "unknown route",
+                "status": 404,
+                "message": "Endpoint not found.",
+                "leaks": []
+              },
+              {
+                "case": "malformed percent-encoding",
+                "status": 502,
+                "message": null,
+                "leaks": []
+              },
+              {
+                "case": "encoded traversal",
+                "status": 404,
+                "message": "Endpoint not found.",
+                "leaks": []
+              }
+            ],
+            "problems": [
+              "malformed percent-encoding: status 502"
+            ]
+          },
+          "LEC": {
+            "rows": [
+              {
+                "case": "no token",
+                "status": 401,
+                "message": "Authentication required.",
+                "leaks": []
+              },
+              {
+                "case": "bogus bearer",
+                "status": 401,
+                "message": "Invalid or expired session. Please log in again.",
+                "leaks": []
+              },
+              {
+                "case": "bogus cookie only",
+                "status": 401,
+                "message": "Authentication required.",
+                "leaks": []
+              },
+              {
+                "case": "unknown route",
+                "status": 404,
+                "message": "Endpoint not found.",
+                "leaks": []
+              },
+              {
+                "case": "malformed percent-encoding",
+                "status": 502,
+                "message": null,
+                "leaks": []
+              },
+              {
+                "case": "encoded traversal",
+                "status": 404,
+                "message": "Endpoint not found.",
+                "leaks": []
+              }
+            ],
+            "problems": [
+              "malformed percent-encoding: status 502"
+            ]
+          },
+          "LAB": {
+            "rows": [
+              {
+                "case": "no token",
+                "status": 401,
+                "message": "Authentication required.",
+                "leaks": []
+              },
+              {
+                "case": "bogus bearer",
+                "status": 401,
+                "message": "Invalid or expired session. Please log in again.",
+                "leaks": []
+              },
+              {
+                "case": "bogus cookie only",
+                "status": 401,
+                "message": "Authentication required.",
+                "leaks": []
+              },
+              {
+                "case": "unknown route",
+                "status": 404,
+                "message": "Endpoint not found.",
+                "leaks": []
+              },
+              {
+                "case": "malformed percent-encoding",
+                "status": 502,
+                "message": null,
+                "leaks": []
+              },
+              {
+                "case": "encoded traversal",
+                "status": 404,
+                "message": "Endpoint not found.",
+                "leaks": []
+              }
+            ],
+            "problems": [
+              "malformed percent-encoding: status 502"
+            ]
+          }
+        },
+        "problems": {
+          "ADM": [
+            "malformed percent-encoding: status 502"
+          ],
+          "STU": [
+            "malformed percent-encoding: status 502"
+          ],
+          "LEC": [
+            "malformed percent-encoding: status 502"
+          ],
+          "LAB": [
+            "malformed percent-encoding: status 502"
+          ]
+        }
+      },
+      "observations": "Production result. Isolated test-environment results are recorded separately (TC-xx-<portal>-nn).",
+      "assertions": [
+        "[PRODUCTION] error responses of the production portals to safe unauthenticated requests"
+      ]
+    }
+  ]
+}

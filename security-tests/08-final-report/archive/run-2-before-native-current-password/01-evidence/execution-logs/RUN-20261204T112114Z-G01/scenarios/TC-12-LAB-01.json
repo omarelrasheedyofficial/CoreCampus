@@ -1,0 +1,19 @@
+{
+  "http_status": 401,
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "authorization": "[REDACTED] token, exp = now-3600s>"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Invalid or expired session. Please log in again."
+    }
+  },
+  "checks": [
+    "status 401"
+  ],
+  "preconditions": "Control TC-12-*-C1 shows the same claims with a future exp are not rejected as invalid."
+}

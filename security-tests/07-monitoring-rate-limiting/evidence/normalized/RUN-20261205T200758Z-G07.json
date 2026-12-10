@@ -1,0 +1,932 @@
+{
+  "run_id": "RUN-20261205T200758Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T20:07:58.968Z",
+  "finished": "2026-12-05T20:09:30.088Z",
+  "runner_notes": [
+    "Targeted retest (--only TC-53-FIX-ALL-01,TC-53-FIX-ADM-01,TC-53-FIX-STU-01,TC-53-FIX-LEC-01,TC-53-FIX-LAB-01,TC-53-FIX-ADM-02,TC-53-FIX-STU-02,TC-53-FIX-LEC-02,TC-53-FIX-LAB-02); other scenarios were not executed in this run and keep their earlier results and run IDs.",
+    "vitest exited 1.",
+    "First candidate integration run: TC-53-FIX-{c}-01 and -02 FAILED because of test defects (own health-probe keys counted, audit query timing/DB clock, shared audit rows); TC-53-FIX-ALL-01 PASS. FAIL records kept."
+  ],
+  "summary": {
+    "PASS": 6,
+    "FAIL": 8,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 9,
+      "PASS": 1,
+      "FAIL": 8,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "FAIL"
+    }
+  },
+  "cleanup": {
+    "otpRowsDeleted": 1,
+    "lockoutRowsDeleted": 1,
+    "auditRowsDeleted": 16,
+    "auditRowsByType": [
+      {
+        "event_type": "login_failed",
+        "n": 8
+      },
+      {
+        "event_type": "unauthenticated_access",
+        "n": 8
+      }
+    ],
+    "seededFixturesAfterCleanup": {
+      "seededusers": 11,
+      "seededcourses": 5,
+      "enrollments": 14
+    },
+    "adminSignInStatus": 200
+  },
+  "egress": {
+    "allowedHosts": [
+      "shared-supabase-pooler-host (test project DB user)"
+    ],
+    "blockedAttempts": 0
+  },
+  "records": [
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-01",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "Preflight: identity and safety: only the isolated test project and loopback are used; production .env files are never loaded; no production request is sent",
+      "actual": "Isolation verified: backends use only the allowlisted test project and loopback; portal .env files (production values) are never loaded; no production request is made by this group.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "guardApi": "ALLOWLISTED"
+      }
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-02",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "Preflight: security-relevant source map (rate limiters: key, store, window, threshold, bound routes; trust proxy; audit-log writers and readers; authentication entry points) derived from source with file hashes",
+      "actual": "Source map derived from all four portals: express-rate-limit v8.7.4 with the shared Redis store in every limiter (config/redis.js, per portal and limiter key prefix, API fails open, authentication/upload/Admin OTP fail closed (503), start-up guard RATE_LIMIT_REQUIRE_REDIS, memory fallback only without REDIS_URL; no production URL in source), window 15 min and unchanged thresholds: apiLimiter 600 on /api, uploadLimiter 40, authLimiter 10 (login-failed, password), Admin OTP route limiter 15 keyed by user; no code path reads or modifies audit_logs (scanner positive control: the INSERT writer is found in every portal); the repository documents no replica count. Saved to evidence/source-map.json.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "identical": true,
+        "scannerControl": true,
+        "sample": {
+          "windowMs": 900000,
+          "limiters": [
+            {
+              "name": "apiLimiter",
+              "store": "api",
+              "limit": 600
+            },
+            {
+              "name": "uploadLimiter",
+              "store": "upload",
+              "limit": 40
+            },
+            {
+              "name": "authLimiter",
+              "store": "auth",
+              "limit": 10
+            }
+          ],
+          "apiLimiterMount": true,
+          "boundTo": {
+            "apiLimiter": [
+              "lecturer-portal/backend/src/app.js:8",
+              "lecturer-portal/backend/src/app.js:35"
+            ],
+            "authLimiter": [
+              "lecturer-portal/backend/src/modules/auth/auth.routes.js:4",
+              "lecturer-portal/backend/src/modules/auth/auth.routes.js:9",
+              "lecturer-portal/backend/src/modules/auth/auth.routes.js:10"
+            ],
+            "uploadLimiter": [
+              "lecturer-portal/backend/src/modules/materials/materials.routes.js:5",
+              "lecturer-portal/backend/src/modules/materials/materials.routes.js:18"
+            ]
+          },
+          "otpLimiter": null,
+          "nonDefaultStore": [
+            "lecturer-portal/backend/src/config/security.js"
+          ],
+          "sharedStore": {
+            "limitersUseSharedStore": true,
+            "failPolicyApiOpen": true,
+            "failPolicyAuthClosed": true,
+            "failPolicyUploadClosed": true,
+            "otpUsesSharedStoreAndFailsClosed": null,
+            "keyPrefixPerPortalAndLimiter": true,
+            "startupGuard": true,
+            "memoryFallbackWithoutRedisUrl": true,
+            "productionUrlInSource": false
+          },
+          "trustProxy": "app.set('trust proxy', trustProxy)",
+          "auditWriters": [
+            "lecturer-portal/backend/src/config/audit.js:21"
+          ],
+          "auditReadersOrModifiers": [],
+          "auditRoutesFound": [],
+          "frontendAuditPages": [],
+          "sqlReferences": [
+            "lecturer-portal/database/migrations/001_initial_schema.sql:175",
+            "lecturer-portal/database/migrations/001_initial_schema.sql:193",
+            "lecturer-portal/database/migrations/001_initial_schema.sql:194",
+            "lecturer-portal/database/migrations/001_initial_schema.sql:210",
+            "lecturer-portal/database/migrations/004_audit_entity_id_text.sql:1"
+          ],
+          "expressRateLimitVersion": "8.7.4"
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-03",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "Preflight: the four real backends start in NODE_ENV=production against the test project and the synthetic accounts sign in",
+      "actual": "The four real backends start in NODE_ENV=production against the test project and the synthetic Admin (with OTP through the loopback sink), Student, Lecturer and Lab Teacher accounts sign in.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "ADM": {
+          "health": 200,
+          "signedIn": true
+        },
+        "STU": {
+          "health": 200,
+          "signedIn": true
+        },
+        "LEC": {
+          "health": 200,
+          "signedIn": true
+        },
+        "LAB": {
+          "health": 200,
+          "signedIn": true
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-04",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "Preflight: audit_logs catalog state in the test project (RLS, privileges of anon/authenticated, dependent views/functions) and row baseline",
+      "actual": "audit_logs catalog recorded: RLS enabled, 0 policies, authenticated privileges select=false insert=false update=false delete=false truncate=false, anon any=false; 0 dependent view/function objects; 0 public functions mention the table; 235 rows at baseline. Judgement is made by TC-52-DB-01/02.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "rel": {
+          "rls": true,
+          "forced": false,
+          "policies": 0,
+          "anon_any": false,
+          "auth_select": false,
+          "auth_insert": false,
+          "auth_update": false,
+          "auth_delete": false,
+          "auth_truncate": false
+        },
+        "dependents": 0,
+        "functions": 0
+      }
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-05",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "Preflight: approved group gate (07), egress guard and cleanup scope",
+      "actual": "Approved group gate satisfied (07 is in approved-groups.json); tests run under the egress guard; cleanup removes audit/OTP rows written during the run.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "approved": true
+      }
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-FIX-ALL-01",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "All portals",
+      "role": "N/A",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/clientip.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "[All portals] Candidate fix (CLIENT_IP_TRUSTED_PROXIES): unit tests of address extraction, forged X-Forwarded-For / X-Real-IP / Forwarded, malformed and missing headers, IPv4 and IPv6, IPv4-mapped peers, refusal of unsafe settings, independent limiter buckets (identical test in the four backends)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "branch": "fix/client-ip-trusted-proxies",
+        "worktree": "G07_PROJECT_ROOT"
+      },
+      "response": {
+        "ADM": {
+          "tests": 10,
+          "pass": 10,
+          "fail": 0
+        },
+        "STU": {
+          "tests": 10,
+          "pass": 10,
+          "fail": 0
+        },
+        "LEC": {
+          "tests": 10,
+          "pass": 10,
+          "fail": 0
+        },
+        "LAB": {
+          "tests": 10,
+          "pass": 10,
+          "fail": 0
+        }
+      },
+      "observations": "Simulated headers on loopback; not an observation of Railway. No Redis involved. LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "10 tests per backend: defaults, valid lists, refusal of unsafe values, extraction, forged headers, malformed headers, IPv4-mapped peer, untrusted peer, bucket independence"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-FIX-ADM-01",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/clientip.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "[Admin] Candidate fix, real backend behind a two-hop edge emulator ([client, edge], X-Real-IP overwritten) and the Redis TEST DOUBLE: default configuration still keys by the edge (defect reproduced, behaviour unchanged); with trusted ranges configured each client has its own bucket, the same client through another edge address keeps its bucket, forged X-Forwarded-For / X-Real-IP / Forwarded / malformed headers do not create or hijack a bucket, IPv6 clients are keyed, and only client keys exist in Redis",
+      "actual": "AssertionError: expected false to be true // Object.is equality\n    at D:/LLMs_system/security-tests/07-monitoring-rate-limiting/tests/clientip.test.mjs:65:69\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "request": {
+        "branch": "fix/client-ip-trusted-proxies",
+        "default": {
+          "remaining": {
+            "A1": 599,
+            "B1": 599,
+            "A2": 598,
+            "B_via_A_edge": 597
+          },
+          "keys": [
+            "127.0.0.1",
+            "198.51.100.81",
+            "198.51.100.82"
+          ]
+        },
+        "trustedRanges": "127.0.0.0/8,198.51.100.0/24",
+        "edgeShape": "X-Forwarded-For = [forged..., client, edge]; X-Real-IP overwritten with the client"
+      },
+      "response": {
+        "A first (edge .81)": {
+          "status": 404,
+          "remaining": 599
+        },
+        "B first (edge .82)": {
+          "status": 404,
+          "remaining": 599
+        },
+        "A second (edge .81)": {
+          "status": 404,
+          "remaining": 598
+        },
+        "A third (edge .99)": {
+          "status": 404,
+          "remaining": 597
+        },
+        "A + forged X-Forwarded-For 192.0.2.10": {
+          "status": 404,
+          "remaining": 596
+        },
+        "A + forged X-Real-IP 192.0.2.20": {
+          "status": 404,
+          "remaining": 595
+        },
+        "A + forged Forwarded for=192.0.2.30": {
+          "status": 404,
+          "remaining": 594
+        },
+        "A + forged XFF inside the edge range": {
+          "status": 404,
+          "remaining": 593
+        },
+        "A + malformed X-Forwarded-For": {
+          "status": 404,
+          "remaining": 592
+        },
+        "A + empty X-Forwarded-For": {
+          "status": 404,
+          "remaining": 591
+        },
+        "IPv6 client first": {
+          "status": 404,
+          "remaining": 599
+        },
+        "IPv6 client + forged XFF": {
+          "status": 404,
+          "remaining": 598
+        },
+        "keys": [
+          "127.0.0.1",
+          "2001:db8:1::/56",
+          "203.0.113.10",
+          "203.0.113.9"
+        ]
+      },
+      "observations": "Simulation of the production chain observed on Admin (F-G07-03 diagnostic). Real Redis behaviour is not covered by this test. LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "default: unchanged, keys are edge addresses and clients share a bucket",
+        "trusted ranges: per-client buckets, same client through three edge addresses keeps one bucket, forged/malformed headers never create or hijack a bucket, Redis holds only client keys"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-FIX-ADM-02",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "POST",
+      "endpoint": "/api/auth/login-failed",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/clientip.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "[Admin] Candidate fix: the audit rows written by POST /api/auth/login-failed and by the unauthenticated-access handler carry the real client address with trusted ranges configured (edge address in the default configuration) and ignore forged headers",
+      "actual": "AssertionError: expected +0 to be 2 // Object.is equality\n    at D:/LLMs_system/security-tests/07-monitoring-rate-limiting/tests/clientip.test.mjs:95:38\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "request": {
+        "sent": [
+          "POST /api/auth/login-failed (client C1)",
+          "POST /api/auth/login-failed (client C2 with forged X-Forwarded-For and X-Real-IP)",
+          "POST /api/auth/password without token (client C1, forged X-Forwarded-For)"
+        ]
+      },
+      "response": {
+        "defaultRows": [],
+        "trustedRows": [
+          {
+            "event_type": "login_failed",
+            "ip": "203.0.113.78",
+            "portal": "admin"
+          }
+        ]
+      },
+      "observations": "Audit rows written during the run are removed by the Group 07 cleanup. LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "default configuration: the audit address is an edge address (defect reproduced)",
+        "trusted ranges: audit address equals the client, forged values never appear"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-FIX-STU-01",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/clientip.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "[Student] Candidate fix, real backend behind a two-hop edge emulator ([client, edge], X-Real-IP overwritten) and the Redis TEST DOUBLE: default configuration still keys by the edge (defect reproduced, behaviour unchanged); with trusted ranges configured each client has its own bucket, the same client through another edge address keeps its bucket, forged X-Forwarded-For / X-Real-IP / Forwarded / malformed headers do not create or hijack a bucket, IPv6 clients are keyed, and only client keys exist in Redis",
+      "actual": "AssertionError: expected false to be true // Object.is equality\n    at D:/LLMs_system/security-tests/07-monitoring-rate-limiting/tests/clientip.test.mjs:65:69\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "request": {
+        "branch": "fix/client-ip-trusted-proxies",
+        "default": {
+          "remaining": {
+            "A1": 599,
+            "B1": 599,
+            "A2": 598,
+            "B_via_A_edge": 597
+          },
+          "keys": [
+            "127.0.0.1",
+            "198.51.100.81",
+            "198.51.100.82"
+          ]
+        },
+        "trustedRanges": "127.0.0.0/8,198.51.100.0/24",
+        "edgeShape": "X-Forwarded-For = [forged..., client, edge]; X-Real-IP overwritten with the client"
+      },
+      "response": {
+        "A first (edge .81)": {
+          "status": 404,
+          "remaining": 599
+        },
+        "B first (edge .82)": {
+          "status": 404,
+          "remaining": 599
+        },
+        "A second (edge .81)": {
+          "status": 404,
+          "remaining": 598
+        },
+        "A third (edge .99)": {
+          "status": 404,
+          "remaining": 597
+        },
+        "A + forged X-Forwarded-For 192.0.2.10": {
+          "status": 404,
+          "remaining": 596
+        },
+        "A + forged X-Real-IP 192.0.2.20": {
+          "status": 404,
+          "remaining": 595
+        },
+        "A + forged Forwarded for=192.0.2.30": {
+          "status": 404,
+          "remaining": 594
+        },
+        "A + forged XFF inside the edge range": {
+          "status": 404,
+          "remaining": 593
+        },
+        "A + malformed X-Forwarded-For": {
+          "status": 404,
+          "remaining": 592
+        },
+        "A + empty X-Forwarded-For": {
+          "status": 404,
+          "remaining": 591
+        },
+        "IPv6 client first": {
+          "status": 404,
+          "remaining": 599
+        },
+        "IPv6 client + forged XFF": {
+          "status": 404,
+          "remaining": 598
+        },
+        "keys": [
+          "127.0.0.1",
+          "2001:db8:1::/56",
+          "203.0.113.10",
+          "203.0.113.9"
+        ]
+      },
+      "observations": "Simulation of the production chain observed on Admin (F-G07-03 diagnostic). Real Redis behaviour is not covered by this test. LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "default: unchanged, keys are edge addresses and clients share a bucket",
+        "trusted ranges: per-client buckets, same client through three edge addresses keeps one bucket, forged/malformed headers never create or hijack a bucket, Redis holds only client keys"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-FIX-STU-02",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "POST",
+      "endpoint": "/api/auth/login-failed",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/clientip.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "[Student] Candidate fix: the audit rows written by POST /api/auth/login-failed and by the unauthenticated-access handler carry the real client address with trusted ranges configured (edge address in the default configuration) and ignore forged headers",
+      "actual": "AssertionError: expected +0 to be 2 // Object.is equality\n    at D:/LLMs_system/security-tests/07-monitoring-rate-limiting/tests/clientip.test.mjs:95:38\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "request": {
+        "sent": [
+          "POST /api/auth/login-failed (client C1)",
+          "POST /api/auth/login-failed (client C2 with forged X-Forwarded-For and X-Real-IP)",
+          "POST /api/auth/password without token (client C1, forged X-Forwarded-For)"
+        ]
+      },
+      "response": {
+        "defaultRows": [],
+        "trustedRows": [
+          {
+            "event_type": "login_failed",
+            "ip": "203.0.113.77",
+            "portal": "student"
+          },
+          {
+            "event_type": "login_failed",
+            "ip": "203.0.113.78",
+            "portal": "student"
+          }
+        ]
+      },
+      "observations": "Audit rows written during the run are removed by the Group 07 cleanup. LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "default configuration: the audit address is an edge address (defect reproduced)",
+        "trusted ranges: audit address equals the client, forged values never appear"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-FIX-LEC-01",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/clientip.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "[Lecturer] Candidate fix, real backend behind a two-hop edge emulator ([client, edge], X-Real-IP overwritten) and the Redis TEST DOUBLE: default configuration still keys by the edge (defect reproduced, behaviour unchanged); with trusted ranges configured each client has its own bucket, the same client through another edge address keeps its bucket, forged X-Forwarded-For / X-Real-IP / Forwarded / malformed headers do not create or hijack a bucket, IPv6 clients are keyed, and only client keys exist in Redis",
+      "actual": "AssertionError: expected false to be true // Object.is equality\n    at D:/LLMs_system/security-tests/07-monitoring-rate-limiting/tests/clientip.test.mjs:65:69\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "request": {
+        "branch": "fix/client-ip-trusted-proxies",
+        "default": {
+          "remaining": {
+            "A1": 599,
+            "B1": 599,
+            "A2": 598,
+            "B_via_A_edge": 597
+          },
+          "keys": [
+            "127.0.0.1",
+            "198.51.100.81",
+            "198.51.100.82"
+          ]
+        },
+        "trustedRanges": "127.0.0.0/8,198.51.100.0/24",
+        "edgeShape": "X-Forwarded-For = [forged..., client, edge]; X-Real-IP overwritten with the client"
+      },
+      "response": {
+        "A first (edge .81)": {
+          "status": 404,
+          "remaining": 599
+        },
+        "B first (edge .82)": {
+          "status": 404,
+          "remaining": 599
+        },
+        "A second (edge .81)": {
+          "status": 404,
+          "remaining": 598
+        },
+        "A third (edge .99)": {
+          "status": 404,
+          "remaining": 597
+        },
+        "A + forged X-Forwarded-For 192.0.2.10": {
+          "status": 404,
+          "remaining": 596
+        },
+        "A + forged X-Real-IP 192.0.2.20": {
+          "status": 404,
+          "remaining": 595
+        },
+        "A + forged Forwarded for=192.0.2.30": {
+          "status": 404,
+          "remaining": 594
+        },
+        "A + forged XFF inside the edge range": {
+          "status": 404,
+          "remaining": 593
+        },
+        "A + malformed X-Forwarded-For": {
+          "status": 404,
+          "remaining": 592
+        },
+        "A + empty X-Forwarded-For": {
+          "status": 404,
+          "remaining": 591
+        },
+        "IPv6 client first": {
+          "status": 404,
+          "remaining": 599
+        },
+        "IPv6 client + forged XFF": {
+          "status": 404,
+          "remaining": 598
+        },
+        "keys": [
+          "127.0.0.1",
+          "2001:db8:1::/56",
+          "203.0.113.10",
+          "203.0.113.9"
+        ]
+      },
+      "observations": "Simulation of the production chain observed on Admin (F-G07-03 diagnostic). Real Redis behaviour is not covered by this test. LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "default: unchanged, keys are edge addresses and clients share a bucket",
+        "trusted ranges: per-client buckets, same client through three edge addresses keeps one bucket, forged/malformed headers never create or hijack a bucket, Redis holds only client keys"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-FIX-LEC-02",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "POST",
+      "endpoint": "/api/auth/login-failed",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/clientip.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "[Lecturer] Candidate fix: the audit rows written by POST /api/auth/login-failed and by the unauthenticated-access handler carry the real client address with trusted ranges configured (edge address in the default configuration) and ignore forged headers",
+      "actual": "AssertionError: expected +0 to be 2 // Object.is equality\n    at D:/LLMs_system/security-tests/07-monitoring-rate-limiting/tests/clientip.test.mjs:95:38\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "request": {
+        "sent": [
+          "POST /api/auth/login-failed (client C1)",
+          "POST /api/auth/login-failed (client C2 with forged X-Forwarded-For and X-Real-IP)",
+          "POST /api/auth/password without token (client C1, forged X-Forwarded-For)"
+        ]
+      },
+      "response": {
+        "defaultRows": [],
+        "trustedRows": [
+          {
+            "event_type": "login_failed",
+            "ip": "203.0.113.77",
+            "portal": "lecturer"
+          },
+          {
+            "event_type": "login_failed",
+            "ip": "203.0.113.78",
+            "portal": "lecturer"
+          }
+        ]
+      },
+      "observations": "Audit rows written during the run are removed by the Group 07 cleanup. LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "default configuration: the audit address is an edge address (defect reproduced)",
+        "trusted ranges: audit address equals the client, forged values never appear"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-FIX-LAB-01",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/clientip.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "[Lab Teacher] Candidate fix, real backend behind a two-hop edge emulator ([client, edge], X-Real-IP overwritten) and the Redis TEST DOUBLE: default configuration still keys by the edge (defect reproduced, behaviour unchanged); with trusted ranges configured each client has its own bucket, the same client through another edge address keeps its bucket, forged X-Forwarded-For / X-Real-IP / Forwarded / malformed headers do not create or hijack a bucket, IPv6 clients are keyed, and only client keys exist in Redis",
+      "actual": "AssertionError: expected false to be true // Object.is equality\n    at D:/LLMs_system/security-tests/07-monitoring-rate-limiting/tests/clientip.test.mjs:65:69\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "request": {
+        "branch": "fix/client-ip-trusted-proxies",
+        "default": {
+          "remaining": {
+            "A1": 599,
+            "B1": 599,
+            "A2": 598,
+            "B_via_A_edge": 597
+          },
+          "keys": [
+            "127.0.0.1",
+            "198.51.100.81",
+            "198.51.100.82"
+          ]
+        },
+        "trustedRanges": "127.0.0.0/8,198.51.100.0/24",
+        "edgeShape": "X-Forwarded-For = [forged..., client, edge]; X-Real-IP overwritten with the client"
+      },
+      "response": {
+        "A first (edge .81)": {
+          "status": 404,
+          "remaining": 599
+        },
+        "B first (edge .82)": {
+          "status": 404,
+          "remaining": 599
+        },
+        "A second (edge .81)": {
+          "status": 404,
+          "remaining": 598
+        },
+        "A third (edge .99)": {
+          "status": 404,
+          "remaining": 597
+        },
+        "A + forged X-Forwarded-For 192.0.2.10": {
+          "status": 404,
+          "remaining": 596
+        },
+        "A + forged X-Real-IP 192.0.2.20": {
+          "status": 404,
+          "remaining": 595
+        },
+        "A + forged Forwarded for=192.0.2.30": {
+          "status": 404,
+          "remaining": 594
+        },
+        "A + forged XFF inside the edge range": {
+          "status": 404,
+          "remaining": 593
+        },
+        "A + malformed X-Forwarded-For": {
+          "status": 404,
+          "remaining": 592
+        },
+        "A + empty X-Forwarded-For": {
+          "status": 404,
+          "remaining": 591
+        },
+        "IPv6 client first": {
+          "status": 404,
+          "remaining": 599
+        },
+        "IPv6 client + forged XFF": {
+          "status": 404,
+          "remaining": 598
+        },
+        "keys": [
+          "127.0.0.1",
+          "2001:db8:1::/56",
+          "203.0.113.10",
+          "203.0.113.9"
+        ]
+      },
+      "observations": "Simulation of the production chain observed on Admin (F-G07-03 diagnostic). Real Redis behaviour is not covered by this test. LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "default: unchanged, keys are edge addresses and clients share a bucket",
+        "trusted ranges: per-client buckets, same client through three edge addresses keeps one bucket, forged/malformed headers never create or hijack a bucket, Redis holds only client keys"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T200758Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-FIX-LAB-02",
+      "timestamp": "2026-12-05T20:07:58.968Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "POST",
+      "endpoint": "/api/auth/login-failed",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/clientip.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T200758Z-G07",
+      "expected": "[Lab Teacher] Candidate fix: the audit rows written by POST /api/auth/login-failed and by the unauthenticated-access handler carry the real client address with trusted ranges configured (edge address in the default configuration) and ignore forged headers",
+      "actual": "AssertionError: expected +0 to be 2 // Object.is equality\n    at D:/LLMs_system/security-tests/07-monitoring-rate-limiting/tests/clientip.test.mjs:95:38\n    at async file:///D:/LLMs_system/security-tests/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "vitest",
+      "request": {
+        "sent": [
+          "POST /api/auth/login-failed (client C1)",
+          "POST /api/auth/login-failed (client C2 with forged X-Forwarded-For and X-Real-IP)",
+          "POST /api/auth/password without token (client C1, forged X-Forwarded-For)"
+        ]
+      },
+      "response": {
+        "defaultRows": [],
+        "trustedRows": [
+          {
+            "event_type": "login_failed",
+            "ip": "203.0.113.77",
+            "portal": "lab-teacher"
+          },
+          {
+            "event_type": "login_failed",
+            "ip": "203.0.113.78",
+            "portal": "lab-teacher"
+          }
+        ]
+      },
+      "observations": "Audit rows written during the run are removed by the Group 07 cleanup. LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "default configuration: the audit address is an edge address (defect reproduced)",
+        "trusted ranges: audit address equals the client, forged values never appear"
+      ]
+    }
+  ]
+}

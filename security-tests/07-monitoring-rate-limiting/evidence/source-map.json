@@ -1,0 +1,299 @@
+{
+  "derivedFromSource": true,
+  "portals": {
+    "ADM": {
+      "windowMs": 900000,
+      "limiters": [
+        {
+          "name": "apiLimiter",
+          "store": "api",
+          "limit": 600
+        },
+        {
+          "name": "uploadLimiter",
+          "store": "upload",
+          "limit": 40
+        },
+        {
+          "name": "authLimiter",
+          "store": "auth",
+          "limit": 10
+        }
+      ],
+      "apiLimiterMount": true,
+      "boundTo": {
+        "apiLimiter": [
+          "admin-portal/backend/src/app.js:8",
+          "admin-portal/backend/src/app.js:39"
+        ],
+        "authLimiter": [
+          "admin-portal/backend/src/modules/auth/auth.routes.js:4",
+          "admin-portal/backend/src/modules/auth/auth.routes.js:8",
+          "admin-portal/backend/src/modules/auth/auth.routes.js:9"
+        ],
+        "uploadLimiter": []
+      },
+      "otpLimiter": {
+        "file": "admin-portal/backend/src/modules/auth/emailOtp.routes.js",
+        "limit": 15,
+        "keyGenerator": "req.auth.authUserId",
+        "standardHeaders": false,
+        "customMessage": true
+      },
+      "nonDefaultStore": [
+        "admin-portal/backend/src/config/security.js",
+        "admin-portal/backend/src/modules/auth/emailOtp.routes.js"
+      ],
+      "sharedStore": {
+        "limitersUseSharedStore": true,
+        "failPolicyApiOpen": true,
+        "failPolicyAuthClosed": true,
+        "failPolicyUploadClosed": true,
+        "otpUsesSharedStoreAndFailsClosed": true,
+        "keyPrefixPerPortalAndLimiter": true,
+        "startupGuard": true,
+        "memoryFallbackWithoutRedisUrl": true,
+        "productionUrlInSource": false
+      },
+      "trustProxy": "app.set('trust proxy', 1)",
+      "auditWriters": [
+        "admin-portal/backend/src/config/audit.js:21"
+      ],
+      "auditReadersOrModifiers": [],
+      "auditRoutesFound": [],
+      "frontendAuditPages": [],
+      "sqlReferences": [
+        "admin-portal/database/migrations/001_initial_schema.sql:175",
+        "admin-portal/database/migrations/001_initial_schema.sql:193",
+        "admin-portal/database/migrations/001_initial_schema.sql:194",
+        "admin-portal/database/migrations/001_initial_schema.sql:210",
+        "admin-portal/database/migrations/004_audit_entity_id_text.sql:1"
+      ],
+      "expressRateLimitVersion": "8.7.4"
+    },
+    "STU": {
+      "windowMs": 900000,
+      "limiters": [
+        {
+          "name": "apiLimiter",
+          "store": "api",
+          "limit": 600
+        },
+        {
+          "name": "uploadLimiter",
+          "store": "upload",
+          "limit": 40
+        },
+        {
+          "name": "authLimiter",
+          "store": "auth",
+          "limit": 10
+        }
+      ],
+      "apiLimiterMount": true,
+      "boundTo": {
+        "apiLimiter": [
+          "student-portal/backend/src/app.js:8",
+          "student-portal/backend/src/app.js:36"
+        ],
+        "authLimiter": [
+          "student-portal/backend/src/modules/auth/auth.routes.js:4",
+          "student-portal/backend/src/modules/auth/auth.routes.js:9",
+          "student-portal/backend/src/modules/auth/auth.routes.js:10"
+        ],
+        "uploadLimiter": [
+          "student-portal/backend/src/modules/submissions/submissions.routes.js:5",
+          "student-portal/backend/src/modules/submissions/submissions.routes.js:11"
+        ]
+      },
+      "otpLimiter": null,
+      "nonDefaultStore": [
+        "student-portal/backend/src/config/security.js"
+      ],
+      "sharedStore": {
+        "limitersUseSharedStore": true,
+        "failPolicyApiOpen": true,
+        "failPolicyAuthClosed": true,
+        "failPolicyUploadClosed": true,
+        "otpUsesSharedStoreAndFailsClosed": null,
+        "keyPrefixPerPortalAndLimiter": true,
+        "startupGuard": true,
+        "memoryFallbackWithoutRedisUrl": true,
+        "productionUrlInSource": false
+      },
+      "trustProxy": "app.set('trust proxy', 1)",
+      "auditWriters": [
+        "student-portal/backend/src/config/audit.js:21"
+      ],
+      "auditReadersOrModifiers": [],
+      "auditRoutesFound": [],
+      "frontendAuditPages": [],
+      "sqlReferences": [
+        "student-portal/database/migrations/001_initial_schema.sql:175",
+        "student-portal/database/migrations/001_initial_schema.sql:193",
+        "student-portal/database/migrations/001_initial_schema.sql:194",
+        "student-portal/database/migrations/001_initial_schema.sql:210",
+        "student-portal/database/migrations/004_audit_entity_id_text.sql:1"
+      ],
+      "expressRateLimitVersion": "8.7.4"
+    },
+    "LEC": {
+      "windowMs": 900000,
+      "limiters": [
+        {
+          "name": "apiLimiter",
+          "store": "api",
+          "limit": 600
+        },
+        {
+          "name": "uploadLimiter",
+          "store": "upload",
+          "limit": 40
+        },
+        {
+          "name": "authLimiter",
+          "store": "auth",
+          "limit": 10
+        }
+      ],
+      "apiLimiterMount": true,
+      "boundTo": {
+        "apiLimiter": [
+          "lecturer-portal/backend/src/app.js:8",
+          "lecturer-portal/backend/src/app.js:36"
+        ],
+        "authLimiter": [
+          "lecturer-portal/backend/src/modules/auth/auth.routes.js:4",
+          "lecturer-portal/backend/src/modules/auth/auth.routes.js:9",
+          "lecturer-portal/backend/src/modules/auth/auth.routes.js:10"
+        ],
+        "uploadLimiter": [
+          "lecturer-portal/backend/src/modules/materials/materials.routes.js:5",
+          "lecturer-portal/backend/src/modules/materials/materials.routes.js:18"
+        ]
+      },
+      "otpLimiter": null,
+      "nonDefaultStore": [
+        "lecturer-portal/backend/src/config/security.js"
+      ],
+      "sharedStore": {
+        "limitersUseSharedStore": true,
+        "failPolicyApiOpen": true,
+        "failPolicyAuthClosed": true,
+        "failPolicyUploadClosed": true,
+        "otpUsesSharedStoreAndFailsClosed": null,
+        "keyPrefixPerPortalAndLimiter": true,
+        "startupGuard": true,
+        "memoryFallbackWithoutRedisUrl": true,
+        "productionUrlInSource": false
+      },
+      "trustProxy": "app.set('trust proxy', 1)",
+      "auditWriters": [
+        "lecturer-portal/backend/src/config/audit.js:21"
+      ],
+      "auditReadersOrModifiers": [],
+      "auditRoutesFound": [],
+      "frontendAuditPages": [],
+      "sqlReferences": [
+        "lecturer-portal/database/migrations/001_initial_schema.sql:175",
+        "lecturer-portal/database/migrations/001_initial_schema.sql:193",
+        "lecturer-portal/database/migrations/001_initial_schema.sql:194",
+        "lecturer-portal/database/migrations/001_initial_schema.sql:210",
+        "lecturer-portal/database/migrations/004_audit_entity_id_text.sql:1"
+      ],
+      "expressRateLimitVersion": "8.7.4"
+    },
+    "LAB": {
+      "windowMs": 900000,
+      "limiters": [
+        {
+          "name": "apiLimiter",
+          "store": "api",
+          "limit": 600
+        },
+        {
+          "name": "uploadLimiter",
+          "store": "upload",
+          "limit": 40
+        },
+        {
+          "name": "authLimiter",
+          "store": "auth",
+          "limit": 10
+        }
+      ],
+      "apiLimiterMount": true,
+      "boundTo": {
+        "apiLimiter": [
+          "lab-teacher-portal/backend/src/app.js:8",
+          "lab-teacher-portal/backend/src/app.js:36"
+        ],
+        "authLimiter": [
+          "lab-teacher-portal/backend/src/modules/auth/auth.routes.js:4",
+          "lab-teacher-portal/backend/src/modules/auth/auth.routes.js:9",
+          "lab-teacher-portal/backend/src/modules/auth/auth.routes.js:10"
+        ],
+        "uploadLimiter": [
+          "lab-teacher-portal/backend/src/modules/materials/materials.routes.js:5",
+          "lab-teacher-portal/backend/src/modules/materials/materials.routes.js:18"
+        ]
+      },
+      "otpLimiter": null,
+      "nonDefaultStore": [
+        "lab-teacher-portal/backend/src/config/security.js"
+      ],
+      "sharedStore": {
+        "limitersUseSharedStore": true,
+        "failPolicyApiOpen": true,
+        "failPolicyAuthClosed": true,
+        "failPolicyUploadClosed": true,
+        "otpUsesSharedStoreAndFailsClosed": null,
+        "keyPrefixPerPortalAndLimiter": true,
+        "startupGuard": true,
+        "memoryFallbackWithoutRedisUrl": true,
+        "productionUrlInSource": false
+      },
+      "trustProxy": "app.set('trust proxy', 1)",
+      "auditWriters": [
+        "lab-teacher-portal/backend/src/config/audit.js:21"
+      ],
+      "auditReadersOrModifiers": [],
+      "auditRoutesFound": [],
+      "frontendAuditPages": [],
+      "sqlReferences": [
+        "lab-teacher-portal/database/migrations/001_initial_schema.sql:175",
+        "lab-teacher-portal/database/migrations/001_initial_schema.sql:193",
+        "lab-teacher-portal/database/migrations/001_initial_schema.sql:194",
+        "lab-teacher-portal/database/migrations/001_initial_schema.sql:210",
+        "lab-teacher-portal/database/migrations/004_audit_entity_id_text.sql:1"
+      ],
+      "expressRateLimitVersion": "8.7.4"
+    }
+  },
+  "fileHashes": {
+    "ADM": {
+      "security": "c6f0623e37f7b14d",
+      "app": "432ddbd0a5647b7c",
+      "audit": "11956afe534c6f21"
+    },
+    "STU": {
+      "security": "c6f0623e37f7b14d",
+      "app": "9a6902d8b7ad90c3",
+      "audit": "11956afe534c6f21"
+    },
+    "LEC": {
+      "security": "c6f0623e37f7b14d",
+      "app": "907870f091ec1f25",
+      "audit": "11956afe534c6f21"
+    },
+    "LAB": {
+      "security": "c6f0623e37f7b14d",
+      "app": "c703a4c8743db431",
+      "audit": "11956afe534c6f21"
+    }
+  },
+  "securityConfigIdenticalAcrossPortals": true,
+  "scannerPositiveControl_auditWriterFoundInEveryPortal": true,
+  "railwayDocsMentionReplicasOrScaling": false,
+  "note": "After the F-G07-01 remediation every limiter uses the shared Redis store (config/redis.js) with the prefix cc:rl:<portal>:<limiter>:, fails open and falls back to the in-process MemoryStore only when REDIS_URL is unset. The original in-memory source map is preserved in RUN-20261204T211301Z-G07."
+}

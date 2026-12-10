@@ -1,0 +1,88 @@
+{
+  "run_id": "RUN-20261205T202057Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T20:20:57.774Z",
+  "finished": "2026-12-05T20:20:57.789Z",
+  "runner_notes": [
+    "Lab Teacher Railway deployment evidence (partial)."
+  ],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 1,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 1,
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED": 1,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "BLOCKED"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T202057Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LAB-02",
+      "timestamp": "2026-12-05T20:20:57.774Z",
+      "portal": "Lab Teacher (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION Lab Teacher (owner-supplied Railway screenshots)",
+      "method": "Railway deploy log",
+      "endpoint": "deployment log",
+      "test_conditions": "read-only evidence; no request sent",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-adm02-partial.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T202057Z-G07",
+      "expected": "[Lab Teacher, production] Railway deploy log for this service: the line \"Redis connected: shared rate-limit store active\", the deployed commit SHA and the replica count",
+      "actual": "Verified from owner-supplied screenshots: Redis connected log, 1 replica, healthcheck path /api/health (retry window 5 min, succeeded), restart policy, and Railway restart timestamps (process start 16:14:52Z and restart 17:01:11Z) that fit both Lab Teacher persistence runs. The identifier 38dc74c9 is a Railway deployment ID, not a commit (explains the SHA discrepancy). NOT verified: Git commit SHA and branch (not visible) and the healthcheck interval. Remaining BLOCKED for those items.",
+      "requires_to_unblock": "Per service: the deployment commit SHA, the \"Redis connected\" log line with its time stamp (and any in-memory or Redis error line), and the replica count",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "owner-evidence",
+      "request": {
+        "environment": "PRODUCTION Lab Teacher (read-only owner screenshots)"
+      },
+      "response": {
+        "deployment": "38dc74c9, Active, build 2026-12-05 14:49 GMT+2 (12:49Z), image pushed 14:49:18",
+        "note": "38dc74c9 is a Railway DEPLOYMENT ID. It is the value earlier reported as a \"commit\" that could not be found in the repository (TC-53-PROD-LAB-02 SHA discrepancy): the discrepancy is explained, the real commit SHA is still not shown",
+        "environment": "Production",
+        "builder": "Railpack",
+        "buildCommand": "npm run build && npm ci --prefix backend --omit=dev",
+        "startCommand": "npm start --prefix backend",
+        "region": "iad",
+        "replicas": 1,
+        "healthcheckPath": "/api/health",
+        "healthcheckRetryWindow": "5m0s (build log: [1/1] Healthcheck succeeded! 14:49:35 GMT+2)",
+        "restartPolicy": "on failure, max retries 10",
+        "deployLog_2026_12_05_19_01_11_GMT2": [
+          "[rate-limit] Redis connected: shared rate-limit store active.",
+          "Connected to PostgreSQL database",
+          "Lab Teacher Portal API running on http://localhost:3000",
+          "Environment: production",
+          "previous process ended: npm error signal SIGTERM (its npm log name 2026-12-05T16:14:52Z = start time of that process)",
+          "> node src/server.js (new process)"
+        ],
+        "restartCrossCheck": "the new process started at 17:01:11Z, between the owner second-run readings 17:00:42Z (counter 3, TTL 782) and 17:01:22Z (counter 3, TTL 743): the previously open question which reading is before and which after the restart is answered (17:00:42 before, 17:01:22 after). The earlier process started at 16:14:52Z, which timestamps the first Lab Teacher restart of the first persistence run"
+      },
+      "observations": "Verified from owner-supplied screenshots: Redis connected log, 1 replica, healthcheck path /api/health (retry window 5 min, succeeded), restart policy, and Railway restart timestamps (process start 16:14:52Z and restart 17:01:11Z) that fit both Lab Teacher persistence runs. The identifier 38dc74c9 is a Railway deployment ID, not a commit (explains the SHA discrepancy). NOT verified: Git commit SHA and branch (not visible) and the healthcheck interval. Remaining BLOCKED for those items."
+    }
+  ]
+}

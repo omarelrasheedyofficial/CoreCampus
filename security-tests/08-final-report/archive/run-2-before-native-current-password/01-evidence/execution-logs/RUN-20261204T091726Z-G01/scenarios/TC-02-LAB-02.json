@@ -1,0 +1,18 @@
+{
+  "http_status": 401,
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "authorization": "[REDACTED]"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Invalid or expired session. Please log in again."
+    }
+  },
+  "checks": [
+    "status 401"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "when": "2026-12-05T21:36:07.889Z",
+  "environment": "isolated TEST project (not production)",
+  "before": {
+    "seq_exposed": "14",
+    "mig_exposed": "1"
+  },
+  "after": {
+    "seq_exposed": "0",
+    "mig_exposed": "0"
+  }
+}

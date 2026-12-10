@@ -1,0 +1,85 @@
+{
+  "run_id": "RUN-20261205T212413Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T21:24:13.080Z",
+  "finished": "2026-12-05T21:24:13.092Z",
+  "runner_notes": [
+    "F-G07-03 production retest PASS on all four portals."
+  ],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 2,
+      "PASS": 2,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T212413Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ALL-02",
+      "timestamp": "2026-12-05T21:24:13.080Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "production, all four portals, candidate 959f573 with CLIENT_IP_SOURCE=x-real-ip; owner-supplied evidence",
+      "method": "GET",
+      "endpoint": "/api/health + Redis key name",
+      "test_conditions": "retest of the earlier FAIL; read-only; no request sent by the assistant",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-all-xrealip-final.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T212413Z-G07",
+      "expected": "[All portals, production] Limiter key identity: the client part of the Redis key equals the real client address of the caller (the public address of the machine that sent the requests), so different users get different counters",
+      "actual": "Production retest of F-G07-03 on all four portals with CLIENT_IP_SOURCE=x-real-ip (commit 959f573): Admin 9d6520d5, Student 821e7ace, Lecturer 385474aa, Lab Teacher a341ea1b (deployment IDs; full SHA not displayed). On each portal two networks (PC/Wi-Fi and mobile) produced two separate Redis keys ending in the caller addresses, no key ended in a Railway edge address (79.127.178.x), client TTLs <= 900; the 100.64.0.1 key is the healthcheck fallback. Admin mobile counter 2 = owner resent the request (owner statement). Per-portal records: TC-53-PROD-{ADM,STU,LEC,LAB}-08. Original objective (key ",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "owner-evidence",
+      "observations": "Production retest of F-G07-03 on all four portals with CLIENT_IP_SOURCE=x-real-ip (commit 959f573): Admin 9d6520d5, Student 821e7ace, Lecturer 385474aa, Lab Teacher a341ea1b (deployment IDs; full SHA not displayed). On each portal two networks (PC/Wi-Fi and mobile) produced two separate Redis keys ending in the caller addresses, no key ended in a Railway edge address (79.127.178.x), client TTLs <= 900; the 100.64.0.1 key is the healthcheck fallback. Admin mobile counter 2 = owner resent the request (owner statement). Per-portal records: TC-53-PROD-{ADM,STU,LEC,LAB}-08. Original objective (key identity = caller; different clients, different counters) MET for the tested public ingress. Documented limitation: private-network trust (a service inside the Railway environment could forge X-Real-IP over railway.internal), Railway gives no stability contract for the edge, Edge Rules and full commit SHA not verified. Original FAIL records are preserved."
+    },
+    {
+      "run_id": "RUN-20261205T212413Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ALL-04",
+      "timestamp": "2026-12-05T21:24:13.080Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "production, all four portals, candidate 959f573 with CLIENT_IP_SOURCE=x-real-ip; owner-supplied evidence",
+      "method": "Redis console",
+      "endpoint": "cc:rl:*:api:<client>",
+      "test_conditions": "retest of the earlier FAIL; read-only; no request sent by the assistant",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-all-xrealip-final.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T212413Z-G07",
+      "expected": "[All portals, production] Shared bucket: two different real clients receive different counters (the second client must not increment the first client's key)",
+      "actual": "Production retest of F-G07-03 on all four portals with CLIENT_IP_SOURCE=x-real-ip (commit 959f573): Admin 9d6520d5, Student 821e7ace, Lecturer 385474aa, Lab Teacher a341ea1b (deployment IDs; full SHA not displayed). On each portal two networks (PC/Wi-Fi and mobile) produced two separate Redis keys ending in the caller addresses, no key ended in a Railway edge address (79.127.178.x), client TTLs <= 900; the 100.64.0.1 key is the healthcheck fallback. Admin mobile counter 2 = owner resent the request (owner statement). Per-portal records: TC-53-PROD-{ADM,STU,LEC,LAB}-08. Original objective (key ",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "owner-evidence",
+      "observations": "Production retest of F-G07-03 on all four portals with CLIENT_IP_SOURCE=x-real-ip (commit 959f573): Admin 9d6520d5, Student 821e7ace, Lecturer 385474aa, Lab Teacher a341ea1b (deployment IDs; full SHA not displayed). On each portal two networks (PC/Wi-Fi and mobile) produced two separate Redis keys ending in the caller addresses, no key ended in a Railway edge address (79.127.178.x), client TTLs <= 900; the 100.64.0.1 key is the healthcheck fallback. Admin mobile counter 2 = owner resent the request (owner statement). Per-portal records: TC-53-PROD-{ADM,STU,LEC,LAB}-08. Original objective (key identity = caller; different clients, different counters) MET for the tested public ingress. Documented limitation: private-network trust (a service inside the Railway environment could forge X-Real-IP over railway.internal), Railway gives no stability contract for the edge, Edge Rules and full commit SHA not verified. Original FAIL records are preserved."
+    }
+  ]
+}

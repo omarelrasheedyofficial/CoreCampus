@@ -1,0 +1,71 @@
+{
+  "recordedAt": "2026-12-05T22:58:43.076Z",
+  "node": "v22.19.0",
+  "fixes": {
+    "FIX-01 password symbol rule (validation.js)": true,
+    "FIX-02 Auth error codes (identity.js)": true,
+    "FIX-03 sanitised Supabase messages (password.service.js)": true,
+    "FIX-04 OTP lockout message (emailOtp.service.js)": true,
+    "FIX-06 no err.message detail (error.middleware.js, 4 portals)": true,
+    "FIX-07 reset error mapping (users.service.js)": true,
+    "migration 005 file present (OTP lockout)": true
+  },
+  "adminHashes": {
+    "admin-portal/backend/src/utils/validation.js": "26a2d4598e308431",
+    "admin-portal/backend/src/modules/users/users.service.js": "3954c932ee01c37e",
+    "admin-portal/backend/src/modules/sections/sections.service.js": "8cafea9e42703902",
+    "admin-portal/backend/src/modules/enrollments/enrollments.service.js": "bf0dafd8337f61b7",
+    "admin-portal/backend/src/modules/courses/courses.service.js": "d4e95b0dce8a1a60",
+    "admin-portal/backend/src/modules/semesters/semesters.service.js": "5d8c3f96e1ae40d2",
+    "admin-portal/backend/src/middleware/error.middleware.js": "8111273b199cdfcd"
+  },
+  "teacherHashes": {
+    "lecturer-portal/backend/src/modules/assignments/assignments.service.js": "3b065d325b07c7fc",
+    "lab-teacher-portal/backend/src/modules/assignments/assignments.service.js": "3b065d325b07c7fc",
+    "lecturer-portal/backend/src/modules/grading/grading.service.js": "1cb7d69235fb79fb",
+    "lab-teacher-portal/backend/src/modules/grading/grading.service.js": "1cb7d69235fb79fb",
+    "lecturer-portal/backend/src/modules/announcements/announcements.service.js": "38bddb2803e60a52",
+    "lab-teacher-portal/backend/src/modules/announcements/announcements.service.js": "38bddb2803e60a52",
+    "lecturer-portal/backend/src/modules/materials/materials.service.js": "abf9470e09d37178",
+    "lab-teacher-portal/backend/src/modules/materials/materials.service.js": "4c4081033391dd48"
+  },
+  "studentHashes": {
+    "student-portal/backend/src/modules/submissions/submissions.service.js": "fbf931bc83c8ce8e",
+    "student-portal/backend/src/modules/assignments/assignments.service.js": "01b4a7228a1b5f23",
+    "student-portal/backend/src/modules/courses/courses.service.js": "237c904c4a1687fd"
+  },
+  "derivedRules": {
+    "bodyLimit": "100kb",
+    "semesterName": 60,
+    "courseCode": "[A-Z0-9-]{2,20}",
+    "courseTitle": 200,
+    "courseDescription": 2000,
+    "sectionName": 50,
+    "assignmentTitle": 200,
+    "instructions": 5000,
+    "announcementTitle": 200,
+    "announcementMessage": 5000,
+    "feedback": 5000,
+    "materialTitle": 200,
+    "phone": "+?[0-9]{1,15}",
+    "academicYear": "1..7 (Admin profile)",
+    "grade": "0..100, max two decimals",
+    "enrollmentStatuses": [
+      "active",
+      "dropped",
+      "completed"
+    ],
+    "dueDateYears": "2000..2100, future on create",
+    "fullName": 150,
+    "universityId": 30,
+    "employeeNumber": 30,
+    "major": 120,
+    "department": 120,
+    "academicTitle": 60
+  },
+  "driftState": {
+    "s1Aligned": true,
+    "s2Aligned": true,
+    "writtenAt": "2026-12-05T22:58:17.599Z"
+  }
+}

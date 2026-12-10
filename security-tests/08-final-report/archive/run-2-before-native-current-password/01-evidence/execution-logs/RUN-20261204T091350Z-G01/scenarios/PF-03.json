@@ -1,0 +1,7 @@
+{
+  "actual": "Egress guard did not block: CONNECTED",
+  "observations": {
+    "childOutput": "CONNECTED"
+  },
+  "checks": []
+}

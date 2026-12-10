@@ -1,0 +1,10 @@
+{
+  "actual": "public.check_session_activity(p_session_id, p_user_id) is ABSENT (pg_proc rows: 0; PostgREST 404 PGRST202). All four backends call it in authenticate() after JWT verification, so every authenticated success path returns 503. Required: an approved SQL definition applied to the TEST project only (not recreated from guesses).",
+  "observations": {
+    "pgProcRows": 0,
+    "rpcStatus": 404,
+    "rpcCode": "PGRST202",
+    "otpFunctionsPresent": "0/2 (issue_email_otp, verify_email_otp; relevant to Group 02)"
+  },
+  "checks": []
+}

@@ -1,0 +1,19 @@
+{
+  "http_status": 401,
+  "request": {
+    "method": "GET",
+    "path": "/api/users",
+    "authorization": "[REDACTED]"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Authentication required."
+    }
+  },
+  "checks": [
+    "status === 401",
+    "route exists behind authenticate (not 404)"
+  ]
+}

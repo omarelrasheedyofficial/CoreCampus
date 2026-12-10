@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+# raw runner output, screenshots, traces and logs may contain sensitive data
+**/evidence/execution-logs/
+**/evidence/screenshots/
+**/evidence/*.trace.zip
+08-final-report/results.*
+08-final-report/report.html
+
+.runtime/

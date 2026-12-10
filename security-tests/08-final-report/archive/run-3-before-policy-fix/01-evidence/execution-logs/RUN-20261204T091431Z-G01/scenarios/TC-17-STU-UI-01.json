@@ -1,0 +1,24 @@
+{
+  "http_status": "A:200 B-after-A-logout:200",
+  "request": {
+    "action": "three isolated browser contexts: A signs in as identity 1, B as identity 2, C never signs in",
+    "identities": [
+      "student1@campuscore.test",
+      "student2@campuscore.test"
+    ]
+  },
+  "response": {
+    "contextAEmail": "student1@campuscore.test",
+    "contextBEmail": "student2@campuscore.test",
+    "distinctUsers": true,
+    "freshContextSessions": 0,
+    "freshContextRedirectedToLogin": true,
+    "bStillValidAfterAEnded": true
+  },
+  "checks": [
+    "each context holds only its own identity",
+    "a fresh context has no session and is sent to /login",
+    "ending A does not end B"
+  ],
+  "observations": "No documented policy prohibits simultaneous sessions (portal text only describes a 60-minute away timeout and sign-out of other devices after a password change); independence is the asserted behaviour."
+}

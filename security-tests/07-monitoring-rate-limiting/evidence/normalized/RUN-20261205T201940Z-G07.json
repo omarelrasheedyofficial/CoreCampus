@@ -1,0 +1,684 @@
+{
+  "run_id": "RUN-20261205T201940Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T20:19:40.777Z",
+  "finished": "2026-12-05T20:20:35.521Z",
+  "runner_notes": [
+    "Targeted retest (--only TC-53-ADM-01,TC-53-STU-01,TC-53-LEC-01,TC-53-LAB-01,TC-53-STU-04); other scenarios were not executed in this run and keep their earlier results and run IDs.",
+    "Rerun of the five regression scenarios (frontend dist linked, DNS back): all PASS."
+  ],
+  "summary": {
+    "PASS": 10,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 5,
+      "PASS": 5,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": {
+    "otpRowsDeleted": 1,
+    "lockoutRowsDeleted": 1,
+    "auditRowsDeleted": 0,
+    "auditRowsByType": [],
+    "seededFixturesAfterCleanup": {
+      "seededusers": 11,
+      "seededcourses": 5,
+      "enrollments": 14
+    },
+    "adminSignInStatus": 200
+  },
+  "egress": {
+    "allowedHosts": [
+      "test-project-api-host",
+      "shared-supabase-pooler-host (test project DB user)"
+    ],
+    "blockedAttempts": 0
+  },
+  "records": [
+    {
+      "run_id": "RUN-20261205T201940Z-G07",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-01",
+      "timestamp": "2026-12-05T20:19:40.777Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201940Z-G07",
+      "expected": "Preflight: identity and safety: only the isolated test project and loopback are used; production .env files are never loaded; no production request is sent",
+      "actual": "Isolation verified: backends use only the allowlisted test project and loopback; portal .env files (production values) are never loaded; no production request is made by this group.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "guardApi": "ALLOWLISTED"
+      }
+    },
+    {
+      "run_id": "RUN-20261205T201940Z-G07",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-02",
+      "timestamp": "2026-12-05T20:19:40.777Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201940Z-G07",
+      "expected": "Preflight: security-relevant source map (rate limiters: key, store, window, threshold, bound routes; trust proxy; audit-log writers and readers; authentication entry points) derived from source with file hashes",
+      "actual": "Source map derived from all four portals: express-rate-limit v8.7.4 with the shared Redis store in every limiter (config/redis.js, per portal and limiter key prefix, API fails open, authentication/upload/Admin OTP fail closed (503), start-up guard RATE_LIMIT_REQUIRE_REDIS, memory fallback only without REDIS_URL; no production URL in source), window 15 min and unchanged thresholds: apiLimiter 600 on /api, uploadLimiter 40, authLimiter 10 (login-failed, password), Admin OTP route limiter 15 keyed by user; no code path reads or modifies audit_logs (scanner positive control: the INSERT writer is found in every portal); the repository documents no replica count. Saved to evidence/source-map.json.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "identical": true,
+        "scannerControl": true,
+        "sample": {
+          "windowMs": 900000,
+          "limiters": [
+            {
+              "name": "apiLimiter",
+              "store": "api",
+              "limit": 600
+            },
+            {
+              "name": "uploadLimiter",
+              "store": "upload",
+              "limit": 40
+            },
+            {
+              "name": "authLimiter",
+              "store": "auth",
+              "limit": 10
+            }
+          ],
+          "apiLimiterMount": true,
+          "boundTo": {
+            "apiLimiter": [
+              "lecturer-portal/backend/src/app.js:8",
+              "lecturer-portal/backend/src/app.js:35"
+            ],
+            "authLimiter": [
+              "lecturer-portal/backend/src/modules/auth/auth.routes.js:4",
+              "lecturer-portal/backend/src/modules/auth/auth.routes.js:9",
+              "lecturer-portal/backend/src/modules/auth/auth.routes.js:10"
+            ],
+            "uploadLimiter": [
+              "lecturer-portal/backend/src/modules/materials/materials.routes.js:5",
+              "lecturer-portal/backend/src/modules/materials/materials.routes.js:18"
+            ]
+          },
+          "otpLimiter": null,
+          "nonDefaultStore": [
+            "lecturer-portal/backend/src/config/security.js"
+          ],
+          "sharedStore": {
+            "limitersUseSharedStore": true,
+            "failPolicyApiOpen": true,
+            "failPolicyAuthClosed": true,
+            "failPolicyUploadClosed": true,
+            "otpUsesSharedStoreAndFailsClosed": null,
+            "keyPrefixPerPortalAndLimiter": true,
+            "startupGuard": true,
+            "memoryFallbackWithoutRedisUrl": true,
+            "productionUrlInSource": false
+          },
+          "trustProxy": "app.set('trust proxy', trustProxy)",
+          "auditWriters": [
+            "lecturer-portal/backend/src/config/audit.js:21"
+          ],
+          "auditReadersOrModifiers": [],
+          "auditRoutesFound": [],
+          "frontendAuditPages": [],
+          "sqlReferences": [
+            "lecturer-portal/database/migrations/001_initial_schema.sql:175",
+            "lecturer-portal/database/migrations/001_initial_schema.sql:193",
+            "lecturer-portal/database/migrations/001_initial_schema.sql:194",
+            "lecturer-portal/database/migrations/001_initial_schema.sql:210",
+            "lecturer-portal/database/migrations/004_audit_entity_id_text.sql:1"
+          ],
+          "expressRateLimitVersion": "8.7.4"
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T201940Z-G07",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-03",
+      "timestamp": "2026-12-05T20:19:40.777Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201940Z-G07",
+      "expected": "Preflight: the four real backends start in NODE_ENV=production against the test project and the synthetic accounts sign in",
+      "actual": "The four real backends start in NODE_ENV=production against the test project and the synthetic Admin (with OTP through the loopback sink), Student, Lecturer and Lab Teacher accounts sign in.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "ADM": {
+          "health": 200,
+          "signedIn": true
+        },
+        "STU": {
+          "health": 200,
+          "signedIn": true
+        },
+        "LEC": {
+          "health": 200,
+          "signedIn": true
+        },
+        "LAB": {
+          "health": 200,
+          "signedIn": true
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T201940Z-G07",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-04",
+      "timestamp": "2026-12-05T20:19:40.777Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201940Z-G07",
+      "expected": "Preflight: audit_logs catalog state in the test project (RLS, privileges of anon/authenticated, dependent views/functions) and row baseline",
+      "actual": "audit_logs catalog recorded: RLS enabled, 0 policies, authenticated privileges select=false insert=false update=false delete=false truncate=false, anon any=false; 0 dependent view/function objects; 0 public functions mention the table; 235 rows at baseline. Judgement is made by TC-52-DB-01/02.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "rel": {
+          "rls": true,
+          "forced": false,
+          "policies": 0,
+          "anon_any": false,
+          "auth_select": false,
+          "auth_insert": false,
+          "auth_update": false,
+          "auth_delete": false,
+          "auth_truncate": false
+        },
+        "dependents": 0,
+        "functions": 0
+      }
+    },
+    {
+      "run_id": "RUN-20261205T201940Z-G07",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-05",
+      "timestamp": "2026-12-05T20:19:40.777Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201940Z-G07",
+      "expected": "Preflight: approved group gate (07), egress guard and cleanup scope",
+      "actual": "Approved group gate satisfied (07 is in approved-groups.json); tests run under the egress guard; cleanup removes audit/OTP rows written during the run.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "approved": true
+      }
+    },
+    {
+      "run_id": "RUN-20261205T201940Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-ADM-01",
+      "timestamp": "2026-12-05T20:19:40.777Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "GET/POST/DELETE/OPTIONS",
+      "endpoint": "/api/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/ratelimit.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201940Z-G07",
+      "expected": "[Admin] API limiter (600 requests / 15 min / client on /api): below the limit requests succeed, the 601st is refused with 429 and a JSON message, RateLimit/Retry-After headers are present, every HTTP method and equivalent path form counts against the same bucket, the static SPA is not an API route",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "route": "/api/ratelimit-probe (unknown /api route: limiter runs, handler is cheap)",
+        "requestsSent": 614
+      },
+      "response": {
+        "configuredLimit": 600,
+        "windowPolicy": "600;w=900",
+        "firstRemainingAfterFirstRequest": 597,
+        "acceptedBeforeFirst429": 598,
+        "statusesBelowLimit": {
+          "404": 598,
+          "429": 1
+        },
+        "belowLimitFirstStatus": 404,
+        "the429": {
+          "status": 429,
+          "body": {
+            "success": false,
+            "message": "Too many requests. Please wait a few minutes and try again."
+          },
+          "headers": {
+            "ratelimit": "limit=600, remaining=0, reset=899",
+            "ratelimit-policy": "600;w=900",
+            "retry-after": "899",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "retryAfterSeconds": 899
+        },
+        "afterExhaustionByVariant": {
+          "GET": 429,
+          "POST": 429,
+          "PUT": 429,
+          "PATCH": 429,
+          "DELETE": 429,
+          "upper-case /API": 429,
+          "double slash": 429,
+          "trailing slash": 429,
+          "real route /api/health": 429,
+          "real route /api/auth/me (no token)": 429,
+          "OPTIONS": 204,
+          "HEAD": 429
+        },
+        "notBypassedBy": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "upper-case /API",
+          "double slash",
+          "trailing slash",
+          "real route /api/health",
+          "real route /api/auth/me (no token)",
+          "HEAD"
+        ],
+        "spaStatus": {
+          "/": 200,
+          "/login": 200
+        },
+        "legacyHeaders": false
+      },
+      "observations": "Key = [REDACTED] IP (express-rate-limit default). OPTIONS/HEAD results are recorded, not asserted (CORS middleware answers preflights before the limiter). Static files are not limited (not an API). LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "requests below the limit are accepted (404 from the unknown route) and RateLimit headers count down",
+        "the request after the 600th is refused with HTTP 429, JSON body {success:false,message}, RateLimit and RateLimit-Policy (600;w=900) headers and Retry-After",
+        "the boundary is exact: accepted requests = remaining announced by the first response + 1, so total = 600",
+        "GET/POST/PUT/PATCH/DELETE, upper-case /API, double slash and trailing slash all hit the same bucket; real /api routes are refused too",
+        "the SPA/static files are not an API route and stay available"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T201940Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-STU-01",
+      "timestamp": "2026-12-05T20:19:40.777Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "GET/POST/DELETE/OPTIONS",
+      "endpoint": "/api/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/ratelimit.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201940Z-G07",
+      "expected": "[Student] API limiter (600 requests / 15 min / client on /api): below the limit requests succeed, the 601st is refused with 429 and a JSON message, RateLimit/Retry-After headers are present, every HTTP method and equivalent path form counts against the same bucket, the static SPA is not an API route",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "route": "/api/ratelimit-probe (unknown /api route: limiter runs, handler is cheap)",
+        "requestsSent": 614
+      },
+      "response": {
+        "configuredLimit": 600,
+        "windowPolicy": "600;w=900",
+        "firstRemainingAfterFirstRequest": 597,
+        "acceptedBeforeFirst429": 598,
+        "statusesBelowLimit": {
+          "404": 598,
+          "429": 1
+        },
+        "belowLimitFirstStatus": 404,
+        "the429": {
+          "status": 429,
+          "body": {
+            "success": false,
+            "message": "Too many requests. Please wait a few minutes and try again."
+          },
+          "headers": {
+            "ratelimit": "limit=600, remaining=0, reset=898",
+            "ratelimit-policy": "600;w=900",
+            "retry-after": "898",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "retryAfterSeconds": 898
+        },
+        "afterExhaustionByVariant": {
+          "GET": 429,
+          "POST": 429,
+          "PUT": 429,
+          "PATCH": 429,
+          "DELETE": 429,
+          "upper-case /API": 429,
+          "double slash": 429,
+          "trailing slash": 429,
+          "real route /api/health": 429,
+          "real route /api/auth/me (no token)": 429,
+          "OPTIONS": 204,
+          "HEAD": 429
+        },
+        "notBypassedBy": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "upper-case /API",
+          "double slash",
+          "trailing slash",
+          "real route /api/health",
+          "real route /api/auth/me (no token)",
+          "HEAD"
+        ],
+        "spaStatus": {
+          "/": 200,
+          "/login": 200
+        },
+        "legacyHeaders": false
+      },
+      "observations": "Key = [REDACTED] IP (express-rate-limit default). OPTIONS/HEAD results are recorded, not asserted (CORS middleware answers preflights before the limiter). Static files are not limited (not an API). LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "requests below the limit are accepted (404 from the unknown route) and RateLimit headers count down",
+        "the request after the 600th is refused with HTTP 429, JSON body {success:false,message}, RateLimit and RateLimit-Policy (600;w=900) headers and Retry-After",
+        "the boundary is exact: accepted requests = remaining announced by the first response + 1, so total = 600",
+        "GET/POST/PUT/PATCH/DELETE, upper-case /API, double slash and trailing slash all hit the same bucket; real /api routes are refused too",
+        "the SPA/static files are not an API route and stay available"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T201940Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-STU-04",
+      "timestamp": "2026-12-05T20:19:40.777Z",
+      "portal": "Student",
+      "role": "student",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "GET",
+      "endpoint": "/api/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/ratelimit.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201940Z-G07",
+      "expected": "[Student] Shared state: an API limit exhausted on one instance must also apply to a second instance of the same portal (two real processes)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "steps": [
+          "start two instances of the portal",
+          "exhaust the API limit on instance A",
+          "send the same client's request to instance B"
+        ]
+      },
+      "response": {
+        "instanceA": {
+          "exhausted": 429,
+          "next": 429
+        },
+        "instanceB": {
+          "status": 429,
+          "remaining": 0,
+          "limit": 600
+        }
+      },
+      "observations": "Counters are kept in the shared Redis store (REDIS_URL = loopback TEST Redis, key prefix cc:rl:<portal>:<limiter>:), so an exhausted limit survives a process restart and applies to every instance of the same portal. Original failing evidence (in-memory store): RUN-20261204T211301Z-G07. LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "expected property: when the portal runs more than one instance the limit is shared"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T201940Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-LEC-01",
+      "timestamp": "2026-12-05T20:19:40.777Z",
+      "portal": "Lecturer",
+      "role": "lecturer",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "GET/POST/DELETE/OPTIONS",
+      "endpoint": "/api/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/ratelimit.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201940Z-G07",
+      "expected": "[Lecturer] API limiter (600 requests / 15 min / client on /api): below the limit requests succeed, the 601st is refused with 429 and a JSON message, RateLimit/Retry-After headers are present, every HTTP method and equivalent path form counts against the same bucket, the static SPA is not an API route",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "route": "/api/ratelimit-probe (unknown /api route: limiter runs, handler is cheap)",
+        "requestsSent": 614
+      },
+      "response": {
+        "configuredLimit": 600,
+        "windowPolicy": "600;w=900",
+        "firstRemainingAfterFirstRequest": 597,
+        "acceptedBeforeFirst429": 598,
+        "statusesBelowLimit": {
+          "404": 598,
+          "429": 1
+        },
+        "belowLimitFirstStatus": 404,
+        "the429": {
+          "status": 429,
+          "body": {
+            "success": false,
+            "message": "Too many requests. Please wait a few minutes and try again."
+          },
+          "headers": {
+            "ratelimit": "limit=600, remaining=0, reset=899",
+            "ratelimit-policy": "600;w=900",
+            "retry-after": "899",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "retryAfterSeconds": 899
+        },
+        "afterExhaustionByVariant": {
+          "GET": 429,
+          "POST": 429,
+          "PUT": 429,
+          "PATCH": 429,
+          "DELETE": 429,
+          "upper-case /API": 429,
+          "double slash": 429,
+          "trailing slash": 429,
+          "real route /api/health": 429,
+          "real route /api/auth/me (no token)": 429,
+          "OPTIONS": 204,
+          "HEAD": 429
+        },
+        "notBypassedBy": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "upper-case /API",
+          "double slash",
+          "trailing slash",
+          "real route /api/health",
+          "real route /api/auth/me (no token)",
+          "HEAD"
+        ],
+        "spaStatus": {
+          "/": 200,
+          "/login": 200
+        },
+        "legacyHeaders": false
+      },
+      "observations": "Key = [REDACTED] IP (express-rate-limit default). OPTIONS/HEAD results are recorded, not asserted (CORS middleware answers preflights before the limiter). Static files are not limited (not an API). LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "requests below the limit are accepted (404 from the unknown route) and RateLimit headers count down",
+        "the request after the 600th is refused with HTTP 429, JSON body {success:false,message}, RateLimit and RateLimit-Policy (600;w=900) headers and Retry-After",
+        "the boundary is exact: accepted requests = remaining announced by the first response + 1, so total = 600",
+        "GET/POST/PUT/PATCH/DELETE, upper-case /API, double slash and trailing slash all hit the same bucket; real /api routes are refused too",
+        "the SPA/static files are not an API route and stay available"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T201940Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-LAB-01",
+      "timestamp": "2026-12-05T20:19:40.777Z",
+      "portal": "Lab Teacher",
+      "role": "lab_teacher",
+      "environment": "isolated: CANDIDATE branch fix/client-ip-trusted-proxies + real backends + Redis TEST DOUBLE (not real Redis)",
+      "method": "GET/POST/DELETE/OPTIONS",
+      "endpoint": "/api/*",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[07-monitoring-rate-limiting/tests/ratelimit.test.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T201940Z-G07",
+      "expected": "[Lab Teacher] API limiter (600 requests / 15 min / client on /api): below the limit requests succeed, the 601st is refused with 429 and a JSON message, RateLimit/Retry-After headers are present, every HTTP method and equivalent path form counts against the same bucket, the static SPA is not an API route",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "vitest",
+      "request": {
+        "route": "/api/ratelimit-probe (unknown /api route: limiter runs, handler is cheap)",
+        "requestsSent": 614
+      },
+      "response": {
+        "configuredLimit": 600,
+        "windowPolicy": "600;w=900",
+        "firstRemainingAfterFirstRequest": 597,
+        "acceptedBeforeFirst429": 598,
+        "statusesBelowLimit": {
+          "404": 598,
+          "429": 1
+        },
+        "belowLimitFirstStatus": 404,
+        "the429": {
+          "status": 429,
+          "body": {
+            "success": false,
+            "message": "Too many requests. Please wait a few minutes and try again."
+          },
+          "headers": {
+            "ratelimit": "limit=600, remaining=0, reset=899",
+            "ratelimit-policy": "600;w=900",
+            "retry-after": "899",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "retryAfterSeconds": 899
+        },
+        "afterExhaustionByVariant": {
+          "GET": 429,
+          "POST": 429,
+          "PUT": 429,
+          "PATCH": 429,
+          "DELETE": 429,
+          "upper-case /API": 429,
+          "double slash": 429,
+          "trailing slash": 429,
+          "real route /api/health": 429,
+          "real route /api/auth/me (no token)": 429,
+          "OPTIONS": 204,
+          "HEAD": 429
+        },
+        "notBypassedBy": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "upper-case /API",
+          "double slash",
+          "trailing slash",
+          "real route /api/health",
+          "real route /api/auth/me (no token)",
+          "HEAD"
+        ],
+        "spaStatus": {
+          "/": 200,
+          "/login": 200
+        },
+        "legacyHeaders": false
+      },
+      "observations": "Key = [REDACTED] IP (express-rate-limit default). OPTIONS/HEAD results are recorded, not asserted (CORS middleware answers preflights before the limiter). Static files are not limited (not an API). LABEL (added after the run): executed against the CANDIDATE branch fix/client-ip-trusted-proxies (git worktree via G07_PROJECT_ROOT) with the shared store being the LOCAL NODE REDIS TEST DOUBLE (not real Redis).",
+      "assertions": [
+        "requests below the limit are accepted (404 from the unknown route) and RateLimit headers count down",
+        "the request after the 600th is refused with HTTP 429, JSON body {success:false,message}, RateLimit and RateLimit-Policy (600;w=900) headers and Retry-After",
+        "the boundary is exact: accepted requests = remaining announced by the first response + 1, so total = 600",
+        "GET/POST/PUT/PATCH/DELETE, upper-case /API, double slash and trailing slash all hit the same bucket; real /api routes are refused too",
+        "the SPA/static files are not an API route and stay available"
+      ]
+    }
+  ]
+}

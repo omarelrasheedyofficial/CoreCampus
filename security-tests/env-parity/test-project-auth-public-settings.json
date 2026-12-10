@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "disable_signup": false,
+  "mailer_autoconfirm": false,
+  "phone_autoconfirm": false,
+  "sms_provider": "twilio",
+  "saml_enabled": false,
+  "enabled_external_providers": [
+    "email"
+  ],
+  "other_keys": [
+    "saml_private_key_next_configured",
+    "passkeys_enabled"
+  ]
+}

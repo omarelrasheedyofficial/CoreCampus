@@ -1,0 +1,20 @@
+{
+  "http_status": 200,
+  "request": {
+    "method": "PUT",
+    "path": "/auth/v1/user",
+    "body": "{ password: <new strong value> } (no current password supplied) with a fresh session token"
+  },
+  "response": {
+    "update": {
+      "status": 200
+    },
+    "loginWithNewPassword": 200,
+    "loginWithOldPassword": 400
+  },
+  "checks": [
+    "password change without current-password verification is rejected by Auth"
+  ],
+  "observations": "A fresh Supabase session changed the account password with NO current-password check, directly against Auth. The backend control (POST /api/auth/password verifies the current password) can be bypassed by any signed-in user (or anyone holding a stolen access token). Supabase \"secure password change\" only forces re-authentication when the session is older than 24 h. Test project Auth settings may differ from production.",
+  "severity_note": "Candidate vulnerability (current-password control bypass); production Auth configuration unverified. Account restored."
+}

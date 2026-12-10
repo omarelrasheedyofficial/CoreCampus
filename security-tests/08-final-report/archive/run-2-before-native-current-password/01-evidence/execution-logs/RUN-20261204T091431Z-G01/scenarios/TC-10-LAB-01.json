@@ -1,0 +1,36 @@
+{
+  "http_status": "204,204,400",
+  "request": {
+    "method": "POST",
+    "path": "/api/auth/login-failed",
+    "cases": [
+      "existing account email",
+      "unknown email",
+      "malformed email (validation control)"
+    ]
+  },
+  "response": {
+    "known": {
+      "status": 204,
+      "body": "",
+      "contentType": null
+    },
+    "unknown": {
+      "status": 204,
+      "body": "",
+      "contentType": null
+    },
+    "malformed": {
+      "status": 400,
+      "body": "{\"success\":false,\"message\":\"A valid email address is required.\"}",
+      "contentType": "application/json; charset=utf-8"
+    },
+    "auditRowsAdded": 2
+  },
+  "checks": [
+    "known and unknown emails get byte-identical responses",
+    "endpoint is live: audit rows were written to the TEST database",
+    "malformed email is rejected 400 (validation reachable)"
+  ],
+  "observations": "Rows written here live only in the test project and are removed by the Group 01 cleanup step. Rate-limit behaviour is out of scope (Group 07)."
+}

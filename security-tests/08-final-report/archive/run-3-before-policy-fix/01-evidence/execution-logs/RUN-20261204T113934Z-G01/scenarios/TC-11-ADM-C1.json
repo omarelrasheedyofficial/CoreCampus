@@ -1,0 +1,22 @@
+{
+  "http_status": 200,
+  "request": {
+    "method": "POST",
+    "path": "/api/auth/password",
+    "body": "{currentPassword:[REDACTED], newPassword:[REDACTED] strong)}"
+  },
+  "response": {
+    "status": 200,
+    "message": "Password changed.",
+    "newPasswordSignsIn": true,
+    "oldPasswordRejected": true,
+    "sharedPasswordRestoredStatus": 200
+  },
+  "checks": [
+    "correct current password returns 200",
+    "new password signs in",
+    "old password no longer signs in",
+    "test harness restored the provisioned password"
+  ],
+  "observations": "Control for TC-11-*-01: proves the 400s there come from the current-password check, not from a dead endpoint or strict policy."
+}

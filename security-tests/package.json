@@ -1,0 +1,26 @@
+{
+    "name": "campuscore-security-tests",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "CampusCore automated security test workspace (KH6000CMD). Isolated from application dependencies.",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "security:setup": "node shared/reporting/run.mjs --group 00",
+        "security:test": "node shared/reporting/run.mjs",
+        "security:test:all": "node shared/reporting/run.mjs --all",
+        "security:report": "node shared/reporting/report.mjs",
+        "security:guard-check": "node shared/config/guard-cli.mjs",
+        "security:provision": "node shared/provision/provision.mjs"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.65.2",
+        "express": "^5.3.0",
+        "jose": "^6.2.19",
+        "pg": "^8.23.1",
+        "supertest": "^7.3.2",
+        "vitest": "^5.1.2"
+    }
+}

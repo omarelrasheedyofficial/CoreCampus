@@ -1,0 +1,23 @@
+{
+  "request": {
+    "action": "sign in at the Student portal origin, then visit Lecturer, Lab Teacher and Admin portal origins in the same browser context"
+  },
+  "response": {
+    "LEC": {
+      "sessionsVisible": 0,
+      "redirectedToLogin": true
+    },
+    "LAB": {
+      "sessionsVisible": 0,
+      "redirectedToLogin": true
+    },
+    "ADM": {
+      "sessionsVisible": 0,
+      "redirectedToLogin": true
+    }
+  },
+  "checks": [
+    "no session visible at other portal origins",
+    "each redirects to its own /login"
+  ]
+}

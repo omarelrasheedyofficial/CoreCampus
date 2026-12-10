@@ -1,0 +1,19 @@
+{
+  "http_status": 401,
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "authorization": "[REDACTED] <same claims, signed by TRUSTED key>"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Session expired. Please log in again."
+    }
+  },
+  "checks": [
+    "trusted-key token is NOT rejected with the invalid-JWT 401"
+  ],
+  "observations": "Downstream HTTP 401 \"Session expired. Please log in again.\" (503 = check_session_activity missing). Proves the 401s in TC-03-*-01..05 come from signature checking, not from claims/fixture."
+}

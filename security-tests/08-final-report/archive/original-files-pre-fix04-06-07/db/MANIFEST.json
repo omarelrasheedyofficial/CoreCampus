@@ -1,0 +1,7 @@
+{
+  "note": "public.issue_email_otp / verify_email_otp as they were in the TEST project (== production snapshot) before FIX-04",
+  "sha256": {
+    "issue_email_otp": "01f6fe4a57807de700ac0c93f35f12064c67c8ab077708122c2df7407c06971f",
+    "verify_email_otp": "2f21d0f08be29aedef4a4cdb56226a26b30ff79fc4823c68575e2bc8c9186db0"
+  }
+}

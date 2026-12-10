@@ -1,0 +1,26 @@
+{
+  "http_status": 400,
+  "request": {
+    "method": "POST",
+    "path": "/api/auth/password",
+    "body": "{currentPassword:[REDACTED], newPassword:[REDACTED] strong)}"
+  },
+  "response": {
+    "wrong": {
+      "status": 400,
+      "message": "Your current password is incorrect."
+    },
+    "missing": {
+      "status": 400,
+      "message": "Enter your current password."
+    },
+    "originalPasswordStillWorks": true,
+    "requestedPasswordWorks": false
+  },
+  "checks": [
+    "wrong current password returns 400",
+    "missing current password returns 400",
+    "original password still signs in",
+    "requested new password does not sign in"
+  ]
+}

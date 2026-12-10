@@ -1,0 +1,343 @@
+{
+  "mode": "dry-run",
+  "statements": 18,
+  "target": {
+    "db": "postgres",
+    "users": 11
+  },
+  "nullStaff": {
+    "lec": 0,
+    "lab": 0
+  },
+  "before": [
+    {
+      "table_name": "announcements",
+      "column_name": "title",
+      "len": 200,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "assignments",
+      "column_name": "assignment_type",
+      "len": 10,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "assignments",
+      "column_name": "title",
+      "len": 200,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "course_materials",
+      "column_name": "title",
+      "len": 200,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "course_code",
+      "len": 20,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "title",
+      "len": 200,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "lab_sections",
+      "column_name": "lab_teacher_staff_id",
+      "len": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "lab_sections",
+      "column_name": "section_name",
+      "len": 50,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "lecture_sections",
+      "column_name": "lecturer_staff_id",
+      "len": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "lecture_sections",
+      "column_name": "section_name",
+      "len": 50,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "roles",
+      "column_name": "role_name",
+      "len": 30,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "semesters",
+      "column_name": "name",
+      "len": 60,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "staff",
+      "column_name": "academic_title",
+      "len": 60,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "staff",
+      "column_name": "department",
+      "len": 120,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "staff",
+      "column_name": "employee_number",
+      "len": 30,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "students",
+      "column_name": "major",
+      "len": 120,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "students",
+      "column_name": "university_id",
+      "len": 30,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "users",
+      "column_name": "full_name",
+      "len": 150,
+      "is_nullable": "NO"
+    }
+  ],
+  "dry-runAfter": [
+    {
+      "table_name": "announcements",
+      "column_name": "title",
+      "len": 255,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "assignments",
+      "column_name": "assignment_type",
+      "len": 30,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "assignments",
+      "column_name": "title",
+      "len": 255,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "course_materials",
+      "column_name": "title",
+      "len": 255,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "course_code",
+      "len": 50,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "title",
+      "len": 255,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "lab_sections",
+      "column_name": "lab_teacher_staff_id",
+      "len": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "lab_sections",
+      "column_name": "section_name",
+      "len": 100,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "lecture_sections",
+      "column_name": "lecturer_staff_id",
+      "len": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "lecture_sections",
+      "column_name": "section_name",
+      "len": 100,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "roles",
+      "column_name": "role_name",
+      "len": 50,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "semesters",
+      "column_name": "name",
+      "len": 100,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "staff",
+      "column_name": "academic_title",
+      "len": 100,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "staff",
+      "column_name": "department",
+      "len": 150,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "staff",
+      "column_name": "employee_number",
+      "len": 50,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "students",
+      "column_name": "major",
+      "len": 150,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "students",
+      "column_name": "university_id",
+      "len": 50,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "users",
+      "column_name": "full_name",
+      "len": 255,
+      "is_nullable": "NO"
+    }
+  ],
+  "final": [
+    {
+      "table_name": "announcements",
+      "column_name": "title",
+      "len": 200,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "assignments",
+      "column_name": "assignment_type",
+      "len": 10,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "assignments",
+      "column_name": "title",
+      "len": 200,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "course_materials",
+      "column_name": "title",
+      "len": 200,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "course_code",
+      "len": 20,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "courses",
+      "column_name": "title",
+      "len": 200,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "lab_sections",
+      "column_name": "lab_teacher_staff_id",
+      "len": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "lab_sections",
+      "column_name": "section_name",
+      "len": 50,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "lecture_sections",
+      "column_name": "lecturer_staff_id",
+      "len": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "lecture_sections",
+      "column_name": "section_name",
+      "len": 50,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "roles",
+      "column_name": "role_name",
+      "len": 30,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "semesters",
+      "column_name": "name",
+      "len": 60,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "staff",
+      "column_name": "academic_title",
+      "len": 60,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "staff",
+      "column_name": "department",
+      "len": 120,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "staff",
+      "column_name": "employee_number",
+      "len": 30,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "students",
+      "column_name": "major",
+      "len": 120,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "students",
+      "column_name": "university_id",
+      "len": 30,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "users",
+      "column_name": "full_name",
+      "len": 150,
+      "is_nullable": "NO"
+    }
+  ],
+  "ok": true
+}

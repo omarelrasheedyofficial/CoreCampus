@@ -1,0 +1,395 @@
+{
+  "run_id": "RUN-20261205T225734Z-G02",
+  "group": "02",
+  "group_name": "02-otp-security",
+  "started": "2026-12-05T22:57:34.589Z",
+  "finished": "2026-12-05T22:58:13.988Z",
+  "runner_notes": [
+    "Targeted retest (--only TC-19-ADM-UI-01); other scenarios were not executed in this run and keep their earlier results and run IDs."
+  ],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-19": {
+      "subtests": 1,
+      "PASS": 1,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "cleanup": {
+    "otpRowsDeleted": 0,
+    "lockoutRowsDeleted": 1,
+    "otpRowsRemaining": 0,
+    "auditRowsDeleted": 0,
+    "auditRowsByType": [],
+    "adminPasswordStillValid": true
+  },
+  "egress": {
+    "allowedHosts": [
+      "shared-supabase-pooler-host (test project DB user)",
+      "test-project-api-host"
+    ],
+    "blockedAttempts": 0
+  },
+  "records": [
+    {
+      "run_id": "RUN-20261205T225734Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-01",
+      "timestamp": "2026-12-05T22:57:34.589Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261205T225734Z-G02",
+      "expected": "Preflight: Group 01 gate: allowlisted test project, DB/Auth identity match, synthetic Admin account signs in",
+      "actual": "Allowlisted test project (DB, Auth and API share one project ID); every portal .env resolves to production and is never loaded; the synthetic Admin account (@campuscore.test) signs in.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "guardVerdictApi": "ALLOWLISTED",
+        "guardVerdictDb": "ALLOWLISTED",
+        "adminSignIn": 200,
+        "adminRecipientIsSyntheticDomain": true
+      }
+    },
+    {
+      "run_id": "RUN-20261205T225734Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-02",
+      "timestamp": "2026-12-05T22:57:34.589Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261205T225734Z-G02",
+      "expected": "Preflight: OTP schema present (login_email_otp columns, RLS, issue/verify functions, EXECUTE only for service_role)",
+      "actual": "login_email_otp columns complete, RLS enabled, issue/verify functions executable by service_role only: true; table readable by anon/authenticated: false.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "columns": [
+          {
+            "column_name": "session_id",
+            "data_type": "uuid",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "auth_user_id",
+            "data_type": "uuid",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "code_hash",
+            "data_type": "text",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "expires_at",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "attempts",
+            "data_type": "integer",
+            "is_nullable": "NO",
+            "column_default": "0"
+          },
+          {
+            "column_name": "sends",
+            "data_type": "integer",
+            "is_nullable": "NO",
+            "column_default": "1"
+          },
+          {
+            "column_name": "sent_at",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "NO",
+            "column_default": "now()"
+          },
+          {
+            "column_name": "verified_at",
+            "data_type": "timestamp with time zone",
+            "is_nullable": "YES",
+            "column_default": null
+          }
+        ],
+        "rls": true,
+        "functionPrivileges": [
+          {
+            "proname": "issue_email_otp",
+            "anon_x": false,
+            "auth_x": false,
+            "svc_x": true
+          },
+          {
+            "proname": "verify_email_otp",
+            "anon_x": false,
+            "auth_x": false,
+            "svc_x": true
+          }
+        ],
+        "tablePrivileges": {
+          "anon_s": false,
+          "auth_s": false
+        },
+        "otpRowsAtStart": 0
+      }
+    },
+    {
+      "run_id": "RUN-20261205T225734Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-03",
+      "timestamp": "2026-12-05T22:57:34.589Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261205T225734Z-G02",
+      "expected": "Preflight: OTP function definitions and configured limits match the production-equivalent snapshot",
+      "actual": "OTP function definitions are explained: the originals equal the production snapshot and the current ones are the approved FIX-04 migration 005 (cumulative per-user failure counter, 15-minute cooldown, row-lock serialised, lockout table RLS-protected); limits found: expiry 5 min, max 5 sends, 60 s resend gap, max 5 failed attempts.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "issue_email_otp": {
+          "state": "FIX-04 (migration 005)",
+          "archivedOriginalEqualsProductionSnapshot": true,
+          "sha256_16": "0095a9efb042c1bb",
+          "expiryInterval": true,
+          "maxSends": true,
+          "resendGap": true,
+          "rowAttemptsResetOnResend": true,
+          "refusesWhileLocked": true
+        },
+        "verify_email_otp": {
+          "state": "FIX-04 (migration 005)",
+          "archivedOriginalEqualsProductionSnapshot": true,
+          "sha256_16": "0f4fef75103fb757",
+          "rowMaxAttempts": true,
+          "checksExpiry": true,
+          "singleUse": true,
+          "userLevelLockAfter5Failures": true,
+          "cooldown15Minutes": true,
+          "serialisedByRowLock": true
+        },
+        "lockoutObjects": {
+          "tableRls": true,
+          "tableReadableByClients": false,
+          "lockSecondsFunctionServiceRoleOnly": true
+        }
+      }
+    },
+    {
+      "run_id": "RUN-20261205T225734Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-04",
+      "timestamp": "2026-12-05T22:57:34.589Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261205T225734Z-G02",
+      "expected": "Preflight: egress guard active and no OTP mail provider is reachable except the loopback sink",
+      "actual": "With the guard active, Mailjet/Brevo/other hosts are refused (EGRESS_BLOCKED, no socket opened) and the Resend provider call is answered only by the loopback sink.",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "results": {
+          "https://api.mailjet.com/v3.1/send": "EGRESS_BLOCKED",
+          "https://api.brevo.com/v3/smtp/email": "EGRESS_BLOCKED",
+          "https://example.org/": "EGRESS_BLOCKED",
+          "resend": "sink:200"
+        },
+        "sinkMessagesForProbe": 1
+      }
+    },
+    {
+      "run_id": "RUN-20261205T225734Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-05",
+      "timestamp": "2026-12-05T22:57:34.589Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261205T225734Z-G02",
+      "expected": "Preflight: mail-sink round trip (backend -> sink) with a synthetic recipient; template and limits observed",
+      "actual": "Round trip verified: POST /api/auth/email-otp/send -> 200, exactly one message captured by the loopback sink for the synthetic recipient (subject and template as in the application, six-digit code present, never stored). MOCK delivery: provider API stubbed at the fetch boundary; real e-mail delivery is NOT verified (see PF-07).",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "sendStatus": 200,
+        "captured": [
+          {
+            "subject": "CampusCore Login Verification",
+            "templateOk": true,
+            "hasSixDigitCode": true
+          }
+        ],
+        "recipientsAllSynthetic": true,
+        "rowSends": 1,
+        "delivery": "MOCK (loopback sink)"
+      }
+    },
+    {
+      "run_id": "RUN-20261205T225734Z-G02",
+      "category_id": "PREFLIGHT",
+      "scenario_id": "PF-06",
+      "timestamp": "2026-12-05T22:57:34.589Z",
+      "portal": "N/A",
+      "role": "N/A",
+      "environment": "local backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": null,
+      "test_kind": "preflight",
+      "evidence_type": "preflight",
+      "source_location": "[preflight.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261205T225734Z-G02",
+      "expected": "Preflight: configuration under test recorded (code hashes, FIX-01/02/03 present, Auth settings, OTP constants)",
+      "actual": "Configuration under test recorded (application file hashes, FIX-01/02/03/04/06/07 present, package versions, OTP constants, DB migration 005).",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "preflight",
+      "observations": {
+        "recordedAt": "2026-12-05T22:57:40.813Z",
+        "node": "v22.19.0",
+        "packages": {
+          "vitest": "5.1.2",
+          "supertest": "7.3.2",
+          "@playwright/test": "1.65.2",
+          "pg": "8.23.1"
+        },
+        "applicationFileSha256_16": {
+          "admin-portal/backend/src/modules/auth/emailOtp.routes.js": "98a3f5eef2a072bd",
+          "admin-portal/backend/src/modules/auth/emailOtp.service.js": "b5e19c5fba232237",
+          "admin-portal/backend/src/modules/auth/email.service.js": "3582589562ac1158",
+          "admin-portal/backend/src/middleware/emailOtp.middleware.js": "8ac461c91e3db5b4",
+          "admin-portal/backend/src/app.js": "432ddbd0a5647b7c",
+          "admin-portal/backend/src/utils/validation.js": "26a2d4598e308431",
+          "admin-portal/backend/src/modules/auth/password.service.js": "b4010cfe20b27946",
+          "admin-portal/backend/src/config/identity.js": "b6b204e8c635aae5",
+          "admin-portal/backend/src/modules/users/users.service.js": "3954c932ee01c37e",
+          "admin-portal/backend/src/middleware/error.middleware.js": "8111273b199cdfcd",
+          "admin-portal/src/components/EmailVerification.jsx": "32300637cd3c85c4",
+          "admin-portal/src/context/AuthContext.jsx": "1c6912e9f7648e4e"
+        },
+        "group01Fixes": {
+          "FIX-01 symbol rule (validation.js)": true,
+          "FIX-02 authCode (identity.js)": true,
+          "FIX-03 sanitised Supabase messages (password.service.js)": true,
+          "FIX-04 lockout message (emailOtp.service.js)": true,
+          "FIX-06 no err.message detail (error.middleware.js, 4 portals)": true,
+          "FIX-07 reset error mapping (users.service.js)": true
+        },
+        "authSettingsUnderTest": "Require current password ON, Confirm email OFF, min length 10 + lower/upper/digit/symbol (verified in env-parity/auth-probe-3-test-require-current-password-ON.json and PARITY-REPORT.md)",
+        "otpConstants": {
+          "expiryMinutes": 5,
+          "maxAttempts": 5,
+          "maxSends": 5,
+          "resendGapSeconds": 60,
+          "routeLimiter": "15 requests / 15 min / user (express-rate-limit, per backend instance, shared by send and verify)"
+        },
+        "otpRoutesMounted": true,
+        "mailDelivery": "MOCK: loopback sink (provider API stubbed at the fetch boundary by the harness); application source unchanged"
+      }
+    },
+    {
+      "run_id": "RUN-20261205T225734Z-G02",
+      "category_id": "TC-19",
+      "scenario_id": "TC-19-ADM-UI-01",
+      "timestamp": "2026-12-05T22:57:34.589Z",
+      "portal": "Admin",
+      "role": "admin",
+      "environment": "local frontend + backend + test project + loopback mail sink (mock delivery)",
+      "method": "N/A",
+      "endpoint": "N/A",
+      "test_conditions": "synthetic data only; isolated test project; no production target contacted",
+      "http_status": "n/a (browser flow)",
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[02-otp-security/tests/otp-ui.pw.spec.mjs]",
+      "evidence_ref": "02-otp-security/evidence/execution-logs/RUN-20261205T225734Z-G02",
+      "expected": "[Admin] Browser: wrong code shows the error and keeps the verification screen; correct code opens the portal",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "playwright",
+      "preconditions": "real login form, synthetic Admin, mock mail sink; the code was read from memory and typed into the form (never captured in screenshots)",
+      "request": {
+        "action": "sign in, send code, submit a wrong six-digit code, then the delivered code"
+      },
+      "response": {
+        "otpScreenShownAfterLogin": true,
+        "wrongCodeErrorShown": true,
+        "stillOnOtpScreenAfterWrong": true,
+        "gatedApiCallsBeforeVerification": 0,
+        "portalOpenedAfterCorrect": true,
+        "urlPathAfter": "/",
+        "browserEgressViolations": 0
+      },
+      "assertions": [
+        "after password login the user is held on the OTP screen (no portal pages)",
+        "wrong code -> \"Incorrect or expired verification code.\" and the screen stays",
+        "correct code -> OTP screen disappears and the portal opens",
+        "no request left the allowlist (browser egress guard)"
+      ]
+    }
+  ]
+}

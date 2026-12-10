@@ -1,0 +1,39 @@
+### request 1  2026-12-05T11:56:28Z
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+Date: Sat, 05 Dec 2026 11:56:29 GMT
+ratelimit: limit=600, remaining=599, reset=900
+ratelimit-policy: 600;w=900
+Server: railway-hikari
+x-railway-request-id: EaZjp3yOQFuN5QNTGbGh5g
+Content-Length: 76
+x-railway-edge: cdg1
+time_total=0.681369s http=200
+body: {"success":true,"message":"CampusCore Administrator Portal API is running."}
+### request 2  2026-12-05T11:56:32Z
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+Date: Sat, 05 Dec 2026 11:56:32 GMT
+ratelimit: limit=600, remaining=599, reset=900
+ratelimit-policy: 600;w=900
+Server: railway-hikari
+x-railway-request-id: DZz1uX7kTkOJ3BHKAax-fw
+Content-Length: 76
+x-railway-edge: cdg1
+time_total=0.465270s http=200
+body: {"success":true,"message":"CampusCore Administrator Portal API is running."}
+### request 3  2026-12-05T11:56:35Z
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+Date: Sat, 05 Dec 2026 11:56:35 GMT
+ratelimit: limit=600, remaining=598, reset=898
+ratelimit-policy: 600;w=900
+Server: railway-hikari
+x-railway-request-id: BAmd2-roQUaetETHezItjw
+Content-Length: 76
+x-railway-edge: cdg1
+time_total=0.484339s http=200
+body: {"success":true,"message":"CampusCore Administrator Portal API is running."}

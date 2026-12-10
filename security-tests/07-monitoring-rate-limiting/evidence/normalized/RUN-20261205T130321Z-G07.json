@@ -1,0 +1,778 @@
+{
+  "run_id": "RUN-20261205T130321Z-G07",
+  "group": "07",
+  "group_name": "07-monitoring-rate-limiting",
+  "started": "2026-12-05T13:03:21.553Z",
+  "finished": "2026-12-05T13:03:21.590Z",
+  "runner_notes": [
+    "Owner-supplied production Redis console evidence recorded. Nothing contacted."
+  ],
+  "summary": {
+    "PASS": 13,
+    "FAIL": 1,
+    "BLOCKED": 10,
+    "SKIPPED": 0,
+    "NOT APPLICABLE": 0
+  },
+  "categories": {
+    "TC-53": {
+      "subtests": 24,
+      "PASS": 13,
+      "FAIL": 1,
+      "BLOCKED": 10,
+      "SKIPPED": 0,
+      "NOT APPLICABLE": 0,
+      "controls": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "SKIPPED": 0,
+        "NOT APPLICABLE": 0
+      },
+      "status": "FAIL"
+    }
+  },
+  "cleanup": null,
+  "egress": null,
+  "records": [
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ADM-02",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Admin (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Railway deploy log",
+      "endpoint": "deployment log",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Admin, production] Railway deploy log for this service: the line \"Redis connected: shared rate-limit store active\", the deployed commit SHA and the replica count",
+      "actual": "The Railway log lines, the deployed commit SHA and the replica count have not been supplied (only the Redis console output was). The Redis connection itself is evidenced separately by TC-53-PROD-*-03 (the backend wrote its key).",
+      "requires_to_unblock": "Per service: the deployment commit SHA, the \"Redis connected\" log line with its time stamp (and any in-memory or Redis error line), and the replica count",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "production-evidence",
+      "observations": "Not supplied. The Redis connection is evidenced by TC-53-PROD-*-03.",
+      "assertions": [
+        "deploy log line, commit SHA and replica count supplied"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ADM-03",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Admin (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (SCAN/GET)",
+      "endpoint": "cc:rl:admin:api:<client>",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Admin, production] Redis connection and key creation: after the three health requests a key with this portal's own prefix cc:rl:<portal>:api: exists in the production Redis (so this backend connected to Redis and wrote its counter there instead of using process memory)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "request": {
+        "source": "owner-supplied Redis console output",
+        "command": "SCAN 0 MATCH cc:rl:* then GET/TTL"
+      },
+      "response": {
+        "key": "cc:rl:admin:api:79.127.178.82",
+        "prefix": "cc:rl:admin:api:"
+      },
+      "observations": "Owner-supplied evidence; not read by me. Only this backend writes this prefix.",
+      "assertions": [
+        "a key with prefix cc:rl:admin:api: exists after my 3 requests"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ADM-04",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Admin (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (GET)",
+      "endpoint": "cc:rl:*:api:<client>",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Admin, production] Counter value: the stored counter equals the number of requests sent to this portal (3), not more, so counters are not mixed with other portals or older traffic",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "response": {
+        "key": "cc:rl:admin:api:79.127.178.82",
+        "value": 3,
+        "requestsSent": 3
+      },
+      "observations": "Counter created by the first request (headers showed remaining 599) and incremented twice.",
+      "assertions": [
+        "value equals the 3 requests sent"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ADM-05",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Admin (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (TTL)",
+      "endpoint": "cc:rl:*:api:<client>",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Admin, production] Key lifetime: TTL is greater than 0 and at most 900 s, and consistent with creation at the first request plus 900 s minus the time elapsed at the reading",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "response": {
+        "key": "cc:rl:admin:api:79.127.178.82",
+        "ttlSeconds": 530,
+        "firstRequestAt": "2026-12-05T12:52:29.271Z",
+        "impliedReadingTime": "2026-12-05T12:58:39.271Z"
+      },
+      "observations": "TTL is integer seconds (truncated), so +/- 1 s.",
+      "assertions": [
+        "0 < TTL <= 900",
+        "TTL = first request + 900 s - elapsed (implied reading time equal for the four portals within 1 s)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-STU-02",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Student (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Railway deploy log",
+      "endpoint": "deployment log",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Student, production] Railway deploy log for this service: the line \"Redis connected: shared rate-limit store active\", the deployed commit SHA and the replica count",
+      "actual": "The Railway log lines, the deployed commit SHA and the replica count have not been supplied (only the Redis console output was). The Redis connection itself is evidenced separately by TC-53-PROD-*-03 (the backend wrote its key).",
+      "requires_to_unblock": "Per service: the deployment commit SHA, the \"Redis connected\" log line with its time stamp (and any in-memory or Redis error line), and the replica count",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "production-evidence",
+      "observations": "Not supplied. The Redis connection is evidenced by TC-53-PROD-*-03.",
+      "assertions": [
+        "deploy log line, commit SHA and replica count supplied"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-STU-03",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Student (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (SCAN/GET)",
+      "endpoint": "cc:rl:student:api:<client>",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Student, production] Redis connection and key creation: after the three health requests a key with this portal's own prefix cc:rl:<portal>:api: exists in the production Redis (so this backend connected to Redis and wrote its counter there instead of using process memory)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "request": {
+        "source": "owner-supplied Redis console output",
+        "command": "SCAN 0 MATCH cc:rl:* then GET/TTL"
+      },
+      "response": {
+        "key": "cc:rl:student:api:79.127.178.82",
+        "prefix": "cc:rl:student:api:"
+      },
+      "observations": "Owner-supplied evidence; not read by me. Only this backend writes this prefix.",
+      "assertions": [
+        "a key with prefix cc:rl:student:api: exists after my 3 requests"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-STU-04",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Student (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (GET)",
+      "endpoint": "cc:rl:*:api:<client>",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Student, production] Counter value: the stored counter equals the number of requests sent to this portal (3), not more, so counters are not mixed with other portals or older traffic",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "response": {
+        "key": "cc:rl:student:api:79.127.178.82",
+        "value": 3,
+        "requestsSent": 3
+      },
+      "observations": "Counter created by the first request (headers showed remaining 599) and incremented twice.",
+      "assertions": [
+        "value equals the 3 requests sent"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-STU-05",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Student (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (TTL)",
+      "endpoint": "cc:rl:*:api:<client>",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Student, production] Key lifetime: TTL is greater than 0 and at most 900 s, and consistent with creation at the first request plus 900 s minus the time elapsed at the reading",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "response": {
+        "key": "cc:rl:student:api:79.127.178.82",
+        "ttlSeconds": 536,
+        "firstRequestAt": "2026-12-05T12:52:36.044Z",
+        "impliedReadingTime": "2026-12-05T12:58:40.044Z"
+      },
+      "observations": "TTL is integer seconds (truncated), so +/- 1 s.",
+      "assertions": [
+        "0 < TTL <= 900",
+        "TTL = first request + 900 s - elapsed (implied reading time equal for the four portals within 1 s)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LEC-02",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Lecturer (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Railway deploy log",
+      "endpoint": "deployment log",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Lecturer, production] Railway deploy log for this service: the line \"Redis connected: shared rate-limit store active\", the deployed commit SHA and the replica count",
+      "actual": "The Railway log lines, the deployed commit SHA and the replica count have not been supplied (only the Redis console output was). The Redis connection itself is evidenced separately by TC-53-PROD-*-03 (the backend wrote its key).",
+      "requires_to_unblock": "Per service: the deployment commit SHA, the \"Redis connected\" log line with its time stamp (and any in-memory or Redis error line), and the replica count",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "production-evidence",
+      "observations": "Not supplied. The Redis connection is evidenced by TC-53-PROD-*-03.",
+      "assertions": [
+        "deploy log line, commit SHA and replica count supplied"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LEC-03",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Lecturer (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (SCAN/GET)",
+      "endpoint": "cc:rl:lecturer:api:<client>",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Lecturer, production] Redis connection and key creation: after the three health requests a key with this portal's own prefix cc:rl:<portal>:api: exists in the production Redis (so this backend connected to Redis and wrote its counter there instead of using process memory)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "request": {
+        "source": "owner-supplied Redis console output",
+        "command": "SCAN 0 MATCH cc:rl:* then GET/TTL"
+      },
+      "response": {
+        "key": "cc:rl:lecturer:api:79.127.178.81",
+        "prefix": "cc:rl:lecturer:api:"
+      },
+      "observations": "Owner-supplied evidence; not read by me. Only this backend writes this prefix.",
+      "assertions": [
+        "a key with prefix cc:rl:lecturer:api: exists after my 3 requests"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LEC-04",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Lecturer (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (GET)",
+      "endpoint": "cc:rl:*:api:<client>",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Lecturer, production] Counter value: the stored counter equals the number of requests sent to this portal (3), not more, so counters are not mixed with other portals or older traffic",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "response": {
+        "key": "cc:rl:lecturer:api:79.127.178.81",
+        "value": 3,
+        "requestsSent": 3
+      },
+      "observations": "Counter created by the first request (headers showed remaining 599) and incremented twice.",
+      "assertions": [
+        "value equals the 3 requests sent"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LEC-05",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Lecturer (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (TTL)",
+      "endpoint": "cc:rl:*:api:<client>",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Lecturer, production] Key lifetime: TTL is greater than 0 and at most 900 s, and consistent with creation at the first request plus 900 s minus the time elapsed at the reading",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "response": {
+        "key": "cc:rl:lecturer:api:79.127.178.81",
+        "ttlSeconds": 543,
+        "firstRequestAt": "2026-12-05T12:52:42.625Z",
+        "impliedReadingTime": "2026-12-05T12:58:39.625Z"
+      },
+      "observations": "TTL is integer seconds (truncated), so +/- 1 s.",
+      "assertions": [
+        "0 < TTL <= 900",
+        "TTL = first request + 900 s - elapsed (implied reading time equal for the four portals within 1 s)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LAB-02",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Lab Teacher (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Railway deploy log",
+      "endpoint": "deployment log",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Lab Teacher, production] Railway deploy log for this service: the line \"Redis connected: shared rate-limit store active\", the deployed commit SHA and the replica count",
+      "actual": "The Railway log lines, the deployed commit SHA and the replica count have not been supplied (only the Redis console output was). The Redis connection itself is evidenced separately by TC-53-PROD-*-03 (the backend wrote its key).",
+      "requires_to_unblock": "Per service: the deployment commit SHA, the \"Redis connected\" log line with its time stamp (and any in-memory or Redis error line), and the replica count",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "production-evidence",
+      "observations": "Not supplied. The Redis connection is evidenced by TC-53-PROD-*-03.",
+      "assertions": [
+        "deploy log line, commit SHA and replica count supplied"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LAB-03",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Lab Teacher (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (SCAN/GET)",
+      "endpoint": "cc:rl:lab-teacher:api:<client>",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Lab Teacher, production] Redis connection and key creation: after the three health requests a key with this portal's own prefix cc:rl:<portal>:api: exists in the production Redis (so this backend connected to Redis and wrote its counter there instead of using process memory)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "request": {
+        "source": "owner-supplied Redis console output",
+        "command": "SCAN 0 MATCH cc:rl:* then GET/TTL"
+      },
+      "response": {
+        "key": "cc:rl:lab-teacher:api:79.127.178.81",
+        "prefix": "cc:rl:lab-teacher:api:"
+      },
+      "observations": "Owner-supplied evidence; not read by me. Only this backend writes this prefix.",
+      "assertions": [
+        "a key with prefix cc:rl:lab-teacher:api: exists after my 3 requests"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LAB-04",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Lab Teacher (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (GET)",
+      "endpoint": "cc:rl:*:api:<client>",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Lab Teacher, production] Counter value: the stored counter equals the number of requests sent to this portal (3), not more, so counters are not mixed with other portals or older traffic",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "response": {
+        "key": "cc:rl:lab-teacher:api:79.127.178.81",
+        "value": 3,
+        "requestsSent": 3
+      },
+      "observations": "Counter created by the first request (headers showed remaining 599) and incremented twice.",
+      "assertions": [
+        "value equals the 3 requests sent"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LAB-05",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Lab Teacher (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (TTL)",
+      "endpoint": "cc:rl:*:api:<client>",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Lab Teacher, production] Key lifetime: TTL is greater than 0 and at most 900 s, and consistent with creation at the first request plus 900 s minus the time elapsed at the reading",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "response": {
+        "key": "cc:rl:lab-teacher:api:79.127.178.81",
+        "ttlSeconds": 550,
+        "firstRequestAt": "2026-12-05T12:52:49.207Z",
+        "impliedReadingTime": "2026-12-05T12:58:39.207Z"
+      },
+      "observations": "TTL is integer seconds (truncated), so +/- 1 s.",
+      "assertions": [
+        "0 < TTL <= 900",
+        "TTL = first request + 900 s - elapsed (implied reading time equal for the four portals within 1 s)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ALL-01",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (SCAN/GET)",
+      "endpoint": "cc:rl:<portal>:api:*",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[All portals, production] Portal namespaces: the four portals write under four different prefixes (admin, student, lecturer, lab-teacher) and each counter holds only its own portal's 3 requests (not 12)",
+      "actual": "assertions passed",
+      "assertion_result": "PASS",
+      "outcome": "PASS",
+      "runner": "production-evidence",
+      "response": {
+        "keys": [
+          {
+            "key": "cc:rl:admin:api:79.127.178.82",
+            "value": 3
+          },
+          {
+            "key": "cc:rl:student:api:79.127.178.82",
+            "value": 3
+          },
+          {
+            "key": "cc:rl:lecturer:api:79.127.178.81",
+            "value": 3
+          },
+          {
+            "key": "cc:rl:lab-teacher:api:79.127.178.81",
+            "value": 3
+          }
+        ],
+        "impliedReadingTimeSpreadSeconds": 0.837
+      },
+      "observations": "The four TTLs imply one common reading time within 0.8 s, so the readings are one consistent snapshot.",
+      "assertions": [
+        "four distinct portal prefixes",
+        "each counter = 3 (a shared counter would be 12)"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ALL-02",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "GET",
+      "endpoint": "/api/health + Redis key name",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[All portals, production] Limiter key identity: the client part of the Redis key equals the real client address of the caller (the public address of the machine that sent the requests), so different users get different counters",
+      "actual": "The client part of the key is 79.127.178.82 and 79.127.178.81, not the sending machine's public address (197.134.*.*). The limiter appears to be keyed by a Railway infrastructure address, not by the caller; cause not yet confirmed.",
+      "assertion_result": "FAIL",
+      "outcome": "FAIL",
+      "runner": "production-evidence",
+      "request": {
+        "callerPublicAddress": "197.134.*.* (IPv4, last two octets withheld; checked with a public address echo service from node and curl on this machine; both agreed)"
+      },
+      "response": {
+        "clientPartsInKeys": [
+          "79.127.178.82",
+          "79.127.178.81"
+        ],
+        "admin_student": "79.127.178.82",
+        "lecturer_labteacher": "79.127.178.81"
+      },
+      "observations": "HYPOTHESIS (not confirmed): with trust proxy = 1 the application takes the last X-Forwarded-For entry; if the Railway edge adds a second hop the key is the edge address, so all users behind the same edge address would share one bucket (collective throttling instead of per-client limits). The same key function was used before Redis, so this is pre-existing, not caused by Redis. The isolated test TC-53-*-02 passes because its edge emulator appends exactly one client address. To confirm: the raw X-Forwarded-For seen by the app (needs a diagnostic) or the same test from a second network with a known address.",
+      "assertions": [
+        "client part of the key equals the caller address"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ALL-03",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "All portals (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only requests; Redis console output supplied by the owner, not read by me)",
+      "method": "Redis console (SCAN/GET/TTL)",
+      "endpoint": "cc:rl:*:api:100.64.0.1",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-evidence",
+      "evidence_type": "production-evidence",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[All portals, production] Origin of the three additional keys whose client part is 100.64.0.1 (value 1): explained and harmless",
+      "actual": "The owner reported three keys with client part 100.64.0.1 and value 1 but the key names (which portal prefix each belongs to) and their TTL were not supplied, and no request of mine can have produced them (my requests carry my own address). The origin is therefore not established.",
+      "requires_to_unblock": "The full key names, TTL and PTTL of the three 100.64.0.1 keys, plus the Railway healthcheck setting (path and interval) of each service",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "production-evidence",
+      "response": {
+        "count": 3,
+        "clientPart": "100.64.0.1",
+        "valueEach": 1,
+        "namesSupplied": false,
+        "ttlSupplied": false
+      },
+      "observations": "100.64.0.0/10 is shared address space used for provider-internal traffic; a platform healthcheck or internal probe is a likely source (value 1 each) but this is a hypothesis. Key names and TTL needed.",
+      "assertions": [
+        "origin of the three 100.64.0.1 keys explained"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-ALL-08",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "All portals",
+      "role": "N/A",
+      "environment": "isolated test: real backend (NODE_ENV=production) + test Supabase project",
+      "method": "GET/POST",
+      "endpoint": "/api/*, /api/auth/login-failed",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "runtime",
+      "evidence_type": "runtime",
+      "source_location": "[record-production-redis-evidence.mjs]",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "Counter isolation in the shared Redis: counters are independent per portal and per limiter and every key carries the cc:rl:<portal>:<limiter>: prefix",
+      "actual": "PARTIALLY observed, not complete. Supported: in production the four portals write under four separate prefixes (cc:rl:admin:, student:, lecturer:, lab-teacher:) and each api counter holds only its own portal's 3 requests (owner-supplied Redis console output; recorded as TC-53-PROD-ALL-01 PASS). NOT observed: independence between the limiters of one portal (auth, upload, Admin OTP keys): no such key exists because those routes were not exercised in production, and no isolated Redis exists (the owner decided against a local or test Redis). So the scenario as written stays BLOCKED.",
+      "requires_to_unblock": "Either keys of the auth, upload and OTP limiters observed in production after legitimate use (owner-supplied SCAN output), or a real Redis in the isolated environment.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "production-evidence",
+      "observations": "Partially supported; outcome stays BLOCKED.",
+      "assertions": [
+        "portal-level isolation observed in production (see TC-53-PROD-ALL-01)",
+        "limiter-level isolation (auth, upload, OTP) NOT observed"
+      ]
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-ADM-01",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Admin (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET, no token, 3 sequential requests)",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Admin, production] 3 sequential GET /api/health: HTTP 200 each, RateLimit limit 600 with policy 600;w=900, remaining decreases by exactly 1 per request, reset never above 900 s and never increases, Cache-Control no-store",
+      "actual": "No result produced.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "none",
+      "note": "missing result is never inferred as PASS"
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-STU-01",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Student (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET, no token, 3 sequential requests)",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Student, production] 3 sequential GET /api/health: HTTP 200 each, RateLimit limit 600 with policy 600;w=900, remaining decreases by exactly 1 per request, reset never above 900 s and never increases, Cache-Control no-store",
+      "actual": "No result produced.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "none",
+      "note": "missing result is never inferred as PASS"
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LEC-01",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Lecturer (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET, no token, 3 sequential requests)",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Lecturer, production] 3 sequential GET /api/health: HTTP 200 each, RateLimit limit 600 with policy 600;w=900, remaining decreases by exactly 1 per request, reset never above 900 s and never increases, Cache-Control no-store",
+      "actual": "No result produced.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "none",
+      "note": "missing result is never inferred as PASS"
+    },
+    {
+      "run_id": "RUN-20261205T130321Z-G07",
+      "category_id": "TC-53",
+      "scenario_id": "TC-53-PROD-LAB-01",
+      "timestamp": "2026-12-05T13:03:21.553Z",
+      "portal": "Lab Teacher (production)",
+      "role": "N/A",
+      "environment": "PRODUCTION (read-only GET, no token, 3 sequential requests)",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "test_conditions": "PRODUCTION; Redis console output supplied by the owner (read-only commands); I accessed neither Redis nor Railway; no code, variable or data changed",
+      "http_status": null,
+      "test_kind": "production-http",
+      "evidence_type": "production-http",
+      "source_location": "",
+      "evidence_ref": "07-monitoring-rate-limiting/evidence/execution-logs/RUN-20261205T130321Z-G07",
+      "expected": "[Lab Teacher, production] 3 sequential GET /api/health: HTTP 200 each, RateLimit limit 600 with policy 600;w=900, remaining decreases by exactly 1 per request, reset never above 900 s and never increases, Cache-Control no-store",
+      "actual": "No result produced.",
+      "assertion_result": "BLOCKED",
+      "outcome": "BLOCKED",
+      "runner": "none",
+      "note": "missing result is never inferred as PASS"
+    }
+  ]
+}

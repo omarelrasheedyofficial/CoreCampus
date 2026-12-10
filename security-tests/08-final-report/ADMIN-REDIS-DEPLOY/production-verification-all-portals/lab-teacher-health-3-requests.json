@@ -1,0 +1,68 @@
+[
+  {
+    "n": 1,
+    "at": "2026-12-05T12:52:49.207Z",
+    "status": 200,
+    "headers": {
+      "ratelimit": "limit=600, remaining=599, reset=900",
+      "ratelimit-policy": "600;w=900",
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sat, 05 Dec 2026 12:52:49 GMT",
+      "server": "railway-hikari",
+      "x-railway-edge": "cdg1",
+      "x-railway-request-id": "5aAVscaVRO6qADdwaP71AA",
+      "strict-transport-security": "max-age=31536000; includeSubDomains"
+    },
+    "limit": 600,
+    "remaining": 599,
+    "reset": 900,
+    "policy": "600;w=900",
+    "bodyBytes": 74,
+    "bodyHead": "{\"success\":true,\"message\":\"CampusCore Lab Teacher Portal API is running.\"}"
+  },
+  {
+    "n": 2,
+    "at": "2026-12-05T12:52:51.243Z",
+    "status": 200,
+    "headers": {
+      "ratelimit": "limit=600, remaining=598, reset=899",
+      "ratelimit-policy": "600;w=900",
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sat, 05 Dec 2026 12:52:51 GMT",
+      "server": "railway-hikari",
+      "x-railway-edge": "cdg1",
+      "x-railway-request-id": "1351iSJjRyCLXjcIaP71AA",
+      "strict-transport-security": "max-age=31536000; includeSubDomains"
+    },
+    "limit": 600,
+    "remaining": 598,
+    "reset": 899,
+    "policy": "600;w=900",
+    "bodyBytes": 74,
+    "bodyHead": "{\"success\":true,\"message\":\"CampusCore Lab Teacher Portal API is running.\"}"
+  },
+  {
+    "n": 3,
+    "at": "2026-12-05T12:52:53.108Z",
+    "status": 200,
+    "headers": {
+      "ratelimit": "limit=600, remaining=597, reset=897",
+      "ratelimit-policy": "600;w=900",
+      "cache-control": "no-store",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sat, 05 Dec 2026 12:52:53 GMT",
+      "server": "railway-hikari",
+      "x-railway-edge": "cdg1",
+      "x-railway-request-id": "_zFIXVTMSsOQ4oMEO8poTA",
+      "strict-transport-security": "max-age=31536000; includeSubDomains"
+    },
+    "limit": 600,
+    "remaining": 597,
+    "reset": 897,
+    "policy": "600;w=900",
+    "bodyBytes": 74,
+    "bodyHead": "{\"success\":true,\"message\":\"CampusCore Lab Teacher Portal API is running.\"}"
+  }
+]

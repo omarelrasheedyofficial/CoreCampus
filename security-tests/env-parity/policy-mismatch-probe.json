@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-04T12:07:35.918Z",
+  "adminCreateUser": [
+    {
+      "case": "meets portal/backend policy (10+, upper, lower, digit), no symbol",
+      "status": 422,
+      "code": "weak_password",
+      "message": "Password should contain at least one character of each: abcdefghijklmnopqrstuvwxyz, ABCDEFGHIJKLMNOPQRSTUVWXYZ, 0123456789, !@#$%^&*()_+-=[]{};'\\:\"|<>?,./`~."
+    },
+    {
+      "case": "meets portal policy + symbol",
+      "status": 200,
+      "code": null,
+      "message": ""
+    }
+  ],
+  "sharedAccountsRestored": {
+    "ADMIN": {
+      "signIn": 200,
+      "mustChangePassword": false
+    },
+    "STUDENT": {
+      "signIn": 200,
+      "mustChangePassword": false
+    },
+    "LECTURER": {
+      "signIn": 200,
+      "mustChangePassword": false
+    },
+    "LAB_TEACHER": {
+      "signIn": 200,
+      "mustChangePassword": false
+    }
+  }
+}

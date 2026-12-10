@@ -1,0 +1,10 @@
+{
+  "actual": "Synthetic Admin/Student/Lecturer/Lab Teacher sign-in status: {\"ADMIN\":200,\"STUDENT\":200,\"LECTURER\":200,\"LAB_TEACHER\":200}",
+  "observations": {
+    "ADMIN": 200,
+    "STUDENT": 200,
+    "LECTURER": 200,
+    "LAB_TEACHER": 200
+  },
+  "checks": []
+}
