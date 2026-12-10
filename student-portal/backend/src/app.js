@@ -15,6 +15,7 @@ import materialsRoutes from './modules/materials/materials.routes.js';
 import assignmentsRoutes from './modules/assignments/assignments.routes.js';
 import submissionsRoutes from './modules/submissions/submissions.routes.js';
 import announcementsRoutes from './modules/announcements/announcements.routes.js';
+import attendanceRoutes from './modules/attendance/attendance.routes.js';
 
 const app = express();
 
@@ -42,6 +43,7 @@ app.use('/api', submissionsRoutes);
 app.use('/api/courses', coursesRoutes);
 app.use('/api/assignments', assignmentsRoutes);
 app.use('/api/announcements', announcementsRoutes);
+app.use('/api/attendance', attendanceRoutes);
 
 app.use('/api', notFound);
 

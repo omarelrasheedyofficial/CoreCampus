@@ -37,3 +37,15 @@ export const STATUS_LABELS = {
   missing: 'Missing',
   pending: 'Not due yet',
 };
+
+/** 'YYYY-MM-DD' (a calendar date, no time zone) -> "Mar 2, 2026". */
+export function formatDate(isoDate) {
+  if (!isoDate) return '—';
+  const [year, month, day] = String(isoDate).split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString(undefined, { dateStyle: 'medium' });
+}
+
+/** 83.3 -> "83.3%", null -> "N/A" (nothing to measure yet is never shown as 0%). */
+export function formatPercent(percent) {
+  return percent === null || percent === undefined ? 'N/A' : `${percent}%`;
+}

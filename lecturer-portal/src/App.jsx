@@ -13,6 +13,7 @@ import SectionAssignmentsTab from './pages/section/SectionAssignmentsTab.jsx';
 import AssignmentSubmissionsPage from './pages/section/AssignmentSubmissionsPage.jsx';
 import SectionAnnouncementsTab from './pages/section/SectionAnnouncementsTab.jsx';
 import SectionGradebookTab from './pages/section/SectionGradebookTab.jsx';
+import Attendance from './pages/Attendance.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import { THIS_PORTAL_ROLE } from './config/portals.js';
@@ -28,6 +29,7 @@ export default function App() {
         <Route element={<LecturerLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path="courses" element={<CoursesPage />} />
+          <Route path="attendance" element={<Attendance />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="sections/:sectionId" element={<SectionPage />}>
             <Route index element={<SectionStudentsTab />} />

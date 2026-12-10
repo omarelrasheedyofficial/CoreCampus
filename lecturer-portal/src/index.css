@@ -335,3 +335,56 @@ ul.course-sections.card { margin: 0 0 0.5rem; padding: 1rem 1.25rem; border-top:
 .password-form { display: flex; flex-direction: column; gap: 0.9rem; }
 .password-form .alert { margin-bottom: 0; }
 .login-card h2 { display: flex; align-items: center; gap: 0.5rem; }
+
+/* ---------------------------------------------------------------- Attendance */
+.alert-warning { background: #fffaeb; color: var(--color-warning); border: 1px solid #fedf89; }
+.alert-success { background: var(--color-success-soft); color: var(--color-success); border: 1px solid #abefc6; }
+.badge-present, .badge-finalized, .badge-ok { background: var(--color-success-soft); color: var(--color-success); }
+.badge-absent, .badge-below { background: var(--color-danger-soft); color: var(--color-danger); }
+.badge-unmarked, .badge-draft { background: #fff7e6; color: var(--color-warning); }
+.badge-cancelled { background: #f1f5f9; color: var(--color-muted); }
+
+.progress { display: flex; flex-direction: column; gap: 0.3rem; min-width: 150px; }
+.progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; font-size: 0.85rem; }
+.progress-label { font-weight: 600; }
+.progress-value { font-weight: 700; }
+.progress-value.is-low { color: var(--color-danger); }
+.progress-track { position: relative; height: 10px; border-radius: 999px; background: #e8edf4; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 999px; background: var(--color-success); transition: width 0.3s ease; }
+.progress-fill.is-low { background: var(--color-danger); }
+.progress-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--color-text); opacity: 0.45; }
+.progress-detail { font-size: 0.78rem; color: var(--color-muted); }
+
+.attendance-picker { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.attendance-picker .field { min-width: 280px; flex: 1 1 280px; max-width: 520px; }
+.attendance-toggle { display: inline-flex; border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; background: #fff; }
+.attendance-toggle button {
+  font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.85rem; border: 0;
+  background: #fff; color: var(--color-muted); cursor: pointer;
+}
+.attendance-toggle button + button { border-left: 1px solid var(--color-border); }
+.attendance-toggle button[aria-pressed='true'].is-present { background: var(--color-success-soft); color: var(--color-success); }
+.attendance-toggle button[aria-pressed='true'].is-absent { background: var(--color-danger-soft); color: var(--color-danger); }
+.attendance-toggle button:disabled { cursor: not-allowed; opacity: 0.6; }
+.attendance-toggle button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+.row-changed td { background: #fffbeb; }
+.attendance-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+.attendance-actions .spacer { flex: 1; }
+.attendance-counts { display: flex; gap: 0.6rem 1.25rem; flex-wrap: wrap; font-size: 0.9rem; margin: 0.9rem 0 0; }
+.attendance-courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+.attendance-course { display: flex; flex-direction: column; gap: 0.85rem; }
+.attendance-course.is-warning { border-top: 4px solid var(--color-danger); }
+.attendance-course:not(.is-warning) { border-top: 4px solid var(--color-primary); }
+.attendance-course-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+.correction-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.correction-list li { border-left: 3px solid var(--color-accent); padding-left: 0.8rem; font-size: 0.9rem; }
+.link-button.is-selected { text-decoration: underline; }
+.checkbox-inline { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.9rem; cursor: pointer; }
+.checkbox-inline input { width: 16px; height: 16px; accent-color: var(--color-primary); }
+
+@media (max-width: 900px) {
+  .progress { min-width: 0; width: 100%; }
+  .attendance-actions .button { flex: 1 1 auto; }
+  .attendance-actions .spacer { display: none; }
+  .table td .progress { max-width: 60%; }
+}
