@@ -9,7 +9,7 @@ export default function ProtectedRoute({ role }) {
   const { status, error, hasRole, user } = useAuth();
 
   if (status === 'loading') return <Loader fullPage label="Loading your account…" />;
-  if (status === 'signedOut') return <Navigate to="/login" replace />;
+  if (status === 'signedOut' || status === 'emailOtpRequired') return <Navigate to="/login" replace />;
   if (status === 'error') {
     return (
       <div className="center-page">
@@ -17,7 +17,7 @@ export default function ProtectedRoute({ role }) {
       </div>
     );
   }
-  if (!hasRole(role)) return <NoAccessPage />;
+  if (status === 'noAccess' || !hasRole(role)) return <NoAccessPage />;
   if (user?.mustChangePassword) return <ChangePasswordRequiredPage />;
   return <Outlet />;
 }

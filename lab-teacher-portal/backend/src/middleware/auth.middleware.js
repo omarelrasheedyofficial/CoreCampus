@@ -6,6 +6,9 @@ import { checkSessionActivity } from '../modules/auth/session.service.js';
 const PASSWORD_CHANGE_ALLOWED = new Set(['/api/auth/me', '/api/auth/password']);
 
 export async function authenticate(req, res, next) {
+  // The academic routers also use this middleware when mounted independently.
+  if (req.auth && req.user) return next();
+
   const header = req.headers.authorization || '';
   const [scheme, token] = header.split(' ');
   if (scheme !== 'Bearer' || !token) {

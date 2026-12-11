@@ -8,6 +8,10 @@ import { testConnection } from './config/db.js';
 import { apiLimiter, securityHeaders } from './config/security.js';
 import { errorHandler, notFound } from './middleware/error.middleware.js';
 import authRoutes from './modules/auth/auth.routes.js';
+import emailOtpRoutes from './modules/auth/emailOtp.routes.js';
+import { authenticate } from './middleware/auth.middleware.js';
+import { requireEmailOtp } from './middleware/emailOtp.middleware.js';
+import { requireRole, ROLES } from './middleware/role.middleware.js';
 import profileRoutes from './modules/profile/profile.routes.js';
 import enrollmentsRoutes from './modules/enrollments/enrollments.routes.js';
 import coursesRoutes from './modules/courses/courses.routes.js';
@@ -35,7 +39,9 @@ app.get('/api/health', async (req, res) => {
   res.json({ success: true, message: 'CampusCore Student Portal API is running.' });
 });
 
+app.use('/api/auth/email-otp', authenticate, requireRole(ROLES.STUDENT), emailOtpRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api', authenticate, requireEmailOtp);
 app.use('/api/profile', profileRoutes);
 app.use('/api/enrollments', enrollmentsRoutes);
 app.use('/api', materialsRoutes);
