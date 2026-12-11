@@ -4,17 +4,29 @@ import { GraduationCap, LogIn } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import Alert from '../components/Alert.jsx';
 import { THIS_PORTAL_NAME } from '../config/portals.js';
-
+import EmailVerification from '../components/EmailVerification.jsx';
 export default function LoginPage() {
-  const { status, error: sessionError, signIn } = useAuth();
-  const notice = useLocation().state?.notice;
+  const {
+    status,
+    error: sessionError,
+    signIn,
+    completeEmailVerification,
+    signOut,
+  } = useAuth(); const notice = useLocation().state?.notice;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   if (status === 'ready') return <Navigate to="/" replace />;
-
+  if (status === 'emailOtpRequired') {
+    return (
+        <EmailVerification
+            onVerified={completeEmailVerification}
+            onCancel={signOut}
+        />
+    );
+  }
   async function handleSubmit(event) {
     event.preventDefault();
     setFormError('');

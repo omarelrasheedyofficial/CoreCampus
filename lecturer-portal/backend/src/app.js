@@ -16,7 +16,10 @@ import submissionsRoutes from './modules/submissions/submissions.routes.js';
 import gradingRoutes from './modules/grading/grading.routes.js';
 import announcementsRoutes from './modules/announcements/announcements.routes.js';
 import attendanceRoutes from './modules/attendance/attendance.routes.js';
-
+import emailOtpRoutes from './modules/auth/emailOtp.routes.js';
+import { authenticate } from './middleware/auth.middleware.js';
+import { requireRole, ROLES } from './middleware/role.middleware.js';
+import { requireEmailOtp } from './middleware/emailOtp.middleware.js';
 const app = express();
 
 app.disable('x-powered-by');
@@ -35,7 +38,15 @@ app.get('/api/health', async (req, res) => {
   res.json({ success: true, message: 'CampusCore Lecturer Portal API is running.' });
 });
 
+app.use(
+    '/api/auth/email-otp',
+    authenticate,
+    requireRole(ROLES.LECTURER),
+    emailOtpRoutes
+);
+
 app.use('/api/auth', authRoutes);
+app.use('/api', authenticate, requireEmailOtp);
 app.use('/api/profile', profileRoutes);
 app.use('/api', materialsRoutes);
 app.use('/api', assignmentsRoutes);
